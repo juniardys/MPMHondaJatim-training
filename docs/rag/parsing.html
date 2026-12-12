@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load &amp; Parse</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  h2 { font-size:20px; margin:48px 0 8px; padding-top:20px; border-top:1.5px solid #111; }
+  p { margin:8px 0; }
+  .lead { color:#666; max-width:62ch; }
+  .mut { color:#666; font-size:14px; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:4px 0; }
+  img { display:block; width:100%; height:auto; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border:1.5px solid #111; vertical-align:top; }
+  th { background:#f4f4f4; }
+  code { background:#f4f4f4; padding:1px 5px; font-size:14px; }
+  pre { background:#f4f4f4; border:1.5px solid #111; padding:12px 16px; overflow-x:auto; font-size:13px; line-height:1.5; margin:8px 0; }
+  pre code { background:none; padding:0; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:700px) { .cols { grid-template-columns:1fr; } }
+  .box { border:1.5px solid #111; padding:12px 16px; margin:16px 0; background:#f4f4f4; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>Load &amp; Parse</h1>
+  <p class="lead">Langkah 1 di fase Indexing: membaca file mentah dan mengubahnya jadi teks yang bersih dan masih terstruktur. Kalau teks yang masuk berantakan, chunking dan pencarian di langkah berikutnya ikut berantakan.</p>
+
+  <div class="box">
+    <b>Data contoh.</b> PDF dan SQLite dari <code>knowledge-docs/</code> (8 file PDF, dan <code>motors.db</code>), ditambah beberapa file kecil di <code>day1/examples/parsing/data/</code> untuk teks, Markdown, dan PDF hasil scan. Notebook di <code>day1/examples/parsing/</code> menjalankan contoh di halaman ini.
+  </div>
+
+  <h2>Satu format: Document</h2>
+  <p>Apa pun sumbernya, hasil akhirnya objek yang sama: <code>Document</code> dari <code>langchain-core</code> dengan <code>page_content</code> (teks) dan <code>metadata</code> (asal dan info lain). Langkah berikutnya (chunking, embedding) tidak perlu tahu teks itu datang dari mana.</p>
+  <table>
+    <tr><th>Sumber</th><th>Cara baca</th><th>Catatan</th></tr>
+    <tr><td>Teks biasa</td><td><code>Path.read_text()</code></td><td>Tanpa struktur.</td></tr>
+    <tr><td>PDF</td><td><code>PyMuPDF4LLMLoader</code> (LangChain), <code>pymupdf</code></td><td>Yang pertama menghasilkan Markdown (heading dan tabel terjaga). Yang kedua teks polos.</td></tr>
+    <tr><td>Markdown</td><td><code>Path.read_text()</code></td><td>Heading dibiarkan, dipakai chunking per struktur.</td></tr>
+    <tr><td>Website</td><td><code>requests</code> + BeautifulSoup</td><td>Pilih bagian isi, buang menu dan footer.</td></tr>
+    <tr><td>YouTube</td><td><code>youtube-transcript-api</code></td><td>Transkrip, bisa dikelompokkan per rentang waktu.</td></tr>
+    <tr><td>PDF hasil scan (OCR)</td><td><code>pymupdf</code> + <code>RapidOCR</code></td><td>Halaman dirender jadi gambar, lalu dibaca.</td></tr>
+    <tr><td>Vision</td><td><code>ChatOpenAI</code> (model visi)</td><td>Model membaca gambar halaman. Paling mahal.</td></tr>
+    <tr><td>SQLite / SQL</td><td><code>sqlite3</code></td><td>Satu baris jadi satu Document.</td></tr>
+  </table>
+  <p class="mut">Kenapa tidak pakai loader siap pakai LangChain (<code>TextLoader</code>, <code>WebBaseLoader</code>, <code>YoutubeLoader</code>, <code>SQLDatabaseLoader</code>, <code>PyMuPDFLoader</code>)? Semuanya ada di paket <code>langchain-community</code>, yang sudah berstatus sunset (repositorinya diarsipkan Juni 2026), dan dokumentasi LangChain menyarankan tidak memakainya lagi. Cara bacanya cuma beberapa baris, jadi kita tulis sendiri dan hanya <code>Document</code>-nya yang dipakai bersama. Satu-satunya loader LangChain di sini adalah <code>PyMuPDF4LLMLoader</code>, yang paketnya mandiri (<code>langchain-pymupdf4llm</code>).</p>
+
+  <h2>Teks biasa dan Markdown</h2>
+  <p>Paling sederhana. File dibaca apa adanya, lalu dibungkus jadi <code>Document</code>. Untuk Markdown, tanda <code>#</code> dan <code>|</code> dibiarkan, karena itu yang nanti dibaca chunking per struktur.</p>
+
+  <h2>PDF</h2>
+  <p>PDF tidak menyimpan "heading" dan "tabel" sebagai struktur, hanya posisi dan ukuran huruf. Parser menebak struktur itu dari tampilannya, lalu menuliskannya sebagai teks (biasanya Markdown).</p>
+  <img src="img/parsing-pdf.svg" alt="Alur PDF: parse jadi Markdown, bersihkan footer dan penanda, cek heading dan tabel, hasilnya teks bersih siap di-chunk">
+
+  <h3>Pilihan parser</h3>
+  <table>
+    <tr><th>Jenis</th><th>Contoh</th><th>Catatan</th></tr>
+    <tr><td>Teks polos</td><td><code>pymupdf</code>, PyPDF, pdfplumber</td><td>Cepat. Tabel dan kolom sering rusak.</td></tr>
+    <tr><td>Sadar layout</td><td><code>PyMuPDF4LLMLoader</code>, Docling, Unstructured</td><td>Heading dan tabel terbaca. Dipakai di sini.</td></tr>
+    <tr><td>OCR</td><td>RapidOCR, Tesseract, PaddleOCR</td><td>Untuk PDF hasil scan. Lihat bagian OCR.</td></tr>
+    <tr><td>Model visi</td><td>LlamaParse, VLM</td><td>Halaman dibaca sebagai gambar. Lihat bagian Vision.</td></tr>
+  </table>
+
+  <h3>Hasil mentah punya masalah</h3>
+  <p>Contoh dari <code>04_layanan_purna_jual.pdf</code>, sebelum dan sesudah dibersihkan:</p>
+  <div class="cols">
+    <div><b>Mentah</b>
+<pre><code># **Layanan Purna Jual**
+
+|1|1.000 km|1 bulan|Ganti oli mesin,
+periksa baut, gratis&lt;br&gt;jasa|
+
+PT Cakra Wahana Motor - Layanan
+Purna Jual (data fiktif untuk
+pelatihan)
+
+Halaman 1</code></pre></div>
+    <div><b>Bersih</b>
+<pre><code># Layanan Purna Jual
+
+|1|1.000 km|1 bulan|Ganti oli mesin,
+periksa baut, gratis jasa|
+
+
+</code></pre></div>
+  </div>
+  <ul>
+    <li><b>Penanda tebal</b> <code>**</code> dan <code>&lt;br&gt;</code> di dalam sel tabel dibuang.</li>
+    <li><b>Footer halaman</b> muncul di setiap halaman. Kalau dibiarkan, ia ikut masuk ke chunk dan mengotori pencarian.</li>
+    <li>Aturan pembersihan ini khusus untuk dokumen kita. Dokumen lain butuh aturan sendiri.</li>
+  </ul>
+
+  <h3>Cek hasilnya</h3>
+  <p>Parser bisa memberi struktur yang berbeda dari yang kamu kira. Contoh: pertanyaan di <code>08_faq_dan_kontak.pdf</code> hanya ditulis tebal, tapi parser menganggapnya heading, jadi tiap pertanyaan nanti jadi satu chunk. Selalu cetak hasil parse dan lihat: panjangnya wajar, heading ada, tabel terbaca.</p>
+
+  <h2>Website</h2>
+  <p><code>requests</code> mengambil HTML, BeautifulSoup mengubahnya jadi teks. Halaman web penuh menu dan footer, jadi pilih elemen isinya saja (<code>soup.find(id=...)</code>). Contoh: halaman Wikipedia <i>Sepeda motor</i> turun dari sekitar 29.700 jadi 26.100 karakter setelah hanya isi artikel yang diambil, dan awal teksnya tidak lagi berupa menu. Halaman yang isinya baru muncul lewat JavaScript butuh browser sungguhan.</p>
+
+  <h2>YouTube transcript</h2>
+  <p><code>youtube-transcript-api</code> mengambil subtitle video, tanpa mengunduh videonya. Potongannya punya waktu mulai, jadi bisa dikelompokkan per N detik dan waktunya disimpan di metadata, jadi jawaban bisa menunjuk menit yang tepat. Video tanpa transkrip tidak bisa dibaca, dan transkrip otomatis sering salah mengeja istilah teknis.</p>
+
+  <h2>PDF hasil scan (OCR)</h2>
+  <p>PDF scan hanya berisi gambar. Loader biasa mengembalikan teks kosong (0 karakter di contoh kita). Kalau tiap halaman dirender jadi gambar lalu dibaca <code>RapidOCR</code>, huruf terbaca dari gambar: 1.034 karakter terbaca dari halaman garansi, dan semua angka masa garansi tetap benar. Tapi hasilnya teks polos tanpa heading dan tabel, dan kualitasnya bergantung pada kejernihan scan.</p>
+
+  <h2>Vision (model visi)</h2>
+  <p>Halaman dikirim sebagai gambar ke model visi, yang menuliskan isinya sebagai Markdown. Model memahami tata letak, jadi tabel tetap tabel dan diagram bisa dideskripsikan. Biayanya: satu panggilan model per halaman, lebih lambat, dan model kecil bisa salah baca atau mengarang. Pakai untuk halaman yang parser lain gagal, dan cek angkanya.</p>
+
+  <h2>SQLite</h2>
+  <p>Data tabel sudah terstruktur, jadi tidak ada yang perlu ditebak. Pekerjaannya lain: satu baris diubah jadi satu <b>Document</b> yang punya dua bagian, teks dan metadata.</p>
+  <img src="img/parsing-sqlite.svg" alt="Satu baris tabel motors diubah menjadi teks kalimat untuk dicari dan metadata berisi nilai asli untuk disaring">
+  <ul>
+    <li><b>Teks:</b> baris ditulis jadi kalimat utuh. Inilah yang di-embed, karena model embedding memahami kalimat, bukan pasangan kolom dan nilai.</li>
+    <li><b>Metadata:</b> nilai asli tiap kolom. Angka seperti harga dan cc tidak dicari dengan kemiripan, tapi disaring (misal harga sampai Rp 22 juta).</li>
+    <li><b>Tanpa chunking:</b> teks satu baris hanya 87 sampai 125 karakter di data kita, jadi sudah satu potongan yang utuh. Chunking baru perlu kalau ada kolom teks panjang.</li>
+  </ul>
+
+  <h2>Contoh kode</h2>
+  <ul>
+    <li><code>01_teks_biasa.ipynb</code>: file teks jadi <code>Document</code>, isi dan metadata.</li>
+    <li><code>02_pdf.ipynb</code>: teks polos lawan Markdown, pembersihan, mode per halaman, ringkasan 8 PDF.</li>
+    <li><code>03_markdown.ipynb</code>: file Markdown dengan heading dan tabel.</li>
+    <li><code>04_website.ipynb</code>: <code>requests</code> + BeautifulSoup, halaman utuh lawan hanya isi.</li>
+    <li><code>05_youtube.ipynb</code>: transkrip utuh dan per 10 detik. Butuh internet.</li>
+    <li><code>06_pdf_ocr.ipynb</code>: PDF scan tanpa dan dengan OCR.</li>
+    <li><code>07_vision.ipynb</code>: halaman gambar dibaca model visi. Butuh model yang mendukung gambar.</li>
+    <li><code>08_sqlite.ipynb</code>: motor dan dealer jadi Document, lalu filter lewat metadata.</li>
+  </ul>
+  <p class="mut">Semua ada di <code>day1/examples/parsing/</code>.</p>
+  <p class="mut">Hasil olahan tidak disimpan di <code>knowledge-docs/</code>. Folder itu hanya berisi data mentah.</p>
+
+  <p>Langkah berikutnya: <a href="chunking.html">Chunking</a>.</p>
+</main>
+</body>
+</html>

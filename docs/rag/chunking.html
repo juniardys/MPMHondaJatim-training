@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chunking</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  h2 { font-size:20px; margin:48px 0 8px; padding-top:20px; border-top:1.5px solid #111; }
+  h3 { font-size:16px; margin:24px 0 4px; }
+  p { margin:8px 0; }
+  .lead { color:#666; max-width:62ch; }
+  .mut { color:#666; font-size:14px; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:4px 0; }
+  img { display:block; width:100%; height:auto; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border:1.5px solid #111; vertical-align:top; }
+  th { background:#f4f4f4; }
+  code { background:#f4f4f4; padding:1px 5px; font-size:14px; }
+  .box { border:1.5px solid #111; padding:12px 16px; margin:16px 0; background:#f4f4f4; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>Chunking</h1>
+  <p class="lead">Chunking adalah memotong dokumen panjang jadi bagian kecil (chunk) sebelum diubah jadi vektor. Ini langkah 2 di fase Indexing, dan pengaruhnya langsung ke apakah potongan yang benar bisa ditemukan.</p>
+
+  <div class="box">
+    <b>Data contoh.</b> Contoh di halaman ini diambil dari PDF dummy di <code>knowledge-docs/</code> (perusahaan fiktif PT Cakra Wahana Motor). Notebook di <code>day1/examples/chunking/</code> menjalankan hal yang sama pada seluruh 8 PDF, jadi kamu bisa mencoba dan mengubahnya sendiri. PDF dibaca jadi Markdown dulu (heading dan tabel tetap ada, footer halaman dibuang), seperti di <a href="parsing.html">Load &amp; Parse</a>. Semua contoh chunking di sini memakai PDF. Data SQLite tidak dipotong, karena satu baris sudah satu dokumen utuh.
+  </div>
+
+  <h2>Kenapa perlu dipotong</h2>
+  <ul>
+    <li><b>Satu vektor per teks.</b> Kalau satu bab panjang dijadikan satu vektor, maknanya tercampur. Pertanyaan spesifik jadi sulit cocok.</li>
+    <li><b>Batas model embedding.</b> Model embedding punya batas panjang input.</li>
+    <li><b>Hemat konteks LLM.</b> Yang dikirim ke LLM cuma potongan relevan, bukan seluruh dokumen.</li>
+  </ul>
+
+  <h2>Dua pengaturan dasar</h2>
+  <ul>
+    <li><b>Ukuran chunk:</b> berapa panjang tiap potongan (token atau karakter).</li>
+    <li><b>Overlap:</b> berapa bagian akhir satu chunk yang diulang di awal chunk berikutnya.</li>
+  </ul>
+  <table>
+    <tr><th>Chunk kecil</th><th>Chunk besar</th></tr>
+    <tr><td>Pencarian presisi, vektor fokus satu hal.<br>Tapi konteks sering hilang, jawaban terpotong.</td><td>Konteks lengkap.<br>Tapi vektor jadi kabur dan banyak teks tidak relevan ikut terkirim.</td></tr>
+  </table>
+  <p class="mut">Tidak ada ukuran yang selalu benar. Cara menentukannya: coba beberapa ukuran dan ukur dengan golden set (lihat bagian terakhir).</p>
+
+  <h2>Metode 1: Fixed-size dan recursive</h2>
+  <p>Potong tiap N token, dengan overlap. Versi recursive mencoba memotong di batas paragraf dulu, lalu kalimat, lalu kata, supaya lebih jarang memotong di tengah kalimat.</p>
+  <img src="img/chunking-fixed.svg" alt="Fixed chunking pada tabel suku cadang: tanpa overlap baris oli terpotong di 10W- dan 30, dengan overlap 10W-30 tetap utuh">
+  <p class="mut">Contoh: tabel suku cadang di <code>04_layanan_purna_jual.pdf</code>, ukuran 260 karakter.</p>
+  <ul>
+    <li><b>Kelebihan:</b> paling sederhana, cepat, tidak butuh struktur dokumen.</li>
+    <li><b>Kekurangan:</b> tidak tahu isi. Memotong baris tabel di tengah, dan judul kolom tertinggal di chunk lain, jadi angka di chunk berikutnya tidak punya arti.</li>
+    <li><b>Cocok untuk:</b> baseline awal sebagai pembanding.</li>
+  </ul>
+
+  <h2>Metode 2: Berdasarkan struktur</h2>
+  <p>Potong mengikuti heading atau bab dokumen (Markdown, HTML, hasil parser). Tiap chunk membawa jalur heading-nya sebagai judul, jadi tahu dirinya ada di bagian mana.</p>
+  <img src="img/chunking-struktur.svg" alt="05_garansi.pdf dipotong per heading menjadi tiga chunk, tiap chunk membawa jalur heading">
+  <p class="mut">Contoh: <code>05_garansi.pdf</code> menjadi 3 chunk.</p>
+  <ul>
+    <li><b>Kelebihan:</b> potongan koheren, satu topik per chunk, jalur heading ikut jadi konteks.</li>
+    <li><b>Kekurangan:</b> butuh dokumen yang berstruktur. Bagian bisa terlalu panjang atau terlalu pendek. Tabel yang panjang harus dipecah per baris dengan judul kolom diulang di tiap pecahan (ada di notebook 02).</li>
+    <li><b>Cocok untuk:</b> manual, SOP, dan dokumen dengan bab yang rapi. Hasil parsing yang baik (langkah 1) sangat membantu.</li>
+  </ul>
+
+  <h2>Metode 3: Parent-child</h2>
+  <p>Dokumen dipotong dua tingkat. Potongan kecil (child) dipakai untuk mencari. Setelah ketemu, yang dikirim ke LLM adalah potongan besar yang menaunginya (parent).</p>
+  <img src="img/chunking-parentchild.svg" alt="Parent-child: pertanyaan harga busi cocok dengan child daftar suku cadang, lalu seluruh bab Layanan Purna Jual dikirim ke LLM">
+  <p>Pertanyaan "Berapa harga busi CR7 dan kapan diganti?" cocok dengan child tabel suku cadang, yang menjawab harganya. Jadwal ganti busi (12.000 km) ada di child lain di bab yang sama, jadi baru ikut terkirim setelah parent diambil.</p>
+  <ul>
+    <li><b>Kelebihan:</b> presisi pencarian dari chunk kecil, kelengkapan konteks dari chunk besar.</li>
+    <li><b>Kekurangan:</b> perlu menyimpan dua tingkat dan relasinya. Ada lebih banyak teks yang dikirim ke LLM.</li>
+    <li><b>Cocok untuk:</b> jawaban yang butuh konteks sekitar, misalnya prosedur berlangkah.</li>
+  </ul>
+
+  <h2>Variasi lain</h2>
+  <ul>
+    <li><b>Semantic chunking:</b> potong di titik topik berubah, dideteksi dari jarak embedding antar kalimat. Lebih mahal dan hasilnya tidak selalu lebih baik dari recursive. Layak dicoba, bukan default.</li>
+    <li><b>Sentence window:</b> cari per kalimat, kirim kalimat itu plus N kalimat di sekitarnya. Mirip parent-child.</li>
+  </ul>
+
+  <h2>Memilih dari gejala</h2>
+  <table>
+    <tr><th>Gejala</th><th>Coba</th></tr>
+    <tr><td>Angka, kode, atau kalimat terpotong dan jadi tak bermakna</td><td>Tambah overlap, atau pakai recursive</td></tr>
+    <tr><td>Potongan relevan tapi tidak tahu dari bab mana</td><td>Chunk berstruktur dengan jalur heading</td></tr>
+    <tr><td>Chunk benar ketemu tapi jawabannya kurang lengkap</td><td>Parent-child, atau perbesar ukuran</td></tr>
+    <tr><td>Hasil pencarian penuh teks tidak relevan</td><td>Perkecil ukuran</td></tr>
+  </table>
+
+  <h2>Contoh kode</h2>
+  <p>Notebook Python yang bisa dijalankan, satu per metode, memakai PDF di <code>knowledge-docs/</code>. Tidak butuh LLM.</p>
+  <ul>
+    <li><code>day1/examples/chunking/01_fixed_recursive.ipynb</code>: fixed (<code>CharacterTextSplitter</code>) dan recursive (<code>RecursiveCharacterTextSplitter</code>). Kata <code>10W-30</code> masih utuh 1 dari 2 kemunculan tanpa overlap, dan 2 dari 2 dengan overlap atau recursive.</li>
+    <li><code>day1/examples/chunking/02_struktur.ipynb</code>: potong per heading (<code>MarkdownHeaderTextSplitter</code>) di seluruh 8 PDF, plus memecah tabel panjang.</li>
+    <li><code>day1/examples/chunking/03_parent_child.ipynb</code>: parent = bab, child = sub-bab (keduanya dari <code>MarkdownHeaderTextSplitter</code>), dicari dengan skor kata sederhana.</li>
+  </ul>
+  <p class="mut">Hasil olahan notebook tidak disimpan di <code>knowledge-docs/</code>. Folder itu hanya berisi data mentah.</p>
+
+  <h2>Cara mengukur di lab</h2>
+  <div class="box">
+    Buat golden set 30 sampai 50 pertanyaan berikut potongan sumber yang benar (misalnya dari 8 PDF di <code>knowledge-docs/</code>). Jalankan pipeline yang sama dengan beberapa strategi chunking (misal 256, 512, dan 1024 token, lalu per heading). Bandingkan recall@k dan MRR. Strategi dengan angka tertinggi di data kita yang dipilih, bukan yang paling populer.
+  </div>
+  <p class="mut">Perubahan chunking berarti indexing diulang dari awal, jadi atur strategi lebih dulu sebelum menambah langkah lain.</p>
+</main>
+</body>
+</html>

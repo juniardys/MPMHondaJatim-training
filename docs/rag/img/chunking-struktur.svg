@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="1000" height="300" fill="#fff"/>
+<rect x="0" y="20" width="300" height="250" fill="#f4f4f4" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="16" y="48" font-size="15" font-weight="700" fill="#111" text-anchor="start">05_garansi.pdf</text>
+<text x="16" y="88" font-size="14" font-weight="700" fill="#111" text-anchor="start"># Garansi</text>
+<text x="32" y="130" font-size="14" fill="#111" text-anchor="start">## Masa garansi</text>
+<text x="32" y="172" font-size="14" fill="#111" text-anchor="start">## Syarat berlakunya garansi</text>
+<text x="32" y="214" font-size="14" fill="#111" text-anchor="start">## Cara mengajukan klaim</text>
+<line x1="310" y1="145" x2="400" y2="145" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="355" y="128" font-size="13" fill="#666" text-anchor="middle">potong</text>
+<text x="355" y="166" font-size="13" fill="#666" text-anchor="middle">tiap heading</text>
+<rect x="410" y="20" width="580" height="70" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="426" y="50" font-size="15" font-weight="700" fill="#111" text-anchor="start">Garansi &gt; Masa garansi</text>
+<text x="426" y="74" font-size="13" fill="#666" text-anchor="start">Tabel: 5 komponen dan masa garansinya</text>
+<rect x="410" y="108" width="580" height="70" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="426" y="138" font-size="15" font-weight="700" fill="#111" text-anchor="start">Garansi &gt; Syarat berlakunya garansi</text>
+<text x="426" y="162" font-size="13" fill="#666" text-anchor="start">5 butir syarat</text>
+<rect x="410" y="196" width="580" height="70" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="426" y="226" font-size="15" font-weight="700" fill="#111" text-anchor="start">Garansi &gt; Cara mengajukan klaim</text>
+<text x="426" y="250" font-size="13" fill="#666" text-anchor="start">4 langkah klaim</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="1000" height="290" fill="#fff"/>
+<rect x="0" y="20" width="300" height="250" fill="#f4f4f4" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="16" y="48" font-size="15" font-weight="700" fill="#111" text-anchor="start">Baris tabel motors</text>
+<text x="16" y="84" font-size="13" font-family="Consolas,Menlo,monospace" fill="#666" text-anchor="start">id</text>
+<text x="128" y="84" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">1</text>
+<text x="16" y="114" font-size="13" font-family="Consolas,Menlo,monospace" fill="#666" text-anchor="start">kategori</text>
+<text x="128" y="114" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">Sport</text>
+<text x="16" y="144" font-size="13" font-family="Consolas,Menlo,monospace" fill="#666" text-anchor="start">merk</text>
+<text x="128" y="144" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">Surya</text>
+<text x="16" y="174" font-size="13" font-family="Consolas,Menlo,monospace" fill="#666" text-anchor="start">jenis</text>
+<text x="128" y="174" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">Surya Petir 250 Deluxe</text>
+<text x="16" y="204" font-size="13" font-family="Consolas,Menlo,monospace" fill="#666" text-anchor="start">harga</text>
+<text x="128" y="204" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">49300000</text>
+<text x="16" y="234" font-size="13" font-family="Consolas,Menlo,monospace" fill="#666" text-anchor="start">volume_mesin_cc</text>
+<text x="128" y="234" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">250</text>
+<line x1="310" y1="145" x2="400" y2="145" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="355" y="128" font-size="13" fill="#666" text-anchor="middle">ubah</text>
+<text x="355" y="166" font-size="13" fill="#666" text-anchor="middle">jadi</text>
+<rect x="410" y="20" width="590" height="120" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="426" y="48" font-size="15" font-weight="700" fill="#111" text-anchor="start">Teks (untuk dicari)</text>
+<text x="426" y="78" font-size="13" fill="#111" text-anchor="start">Surya Petir 250 Deluxe adalah motor sport merek Surya</text>
+<text x="426" y="98" font-size="13" fill="#111" text-anchor="start">dengan mesin 250 cc. Harga Rp 49.300.000.</text>
+<text x="426" y="124" font-size="12" fill="#666" text-anchor="start">Di-embed seperti teks biasa.</text>
+<rect x="410" y="160" width="590" height="110" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="426" y="188" font-size="15" font-weight="700" fill="#111" text-anchor="start">Metadata (untuk disaring)</text>
+<text x="426" y="216" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">{ kategori: Sport, merk: Surya, harga: 49300000, cc: 250 }</text>
+<text x="426" y="248" font-size="12" fill="#666" text-anchor="start">Nilai asli disimpan, jadi bisa difilter: harga &lt;= 22 juta.</text>
+</svg>

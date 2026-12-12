@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed &amp; Simpan</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  a { color:#111; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  h2 { font-size:20px; margin:48px 0 8px; padding-top:20px; border-top:1.5px solid #111; }
+  p { margin:8px 0; }
+  .lead { color:#666; max-width:62ch; }
+  .mut { color:#666; font-size:14px; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:4px 0; }
+  img { display:block; width:100%; height:auto; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border:1.5px solid #111; vertical-align:top; }
+  th { background:#f4f4f4; }
+  code { background:#f4f4f4; padding:1px 5px; font-size:14px; }
+  .box { border:1.5px solid #111; padding:12px 16px; margin:16px 0; background:#f4f4f4; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>Embed &amp; Simpan</h1>
+  <p class="lead">Embed &amp; simpan adalah membuat struktur data yang cepat dicari dari chunk yang sudah diberi enrichment. Ini langkah 4, terakhir di fase Indexing. Bentuk strukturnya menentukan <i>jenis pertanyaan</i> apa yang bisa dijawab dengan baik.</p>
+
+  <div class="box">
+    <b>Data contoh.</b> Sama seperti halaman <a href="chunking.html">Chunking</a> dan <a href="enrichment.html">Enrichment</a>: PDF dummy di <code>knowledge-docs/</code> (perusahaan fiktif PT Cakra Wahana Motor), dipotong per sub-bab. Notebook di <code>day1/examples/embed/</code> menjalankan contoh di halaman ini. Butuh model embedding lewat API OpenAI-compatible (<code>EMBED_MODEL</code> di <code>.env</code>, default <code>bge-m3</code> di Ollama). Notebook graf juga butuh LLM dan Neo4j (<code>NEO4J_*</code> di <code>.env</code>).
+  </div>
+
+  <h2>Masalah yang diselesaikan</h2>
+  <ul>
+    <li><b>Pertanyaan datang dalam bentuk berbeda.</b> "Berapa lama batas klaim?" ingin makna, "KMP-RM-B02" ingin kata persis, "komponen apa saja yang garansinya di bawah 1 tahun?" ingin menghubungkan banyak potongan. Satu jenis indeks jarang unggul di ketiganya.</li>
+    <li><b>Tidak bisa membaca semua chunk tiap pertanyaan.</b> Dokumen harus diindeks sekali di depan supaya pencarian cepat.</li>
+  </ul>
+
+  <h2>Lima pilihan</h2>
+  <table>
+    <tr><th>Pilihan</th><th>Yang disimpan</th><th>Mencocokkan</th><th>Level</th></tr>
+    <tr><td>Dense embedding</td><td>1 vektor per chunk</td><td>Makna</td><td>Lab utama</td></tr>
+    <tr><td>Sparse / BM25</td><td>Indeks kata (kata ke chunk)</td><td>Kata persis</td><td>Lab utama</td></tr>
+    <tr><td>Multi-vector (ColBERT)</td><td>1 vektor per token</td><td>Makna, per kata</td><td>Konsep</td></tr>
+    <tr><td>Graph index</td><td>Entitas dan relasi (di Neo4j)</td><td>Hubungan antar fakta</td><td>Demo</td></tr>
+    <tr><td>Vector DB dan jenis index</td><td>Cara mencari tetangga terdekat</td><td>Bukan soal kualitas</td><td>Konsep</td></tr>
+  </table>
+  <p class="mut">Pilihan 1 sampai 4 menentukan <i>apa yang bisa ditemukan</i>. Pilihan 5 hanya menentukan <i>seberapa cepat</i> pilihan 1 mencarinya.</p>
+
+  <h2>Pilihan 1: Dense embedding</h2>
+  <p>Sebuah model mengubah teks jadi daftar angka (vektor, di <code>bge-m3</code> panjangnya 1024). Teks yang artinya mirip menghasilkan vektor yang berdekatan. Pertanyaan di-embed dengan model yang sama, lalu dicari vektor chunk yang paling dekat (cosine).</p>
+  <img src="img/embed-dense.svg" alt="Chunk diubah model embedding menjadi vektor lalu disimpan di Chroma. Pertanyaan diubah dengan model yang sama lalu dicari chunk terdekat">
+  <ul>
+    <li><b>Kelebihan:</b> menangkap makna dan parafrase. Pertanyaan "servis di bengkel biasa, garansinya hangus?" menemukan FAQ garansi walau tidak ada kata "bengkel biasa" di sana.</li>
+    <li><b>Kekurangan:</b> mencari yang <i>sekitar topiknya</i>, bukan jawaban persis. Lemah di kode part dan nomor model. Pergantian model berarti semua chunk di-embed ulang.</li>
+    <li><b>Yang perlu dipilih:</b> model embedding. Untuk bahasa Indonesia, kandidatnya <code>bge-m3</code> dan <code>multilingual-e5</code>. Model hanya-Inggris biasanya jelek di sini. Pilihan model diukur (recall@k di golden set), tidak dipilih dari peringkat.</li>
+    <li><b>Cocok untuk:</b> pertanyaan bahasa bebas yang katanya berbeda dari dokumen. Ini yang MPM pakai sekarang.</li>
+  </ul>
+
+  <h2>Pilihan 2: Sparse / BM25</h2>
+  <p>BM25 mencari dengan <b>kecocokan kata persis</b>, seperti Ctrl+F yang hasilnya diurutkan. Analoginya indeks di halaman belakang buku: untuk tiap kata, daftar chunk yang memuatnya. Tidak ada model dan tidak ada GPU.</p>
+  <img src="img/embed-bm25.svg" alt="Chunk dipecah jadi kata, masuk ke indeks kata ke chunk. Query membuka satu baris indeks, lalu chunk diberi skor dari tiga logika">
+  <p>Setiap chunk yang memuat kata query diberi skor dengan tiga logika:</p>
+  <table>
+    <tr><th>Logika</th><th>Artinya</th><th>Contoh</th></tr>
+    <tr><td>Kata sering muncul</td><td>Skor naik, tapi ada batas supaya chunk yang hanya mengulang kata tidak menang.</td><td>Chunk yang menyebut "klaim" 2 kali lebih tinggi dari 1 kali.</td></tr>
+    <tr><td>Kata langka bernilai lebih</td><td>Kata yang ada di sedikit chunk lebih menentukan daripada kata umum.</td><td><code>KMP-RM-B02</code> hanya ada di 1 chunk, skornya besar. "yang" ada di mana-mana, skornya hampir nol.</td></tr>
+    <tr><td>Chunk pendek diuntungkan</td><td>Kata cocok di chunk padat lebih meyakinkan daripada di chunk panjang.</td><td>"garansi" di chunk 50 kata lebih kuat daripada di chunk 2.000 kata.</td></tr>
+  </table>
+  <p class="mut">Rumus lengkapnya (parameter <code>k1</code> dan <code>b</code>) ada di notebook, dihitung langkah demi langkah dengan tabel per kata.</p>
+  <ul>
+    <li><b>Kelebihan:</b> unggul di kode part, nomor model, dan nama. Murah, cepat, dan hasilnya bisa dijelaskan (terlihat kata mana yang menyumbang skor).</li>
+    <li><b>Kekurangan:</b> tidak tahu sinonim. "jaminan" tidak sama dengan "garansi" bagi BM25.</li>
+    <li><b>Wajib untuk Indonesia:</b> tokenisasi dan <b>stemming</b> (memotong imbuhan: "pembayaran", "membayar", "bayar" jadi satu akar) dan membuang stopword ("yang", "dan"). Tanpa stemming, query "bayar" tidak menemukan chunk "pembayaran". Kode part dijaga utuh. Stemmer bisa salah potong ("rusak" jadi "rusa"), tapi selama query dan chunk dipotong sama, tetap cocok.</li>
+    <li><b>Cocok untuk:</b> dokumen penuh kode, istilah teknis, dan nama. Juga sebagai baseline murah sebelum membayar model embedding.</li>
+  </ul>
+
+  <p class="mut">t-SNE dipakai di notebook untuk melihat vektor: ribuan dimensi dipadatkan jadi 2 atau 3 dimensi, dengan tetangga dekat dijaga tetap dekat. Chunk bermakna mirip mengumpul. Ini alat melihat, bukan mengukur: jarak antar-kelompok di gambar tidak bisa dipercaya.</p>
+
+  <h2>Dense dan BM25 saling menutup</h2>
+  <p>Hasil nyata dari kedua notebook, di 8 PDF yang sama (29 chunk). Kolom berisi urutan chunk yang benar:</p>
+  <table>
+    <tr><th>Pertanyaan</th><th>Dense (bge-m3)</th><th>BM25</th></tr>
+    <tr><td><code>KMP-RM-B02</code> (kode part)</td><td>Urutan 3. Dikalahkan chunk sejarah dan FAQ V-belt.</td><td>Urutan 1.</td></tr>
+    <tr><td><code>busi CR8</code></td><td>Urutan 1.</td><td>Urutan 1.</td></tr>
+    <tr><td>Servis di bengkel biasa, garansinya hangus?</td><td>Urutan 1 (FAQ garansi).</td><td>Urutan 1 (FAQ garansi).</td></tr>
+    <tr><td>Berapa lama batas waktu mengajukan klaim?</td><td>Chunk "14 hari" urutan 3.</td><td>Chunk "14 hari" urutan 2.</td></tr>
+    <tr><td>Apa jaminan kalau mesin motor rusak? (sinonim)</td><td>Urutan 1 (FAQ garansi), walau kata "jaminan" tidak ada di sana.</td><td>Chunk garansi tidak ikut tiga teratas.</td></tr>
+  </table>
+  <p class="mut">Tidak ada yang selalu menang. Menggabungkan keduanya (hybrid + RRF) dibahas di sesi berikutnya. Angka ini dari 29 chunk dan model 4B/bge-m3 saja, bukan hasil di golden set.</p>
+
+  <h2>Pilihan 3: Multi-vector (ColBERT) (konsep)</h2>
+  <p>Dense menyimpan 1 vektor per chunk. ColBERT menyimpan 1 vektor <b>per token</b>. Saat query, tiap token query mencari token chunk yang paling cocok, lalu skornya dijumlahkan.</p>
+  <ul>
+    <li><b>Kelebihan:</b> lebih tajam daripada satu vektor yang merangkum seluruh chunk, karena kecocokan dicek per kata tapi tetap berdasar makna.</li>
+    <li><b>Kekurangan:</b> indeks jauh lebih besar dan lebih berat daripada dense biasa.</li>
+    <li><b>Cocok untuk:</b> saat kualitas retrieval mentok dan storage bukan masalah. Di training hanya dibahas sebagai konsep, tanpa kode.</li>
+  </ul>
+
+  <h2>Pilihan 4: Graph index (Neo4j)</h2>
+  <p>Hasil ekstraksi entitas dan relasi dari tahap <a href="enrichment.html">Enrichment</a> disimpan di graph database. Chunk jadi node <code>Chunk</code> (teks dan embedding), entitas jadi node sesuai label, dan tiap entitas dihubungkan ke chunk asalnya lewat <code>FROM_CHUNK</code>. Vektor dan graf ada di satu database.</p>
+  <img src="img/embed-graph.svg" alt="Chunk cara klaim diekstrak LLM menjadi graf: Klaim garansi dikirim ke Dealer resmi dan selesai dalam 7 hari kerja, tiap entitas terhubung ke chunk asal">
+  <p>Pencarian dua langkah: vektor menemukan chunk, lalu graf melebar ke entitas dan relasinya. Pertanyaan yang menghubungkan banyak potongan dijawab dengan query graf ke entitas langsung.</p>
+  <ul>
+    <li><b>Kelebihan:</b> menjawab pertanyaan lintas potongan atau agregasi, seperti "semua komponen beserta masa garansinya", yang tidak ada utuh di satu chunk.</li>
+    <li><b>Kekurangan:</b> mahal di indexing (satu panggilan LLM per chunk), mutunya bergantung kualitas LLM, entitas kembar harus digabung, dan perlu cara query graf.</li>
+    <li><b>Cocok untuk:</b> pertanyaan multi-hop. Untuk pertanyaan satu fakta, dense atau BM25 sudah cukup.</li>
+  </ul>
+
+  <h2>Pilihan 5: Vector DB dan jenis index (konsep)</h2>
+  <p>Ini cara mencari tetangga terdekat dengan cepat. Mengubah ini mengubah kecepatan dan memori, bukan seberapa relevan jawabannya.</p>
+  <table>
+    <tr><th>Jenis</th><th>Cara kerja</th><th>Catatan</th></tr>
+    <tr><td>Flat</td><td>Bandingkan ke semua vektor.</td><td>Akurat, melambat di koleksi besar.</td></tr>
+    <tr><td>HNSW</td><td>Graf berlapis, lompat dari lapisan atas ke bawah.</td><td>Cepat dan recall tinggi, boros RAM. Dipakai Chroma di notebook.</td></tr>
+    <tr><td>IVF</td><td>Vektor dibagi ke klaster, hanya klaster terdekat yang dicari.</td><td>Lebih hemat memori. Recall bergantung berapa klaster yang dicek.</td></tr>
+    <tr><td>Kuantisasi</td><td>Vektor dikompres (angka dibulatkan).</td><td>Memori turun banyak, akurasi turun sedikit.</td></tr>
+  </table>
+  <p class="mut">Untuk beberapa ribu chunk seperti data MPM, semua ini belum perlu dipikirkan. Ukur kualitas retrieval lebih dulu.</p>
+
+  <h2>Memilih dari gejala</h2>
+  <table>
+    <tr><th>Gejala</th><th>Coba</th></tr>
+    <tr><td>Kode part, nomor model, atau nama tidak ketemu</td><td>Tambah BM25</td></tr>
+    <tr><td>Pertanyaan diparafrase atau memakai sinonim tidak ketemu</td><td>Dense, atau ganti model embedding</td></tr>
+    <tr><td>Kadang dense yang meleset, kadang BM25</td><td>Hybrid dense + BM25 + RRF</td></tr>
+    <tr><td>Jawaban butuh gabungan banyak potongan atau agregasi</td><td>Graph index</td></tr>
+    <tr><td>Chunk benar ketemu tapi urutannya kurang tepat</td><td>Reranker (langkah query), bukan ganti indeks</td></tr>
+    <tr><td>Pencarian lambat atau memori penuh</td><td>Atur jenis index (HNSW, IVF, kuantisasi), bukan ganti metode</td></tr>
+  </table>
+
+  <h2>Contoh kode</h2>
+  <p>Notebook Python yang bisa dijalankan, satu per pilihan, memakai PDF di <code>knowledge-docs/</code>. <code>helper_embed.py</code> memuat model embedding dan memakai ulang loader, pemotong, dan pemanggil LLM dari notebook enrichment.</p>
+  <ul>
+    <li><code>day1/examples/embed/01_dense_chroma.ipynb</code>: chunk jadi vektor lewat <code>bge-m3</code>, kedekatan diukur dengan cosine, lalu disimpan di Chroma (LangChain, folder <code>chroma_dense/</code>) dan dicari. Vektornya divisualisasikan dengan t-SNE (2D dan 3D, plotly), lengkap dengan titik pertanyaan. Tanpa LLM.</li>
+    <li><code>day1/examples/embed/02_bm25.ipynb</code>: tokenisasi dan stemming Indonesia (Sastrawi), inverted index, skor BM25 dihitung sendiri per kata lalu dibandingkan dengan <code>rank_bm25</code>, indeks disimpan ke folder <code>bm25_index/</code>. Tanpa LLM dan tanpa embedding.</li>
+    <li><code>day1/examples/embed/03_graph_neo4j.ipynb</code>: ekstraksi entitas dan relasi dari <code>05_garansi.pdf</code>, embed chunk, tulis ke Neo4j (node <code>Chunk</code>, entitas, relationship, <code>FROM_CHUNK</code>, vector index), lalu cari lewat vektor dan graf.</li>
+  </ul>
+  <p class="mut">Folder <code>chroma_dense/</code> dan <code>bm25_index/</code> dibuat saat notebook dijalankan dan tidak masuk git. Notebook aman dijalankan berulang.</p>
+
+  <h2>Cara mengukur di lab</h2>
+  <div class="box">
+    Pakai golden set yang sama dengan chunking dan enrichment. Jalankan tiap indeks sendiri-sendiri (dense, BM25, graf) lalu bandingkan recall@k dan MRR per jenis pertanyaan: kode part, parafrase, lintas potongan. Catat juga biaya: waktu indexing, ukuran indeks, dan waktu per query. Pilih indeks dari gejala yang terukur, bukan dari peringkat umum.
+  </div>
+  <p class="mut">Mengganti model embedding atau cara chunking berarti indeks dibangun ulang dari awal.</p>
+</main>
+</body>
+</html>

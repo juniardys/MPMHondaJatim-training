@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 150" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="1000" height="150" fill="#fff"/>
+<rect x="0" y="20" width="100" height="110" fill="#f4f4f4" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="50.0" y="71.0" font-size="15" text-anchor="middle" fill="#111">Dokumen</text>
+<text x="50.0" y="91.0" font-size="15" text-anchor="middle" fill="#111">PDF, SOP,</text>
+<text x="50.0" y="111.0" font-size="15" text-anchor="middle" fill="#111">manual</text>
+<line x1="104" y1="75.0" x2="136" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="140" y="20" width="150" height="110" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<circle cx="162" cy="44" r="11" fill="none" stroke="#111" stroke-width="1.5"/><text x="162" y="49" font-size="13" text-anchor="middle" fill="#111">1</text>
+<text x="154" y="82" font-size="16" font-weight="700" fill="#111">Load &amp; parse</text>
+<text x="154" y="102" font-size="13" fill="#666">Baca PDF, tabel,</text>
+<text x="154" y="119" font-size="13" fill="#666">scan jadi teks</text>
+<line x1="294" y1="75.0" x2="326" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="330" y="20" width="150" height="110" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<circle cx="352" cy="44" r="11" fill="none" stroke="#111" stroke-width="1.5"/><text x="352" y="49" font-size="13" text-anchor="middle" fill="#111">2</text>
+<text x="344" y="82" font-size="16" font-weight="700" fill="#111">Chunking</text>
+<text x="344" y="102" font-size="13" fill="#666">Fixed, struktur,</text>
+<text x="344" y="119" font-size="13" fill="#666">parent-child</text>
+<line x1="484" y1="75.0" x2="516" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="520" y="20" width="150" height="110" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<circle cx="542" cy="44" r="11" fill="none" stroke="#111" stroke-width="1.5"/><text x="542" y="49" font-size="13" text-anchor="middle" fill="#111">3</text>
+<text x="534" y="82" font-size="16" font-weight="700" fill="#111">Enrichment</text>
+<text x="534" y="102" font-size="13" fill="#666">Tambah konteks</text>
+<text x="534" y="119" font-size="13" fill="#666">dan metadata</text>
+<line x1="674" y1="75.0" x2="706" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="710" y="20" width="150" height="110" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<circle cx="732" cy="44" r="11" fill="none" stroke="#111" stroke-width="1.5"/><text x="732" y="49" font-size="13" text-anchor="middle" fill="#111">4</text>
+<text x="724" y="82" font-size="16" font-weight="700" fill="#111">Embed &amp; simpan</text>
+<text x="724" y="102" font-size="13" fill="#666">Vektor, BM25,</text>
+<text x="724" y="119" font-size="13" fill="#666">atau graph</text>
+<line x1="864" y1="75.0" x2="896" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="900" y="20" width="100" height="110" fill="#f4f4f4" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="950.0" y="71.0" font-size="15" text-anchor="middle" fill="#111">Knowledge</text>
+<text x="950.0" y="91.0" font-size="15" text-anchor="middle" fill="#111">base</text>
+</svg>

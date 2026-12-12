@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Env
+.env
+
+# Hasil jalan notebook embed (dibuat ulang saat notebook dijalankan)
+day1/examples/embed/chroma_*/
+day1/examples/embed/bm25_index/

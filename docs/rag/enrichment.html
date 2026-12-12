@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enrichment</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  a { color:#111; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  h2 { font-size:20px; margin:48px 0 8px; padding-top:20px; border-top:1.5px solid #111; }
+  p { margin:8px 0; }
+  .lead { color:#666; max-width:62ch; }
+  .mut { color:#666; font-size:14px; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:4px 0; }
+  img { display:block; width:100%; height:auto; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border:1.5px solid #111; vertical-align:top; }
+  th { background:#f4f4f4; }
+  code { background:#f4f4f4; padding:1px 5px; font-size:14px; }
+  .box { border:1.5px solid #111; padding:12px 16px; margin:16px 0; background:#f4f4f4; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>Enrichment</h1>
+  <p class="lead">Enrichment adalah menambah informasi ke chunk sebelum diindeks, supaya chunk lebih mudah ditemukan dan lebih jelas artinya. Ini langkah 3 di fase Indexing, setelah chunking dan sebelum embed.</p>
+
+  <div class="box">
+    <b>Data contoh.</b> Sama seperti halaman <a href="chunking.html">Chunking</a>: PDF dummy di <code>knowledge-docs/</code> (perusahaan fiktif PT Cakra Wahana Motor), dibaca jadi Markdown lalu dipotong per sub-bab. Notebook di <code>day1/examples/enrichment/</code> menjalankan contoh di halaman ini. Tiga dari empat notebook butuh LLM (<code>LLM_BASE_URL</code> dan <code>LLM_MODEL</code> di <code>.env</code>).
+  </div>
+
+  <h2>Masalah yang diselesaikan</h2>
+  <ul>
+    <li><b>Chunk kehilangan konteks.</b> Poin "Klaim diajukan paling lambat 14 hari" tidak menyebut kata <i>garansi</i>. Kata itu ada di judul bab, yang tidak ikut terpotong bersama isinya. Pertanyaan "syarat klaim garansi" jadi sulit cocok.</li>
+    <li><b>Bentuk teks berbeda.</b> Pengguna bertanya ("kapan klaim kedaluwarsa?"), sedangkan dokumen berbentuk pernyataan. Kecocokan kata dan makna jadi lebih lemah.</li>
+    <li><b>Butuh penyaring.</b> Ada pertanyaan yang jawabannya pasti di satu dokumen, atau hanya boleh dibaca oleh peran tertentu. Pencarian teks saja tidak tahu itu.</li>
+  </ul>
+
+  <h2>Lima metode</h2>
+  <table>
+    <tr><th>Metode</th><th>Yang ditambahkan</th><th>Butuh LLM</th><th>Level</th></tr>
+    <tr><td>Contextual retrieval</td><td>1-2 kalimat konteks di depan chunk</td><td>Ya, per chunk</td><td>Lab utama</td></tr>
+    <tr><td>Metadata</td><td>Sumber, bab, topik, tanggal, hak akses</td><td>Tidak, bila dari struktur</td><td>Demo</td></tr>
+    <tr><td>Ringkasan dan pertanyaan hipotetis</td><td>Teks lain yang diindeks sebagai pengganti chunk</td><td>Ya, per chunk</td><td>Demo</td></tr>
+    <tr><td>Ekstraksi entitas dan relasi</td><td>Node dan relationship yang membentuk graf</td><td>Ya, per chunk</td><td>Demo</td></tr>
+    <tr><td>RAPTOR</td><td>Pohon ringkasan bertingkat</td><td>Ya, banyak</td><td>Konsep</td></tr>
+  </table>
+  <p class="mut">Tiga metode pertama menempel ke chunk dan tetap bisa dipakai di indeks vektor atau BM25 yang sudah ada. Dua terakhir membangun struktur baru (graf, pohon) yang butuh cara pencarian sendiri.</p>
+
+  <h2>Metode 1: Contextual retrieval</h2>
+  <p>LLM membaca dokumen utuh dan satu chunk, lalu menulis 1-2 kalimat yang menjelaskan chunk itu bagian dari apa. Kalimat itu ditempel di depan chunk, dan gabungannya yang di-embed dan masuk BM25. Chunk aslinya tidak berubah.</p>
+  <img src="img/enrichment-contextual.svg" alt="Chunk syarat garansi tidak menyebut kata garansi. LLM membaca dokumen utuh dan menulis konteks. Konteks ditempel di depan chunk sebelum diindeks">
+  <ul>
+    <li><b>Kelebihan:</b> mengobati chunk yang "yatim" tanpa mengubah cara memotong. Paling berdampak di antara metode enrichment.</li>
+    <li><b>Kekurangan:</b> satu panggilan LLM per chunk, dan prompt memuat dokumen utuh. Dokumen berubah berarti konteks chunk yang berubah dibuat ulang.</li>
+    <li><b>Cocok untuk:</b> dokumen dengan banyak chunk pendek yang bergantung pada judul bab, seperti garansi dan SOP.</li>
+  </ul>
+
+  <h2>Metode 2: Metadata</h2>
+  <p>Informasi tentang chunk: sumber, bab, sub-bab, topik, tanggal berlaku, hak akses. Tidak mengubah teks yang di-embed. Dipakai untuk <b>menyaring</b> kandidat sebelum atau saat mencari.</p>
+  <table>
+    <tr><th>Asal metadata</th><th>Contoh</th><th>Catatan</th></tr>
+    <tr><td>Struktur dokumen</td><td>nama file, heading, nomor halaman</td><td>Gratis dan konsisten. Mulai dari sini.</td></tr>
+    <tr><td>Sistem sumber</td><td>tanggal terbit, pemilik, hak akses</td><td>Di data nyata ini yang paling penting (dokumen kedaluwarsa, dokumen internal).</td></tr>
+    <tr><td>LLM</td><td>model motor yang dibahas, jenis dokumen</td><td>Lebih kaya, tapi bisa salah. Periksa sampel.</td></tr>
+  </table>
+  <ul>
+    <li><b>Kelebihan:</b> murah, cepat, dan satu-satunya cara memaksakan aturan seperti hak akses.</li>
+    <li><b>Kekurangan:</b> filter hanya berguna kalau nilainya diketahui saat query. Filter terlalu ketat membuang jawaban yang benar.</li>
+    <li><b>Cocok untuk:</b> koleksi dokumen beragam, atau saat ada aturan siapa boleh membaca apa.</li>
+  </ul>
+
+  <h2>Metode 3: Ringkasan dan pertanyaan hipotetis</h2>
+  <p>LLM membuat beberapa pertanyaan yang bisa dijawab chunk itu, atau ringkasan satu kalimat. Itu yang diindeks. Saat ada kecocokan, yang dikembalikan tetap chunk aslinya.</p>
+  <img src="img/enrichment-pertanyaan.svg" alt="Chunk batas klaim 14 hari diubah LLM menjadi tiga pertanyaan hipotetis yang diindeks. Pertanyaan pengguna dicocokkan dengan pertanyaan itu lalu chunk asli dikembalikan">
+  <ul>
+    <li><b>Kelebihan:</b> pertanyaan pengguna lebih mirip pertanyaan hipotetis daripada teks mentah. Ringkasan membantu chunk panjang atau tabel yang vektornya sulit mewakili isi.</li>
+    <li><b>Kekurangan:</b> indeks membesar beberapa kali lipat, dan pertanyaan yang meleset membuat chunk benar tidak ketemu.</li>
+    <li><b>Cocok untuk:</b> FAQ, tabel, dan dokumen teknis yang bahasanya jauh dari cara pengguna bertanya.</li>
+  </ul>
+
+  <h2>Metode 4: Ekstraksi entitas dan relasi</h2>
+  <p>LLM menarik entitas (node) dan hubungannya (relationship) dari tiap chunk, mengikuti <b>schema</b> yang kita tentukan: daftar label node dan daftar tipe relationship. Contoh: <code>(Component: Mesin dan transmisi)</code> dan <code>(Garansi)-[:HAS_WARRANTY]-&gt;(Mesin dan transmisi)</code>. Ini dasar GraphRAG dan LightRAG, dan polanya sama dengan pembuat knowledge graph di <code>neo4j-graphrag</code>.</p>
+  <p>Hasilnya ditulis ke Neo4j: chunk jadi node <code>Chunk</code> (teksnya di-embed), entitas jadi node sesuai labelnya, dan tiap entitas dihubungkan ke chunk asalnya lewat <code>FROM_CHUNK</code>.</p>
+  <ul>
+    <li><b>Kelebihan:</b> menjawab pertanyaan yang menghubungkan banyak potongan, seperti "komponen apa saja yang garansinya di bawah 1 tahun, dan syarat klaimnya?".</li>
+    <li><b>Kekurangan:</b> paling mahal dan paling bergantung pada kualitas LLM. Model kecil sering salah label atau melewatkan relasi, dan entitas yang sama di chunk berbeda perlu digabung (entity resolution). Butuh cara pencarian graf, bukan hanya vektor.</li>
+    <li><b>Cocok untuk:</b> pertanyaan lintas dokumen. Untuk pertanyaan satu fakta, chunk biasa sudah cukup.</li>
+  </ul>
+
+  <h2>Metode 5: RAPTOR (konsep)</h2>
+  <p>Chunk diringkas, ringkasannya dikelompokkan lalu diringkas lagi, dan seterusnya sampai menjadi pohon. Daun adalah chunk asli, puncaknya ringkasan seluruh koleksi. Semua level diindeks bersama.</p>
+  <ul>
+    <li><b>Kelebihan:</b> pertanyaan yang butuh gambaran besar ("ringkas semua layanan purna jual") bisa kena node ringkasan, bukan potongan detail.</li>
+    <li><b>Kekurangan:</b> banyak panggilan LLM, dan ringkasan harus dibuat ulang bila dokumen berubah.</li>
+    <li><b>Cocok untuk:</b> koleksi panjang yang sering ditanya secara menyeluruh. Di training hanya dibahas sebagai konsep, tanpa kode.</li>
+  </ul>
+
+  <h2>Memilih dari gejala</h2>
+  <table>
+    <tr><th>Gejala</th><th>Coba</th></tr>
+    <tr><td>Chunk benar ada, tapi tidak ketemu karena kata kuncinya ada di judul bab</td><td>Contextual retrieval</td></tr>
+    <tr><td>Hasil datang dari dokumen yang salah, atau dokumen yang tidak boleh dibaca</td><td>Metadata dan filter</td></tr>
+    <tr><td>Pertanyaan pengguna bahasanya jauh dari isi dokumen, atau chunk berupa tabel</td><td>Pertanyaan hipotetis atau ringkasan</td></tr>
+    <tr><td>Jawaban butuh gabungan banyak potongan atau dokumen</td><td>Ekstraksi entitas dan relasi (graf)</td></tr>
+    <tr><td>Pertanyaan menyeluruh ("ringkas semuanya") dijawab dengan potongan detail</td><td>RAPTOR</td></tr>
+  </table>
+
+  <h2>Contoh kode</h2>
+  <p>Notebook Python yang bisa dijalankan, satu per metode, memakai PDF di <code>knowledge-docs/</code>. Tiap notebook menampilkan chunk sebelum enrichment dan hasilnya yang siap diindeks. Tidak ada pencarian di dalamnya. <code>helper.py</code> memuat loader, pemotong, dan pemanggil LLM bersama.</p>
+  <ul>
+    <li><code>day1/examples/enrichment/01_contextual.ipynb</code>: LLM menulis konteks tiap chunk di <code>04_layanan_purna_jual.pdf</code> dan <code>05_garansi.pdf</code>. Ditampilkan chunk syarat garansi sebelum dan sesudah diberi konteks.</li>
+    <li><code>day1/examples/enrichment/02_metadata.ipynb</code>: metadata dari struktur di seluruh 8 PDF, sebelum dan sesudah ditambah <code>topik</code>, plus contoh penyaringan. Tanpa LLM.</li>
+    <li><code>day1/examples/enrichment/03_ringkasan_pertanyaan.ipynb</code>: LLM membuat 3 pertanyaan per chunk (di dua PDF yang sama), lalu dijadikan <code>Document</code> siap diindeks: <code>page_content</code> tetap chunk asli (dikirim ke LLM), pertanyaannya di metadata dan itu yang di-embed. Ringkasan dijelaskan sebagai variasi.</li>
+    <li><code>day1/examples/enrichment/04_entitas_relasi.ipynb</code>: schema label dan relationship ditentukan dulu, LLM mengekstrak node dan relationship dari <code>05_garansi.pdf</code> (keluaran diperiksa terhadap schema), lalu disusun dalam bentuk struktur Neo4j: <code>Chunk</code>, node entitas, relationship, dan <code>FROM_CHUNK</code>. Penulisan ke Neo4j dibahas di sesi berikutnya. Hasil dari model 4B masih kasar.</li>
+  </ul>
+  <p class="mut">Hasil LLM bisa berbeda tiap model dan tiap jalan. Contoh dijalankan dengan <code>qwen3.5:4b</code> dengan thinking dimatikan.</p>
+
+  <h2>Cara mengukur di lab</h2>
+  <div class="box">
+    Pakai golden set yang sama dengan chunking. Jalankan pipeline dua kali, tanpa dan dengan enrichment, lalu bandingkan recall@k dan MRR. Catat juga biayanya: jumlah panggilan LLM, waktu indexing, dan ukuran indeks. Enrichment dipakai kalau kenaikan skornya sepadan dengan biaya itu.
+  </div>
+  <p class="mut">Mengubah enrichment berarti indexing diulang untuk chunk yang terdampak. Tetapkan chunking lebih dulu, baru enrichment.</p>
+</main>
+</body>
+</html>

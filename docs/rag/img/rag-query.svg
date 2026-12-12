@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="1000" height="200" fill="#fff"/>
+<rect x="0" y="20" width="100" height="110" fill="#f4f4f4" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="50.0" y="71.0" font-size="15" text-anchor="middle" fill="#111">Pertanyaan</text>
+<text x="50.0" y="91.0" font-size="15" text-anchor="middle" fill="#111">user</text>
+<line x1="104" y1="75.0" x2="136" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="140" y="20" width="150" height="110" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<circle cx="162" cy="44" r="11" fill="none" stroke="#111" stroke-width="1.5"/><text x="162" y="49" font-size="13" text-anchor="middle" fill="#111">5</text>
+<text x="154" y="82" font-size="16" font-weight="700" fill="#111">Query transform</text>
+<text x="154" y="102" font-size="13" fill="#666">Tulis ulang atau</text>
+<text x="154" y="119" font-size="13" fill="#666">pecah pertanyaan</text>
+<line x1="294" y1="75.0" x2="326" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="330" y="20" width="150" height="110" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<circle cx="352" cy="44" r="11" fill="none" stroke="#111" stroke-width="1.5"/><text x="352" y="49" font-size="13" text-anchor="middle" fill="#111">6</text>
+<text x="344" y="82" font-size="16" font-weight="700" fill="#111">Retrieval</text>
+<text x="344" y="102" font-size="13" fill="#666">Vektor, BM25,</text>
+<text x="344" y="119" font-size="13" fill="#666">hybrid (RRF)</text>
+<line x1="484" y1="75.0" x2="516" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="520" y="20" width="150" height="110" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<circle cx="542" cy="44" r="11" fill="none" stroke="#111" stroke-width="1.5"/><text x="542" y="49" font-size="13" text-anchor="middle" fill="#111">7</text>
+<text x="534" y="82" font-size="16" font-weight="700" fill="#111">Reranking</text>
+<text x="534" y="102" font-size="13" fill="#666">Urutkan ulang,</text>
+<text x="534" y="119" font-size="13" fill="#666">ambil top-5</text>
+<line x1="674" y1="75.0" x2="706" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="710" y="20" width="150" height="110" fill="#111" stroke="#111" stroke-width="1.5"/>
+<circle cx="732" cy="44" r="11" fill="none" stroke="#fff" stroke-width="1.5"/><text x="732" y="49" font-size="13" text-anchor="middle" fill="#fff">8</text>
+<text x="724" y="82" font-size="16" font-weight="700" fill="#fff">Generation</text>
+<text x="724" y="102" font-size="13" fill="#ccc">LLM menjawab dari</text>
+<text x="724" y="119" font-size="13" fill="#ccc">konteks + sitasi</text>
+<line x1="864" y1="75.0" x2="896" y2="75.0" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="900" y="20" width="100" height="110" fill="#f4f4f4" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="950.0" y="71.0" font-size="15" text-anchor="middle" fill="#111">Jawaban</text>
+<path d="M140 150v8h530v-8" fill="none" stroke="#111" stroke-width="1.5"/><text x="405.0" y="180" font-size="15" font-weight="700" text-anchor="middle" fill="#111">Retrieval: ambil data</text>
+<path d="M710 150v8h150v-8" fill="none" stroke="#111" stroke-width="1.5"/><text x="785.0" y="180" font-size="15" font-weight="700" text-anchor="middle" fill="#111">Generation: jawab</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="system-ui,Segoe UI,sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect width="1000" height="300" fill="#fff"/>
+<text x="0" y="20" font-size="13" fill="#666" text-anchor="start">04_layanan_purna_jual.pdf: size 260 karakter, overlap 40</text>
+<text x="0" y="78" font-size="16" font-weight="700" fill="#111" text-anchor="start">Tanpa overlap</text>
+<rect x="140" y="40" width="380" height="56" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="155" y="62" font-size="12" fill="#666" text-anchor="start">Chunk 3</text>
+<text x="155" y="84" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">…|OLI-CW-1030-08|Oli mesin CW Prima 10W-</text>
+<line x1="530" y1="68" x2="570" y2="68" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="580" y="40" width="420" height="56" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="595" y="62" font-size="12" fill="#666" text-anchor="start">Chunk 4</text>
+<text x="595" y="84" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">30, 0,8 L|Matic dan Bebek|Rp 58.000|…</text>
+<text x="0" y="208" font-size="16" font-weight="700" fill="#111" text-anchor="start">Dengan overlap</text>
+<rect x="140" y="170" width="380" height="56" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text x="155" y="192" font-size="12" fill="#666" text-anchor="start">Chunk 3</text>
+<text x="155" y="214" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111" text-anchor="start">…|OLI-CW-1030-08|Oli mesin CW Prima 10W-</text>
+<line x1="530" y1="198" x2="570" y2="198" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="580" y="170" width="420" height="56" fill="#f4f4f4" stroke="#111" stroke-width="1.5"/>
+<text x="595" y="192" font-size="12" fill="#666" text-anchor="start">Chunk 4</text>
+<text x="595" y="214" font-size="13" font-family="Consolas,Menlo,monospace" fill="#111"><tspan font-weight="700">|OLI-CW-1030-08|Oli mesin CW Prima 10W-</tspan>30, 0,8 L|…</text>
+<text x="140" y="118" font-size="13" fill="#666" text-anchor="start">Baris tabel putus di 10W- | 30. Judul kolom (Kode part, Nama part, ...) tertinggal di chunk lain.</text>
+<text x="140" y="248" font-size="13" fill="#666" text-anchor="start">Bagian tebal diulang di chunk 4, jadi 10W-30 tetap utuh. Judul kolom masih tidak ikut.</text>
+</svg>

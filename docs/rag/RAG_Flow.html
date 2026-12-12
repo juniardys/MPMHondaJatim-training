@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alur RAG</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:1040px; margin:0 auto; padding:40px 24px 72px; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  .lead { color:#666; margin:0 0 40px; max-width:62ch; }
+  h2 { font-size:18px; margin:0 0 4px; }
+  .note { color:#666; font-size:14px; margin:0 0 12px; }
+  section { margin-bottom:44px; }
+  img { display:block; width:100%; height:auto; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>Alur RAG</h1>
+  <p class="lead">RAG dibagi dua fase. Indexing menyiapkan dokumen jadi knowledge base sekali di awal. Query berjalan setiap ada pertanyaan: ambil data yang relevan, lalu minta LLM menjawab.</p>
+
+  <section>
+    <h2>Fase 1: Indexing</h2>
+    <p class="note">Offline, sekali jalan atau berkala.</p>
+    <img src="img/rag-indexing.svg" alt="Indexing: dokumen, load dan parse, chunking, enrichment, embed dan simpan, knowledge base">
+  </section>
+
+  <section>
+    <h2>Fase 2: Query</h2>
+    <p class="note">Online, setiap ada pertanyaan.</p>
+    <img src="img/rag-query.svg" alt="Query: pertanyaan, query transform, retrieval, reranking, generation, jawaban">
+  </section>
+
+  <section>
+    <h2>Evaluasi</h2>
+    <p class="note">Dua bagian dinilai terpisah, supaya tahu mana yang salah.</p>
+    <img src="img/rag-eval.svg" alt="Evaluasi retrieval dengan recall@k dan MRR, evaluasi generation dengan faithfulness dan answer relevance">
+  </section>
+</main>
+</body>
+</html>

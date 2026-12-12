@@ -1,0 +1,33 @@
+[project]
+name = "mpmhondajatim"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "dotenv>=0.9.9",
+    "gradio>=6.33.0",
+    "ipywidgets>=8.1.9",
+    "langchain-chroma>=1.2.0",
+    "langchain-openai>=1.8.9",
+    "langchain-pymupdf4llm>=2.2.0",
+    "langchain-text-splitters>=1.2.0",
+    "nbformat>=5.11.1",
+    "neo4j>=6.4.1",
+    "onnxruntime>=1.32.0",
+    "openai>=3.68.0",
+    "plotly>=7.2.0",
+    "pymupdf4llm>=2.2",
+    "pysastrawi>=1.2.1",
+    "rank-bm25>=0.2.2",
+    "rapidocr>=3.10.1",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "youtube-transcript-api>=1.2.6",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
