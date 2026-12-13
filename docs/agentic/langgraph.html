@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangGraph: alur buatan sendiri</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  a { color:#111; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  h2 { font-size:20px; margin:48px 0 8px; padding-top:20px; border-top:1.5px solid #111; }
+  p { margin:8px 0; }
+  .lead { color:#666; max-width:62ch; }
+  .mut { color:#666; font-size:14px; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:4px 0; }
+  img { display:block; width:100%; height:auto; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border:1.5px solid #111; vertical-align:top; }
+  th { background:#f4f4f4; }
+  code { background:#f4f4f4; padding:1px 5px; font-size:14px; }
+  pre { background:#f4f4f4; border:1.5px solid #111; padding:12px 16px; margin:12px 0; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:none; padding:0; font-size:inherit; }
+  .box { border:1.5px solid #111; padding:12px 16px; margin:16px 0; background:#f4f4f4; }
+  @media (max-width:640px) { table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>LangGraph: alur buatan sendiri</h1>
+  <p class="lead">Enam topik LangGraph, dari graph paling kecil sampai beberapa agent dengan router. Tiap topik punya satu notebook yang sudah dijalankan, dan hasil di halaman ini diambil dari eksekusi nyata, termasuk yang tidak berhasil. Dibaca setelah <a href="langchain.html">halaman LangChain</a>: di sini isi di balik <code>create_agent</code> dirangkai sendiri, lalu dipakai untuk alur yang tidak muat di loop standar.</p>
+
+  <div class="box">
+    <b>Cara menjalankan.</b> Notebook ada di <code>day2/examples/langgraph/</code>.
+    <ul>
+      <li>Pasang paket (tutup kernel notebook dulu): <code>uv add langchain langgraph</code>. Diuji dengan <code>langchain</code> 1.6.0 dan <code>langgraph</code> 1.3.3.</li>
+      <li>Notebook 02, 03, 04, dan 06 membuka indeks Chroma milik notebook LangChain (<code>../langchain/chroma_dense</code>). Buat sekali dari root repo: <code>uv run day2/examples/langchain/index_dense.py</code>. Notebook 01 dan 05 tidak butuh indeks, dan 05 tidak butuh LLM.</li>
+      <li>Model: <code>LLM_MODEL</code> di <code>.env</code> (diuji dengan <code>qwen3:4b-instruct</code> di Ollama, CPU). Jalankan notebook dengan working dir = folder notebook.</li>
+    </ul>
+  </div>
+
+  <h2>1. Graph dasar: state, node, edge</h2>
+  <p>Graph punya tiga bahan. <b>State</b>: data yang dibawa sepanjang alur. <b>Node</b>: fungsi yang membaca state dan mengembalikan <b>hanya field yang berubah</b>. <b>Edge</b>: arah dari satu node ke node lain. Tipe state ditulis dengan Pydantic, sama seperti tipe tool di halaman LangChain. Cara sebuah field diperbarui ditentukan per field: tanpa tambahan, nilai baru menimpa nilai lama. Dengan <i>reducer</i> (<code>Annotated[..., fungsi]</code>), nilai baru digabung dengan yang lama.</p>
+<pre><code>class Counter(BaseModel):
+    value: int = Field(default=0, description="Ditimpa tiap node")
+    notes: Annotated[list[str], operator.add] = Field(default_factory=list, description="Ditambah tiap node")
+
+builder = StateGraph(Counter)
+builder.add_node("a", node_a)
+builder.add_node("b", node_b)
+builder.add_edge(START, "a")
+builder.add_edge("a", "b")
+builder.add_edge("b", END)
+graph = builder.compile()
+
+graph.invoke({})                       # {'value': 2, 'notes': ['node a jalan', 'node b jalan']}
+display(Image(graph.get_graph().draw_mermaid_png()))   # gambar graph (from IPython.display import Image, display)</code></pre>
+  <table>
+    <tr><th>Percobaan</th><th>Hasil (eksekusi nyata)</th></tr>
+    <tr><td>Dua node tanpa LLM, satu field ditimpa dan satu field ditambah</td><td><code>value</code> = 2 (ditimpa), <code>notes</code> berisi dua entri (ditambah)</td></tr>
+    <tr><td>Gambar graph</td><td><code>draw_mermaid_png()</code> menghasilkan gambar PNG yang tampil langsung di notebook, dan dipakai di keenam notebook. Gambar dibuat lewat layanan mermaid.ink, jadi butuh internet. Tanpa internet, <code>draw_mermaid()</code> menghasilkan teks Mermaid yang bisa ditempel di mermaid.live.</td></tr>
+    <tr><td>Dua node LLM berurutan: <code>generate</code> lalu <code>summarize</code> (<code>messages</code> dengan reducer <code>add_messages</code>)</td><td>Jawaban dan ringkasan satu kalimat keluar, state akhir berisi dua pesan dan satu ringkasan</td></tr>
+  </table>
+  <ul>
+    <li><b>Jebakan umum:</b> lupa memasang reducer. Field list yang seharusnya bertambah malah ditimpa tiap node.</li>
+    <li><code>MessagesState</code> di <code>simple_langgraph.ipynb</code> hanyalah state siap pakai: satu field <code>messages</code> dengan reducer <code>add_messages</code>.</li>
+  </ul>
+  <p class="mut">Notebook: <code>01_basic_graph.ipynb</code></p>
+
+  <h2>2. Agent RAG dari nol</h2>
+  <p>Di LangChain, <code>create_agent</code> membuat agent RAG dalam satu baris. Di sini isinya dirangkai sendiri: node <code>model</code> (LLM yang boleh meminta tool), node <code>tools</code> (menjalankan tool), dan satu edge bersyarat. Tool <code>search_documents</code> sama persis dengan notebook LangChain 02.</p>
+<pre><code>llm_tools = llm.bind_tools([search_documents])
+
+def model(state: MessagesState):
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}] + state["messages"]
+    return {"messages": [llm_tools.invoke(messages)]}
+
+builder = StateGraph(MessagesState)
+builder.add_node("model", model)
+builder.add_node("tools", ToolNode([search_documents]))
+builder.add_edge(START, "model")
+builder.add_conditional_edges("model", tools_condition)   # ada tool_calls: ke "tools", kalau tidak: END
+builder.add_edge("tools", "model")                        # hasil tool kembali ke LLM
+agent = builder.compile()</code></pre>
+  <p><code>ToolNode</code> dan <code>tools_condition</code> adalah bagian bawaan <code>langgraph.prebuilt</code>. Siklus <code>model</code> ke <code>tools</code> ke <code>model</code> itulah yang dibungkus <code>create_agent</code>.</p>
+  <table>
+    <tr><th>Pertanyaan</th><th>Yang terjadi (eksekusi nyata)</th></tr>
+    <tr><td>Pertanyaan multi-poin yang sama dengan notebook LangChain 02 (mesin, garansi mesin, DP kredit matic, servis pertama)</td><td>3 pencarian, satu per topik. Poin mesin dijawab dari riwayat tanpa mencari. Keempat poin benar (160 cc; garansi mesin 3 tahun atau 30.000 km; DP minimal 15%; servis pertama gratis jasa)</td></tr>
+    <tr><td>Halo, selamat siang!</td><td>Dijawab langsung, tanpa tool</td></tr>
+  </table>
+  <ul>
+    <li><b>Setara dengan <code>create_agent</code> tanpa middleware.</b> Yang tidak ada di graph rakitan ini: batas pemanggilan tool, persetujuan manusia, penanganan error tool yang rapi. Itu yang ditambahkan middleware.</li>
+    <li>Siklus buatan sendiri butuh batas. Tanpa batas, LLM yang terus meminta tool akan berputar. LangGraph punya <code>recursion_limit</code> bawaan yang menghentikannya dengan error.</li>
+    <li>Kalau alurnya memang cuma "model, tool, model", <code>create_agent</code> lebih singkat. Alasan merangkai sendiri baru muncul di topik 3.</li>
+  </ul>
+  <p class="mut">Notebook: <code>02_rag_agent.ipynb</code></p>
+
+  <h2>3. Alur bercabang: koreksi retrieval</h2>
+  <img src="img/langgraph-koreksi.svg" alt="Atas: create_agent berupa loop model dan tools, keluar ke jawaban bila tidak ada tool call. Bawah: LangGraph dengan node search, grade, generate, dan rewrite. Dari grade, relevan ke generate, tidak relevan ke rewrite lalu kembali ke search">
+  <p>Ini kasus yang tidak muat di loop standar: <b>menilai hasil retrieval dulu, lalu memilih jalan</b>. Kalau relevan, jawab. Kalau tidak, tulis ulang query lalu cari lagi, dengan batas jumlah percobaan. Pola ini disebut corrective RAG. Penilainya LLM dengan keluaran terstruktur Pydantic yang sengaja dibuat kecil (dua field), karena model kecil sering gagal pada skema yang rumit.</p>
+<pre><code>class Grading(BaseModel):
+    relevant: bool = Field(description="True kalau hasil pencarian memuat jawaban untuk pertanyaan")
+    reason: str = Field(description="Alasan singkat, satu kalimat")
+
+def after_grade(state: GraphState) -&gt; Literal["generate", "rewrite"]:
+    if state.relevant or state.attempts &gt;= MAX_ATTEMPTS:
+        return "generate"
+    return "rewrite"
+
+builder.add_edge("search", "grade")
+builder.add_conditional_edges("grade", after_grade)
+builder.add_edge("rewrite", "search")       # siklus: cari lagi dengan query baru</code></pre>
+  <p>Fungsi pemilih jalan mengembalikan <b>nama node berikutnya</b>. Anotasi <code>Literal[...]</code> memberi tahu LangGraph pilihan yang mungkin, dan dipakai untuk menggambar graph. <code>stream_mode="updates"</code> mengeluarkan satu kejadian per node, jadi terlihat kapan alur berputar.</p>
+  <table>
+    <tr><th>Pertanyaan</th><th>Yang terjadi (eksekusi nyata)</th></tr>
+    <tr><td>Berapa uang muka minimal kredit motor matic?</td><td>Pencarian pertama dinilai relevan, langsung dijawab (15% dari harga). Satu putaran.</td></tr>
+    <tr><td>Motor baru saya ngadat, bisa dibenerin gratis nggak?</td><td>Dinilai tidak relevan tiga kali. Query ditulis ulang dua kali ("Pelayanan bengkel gratis untuk kendaraan baru yang mengalami kerusakan teknis?" dan sejenisnya), batas tiga percobaan tercapai, jawaban akhir "Tidak tahu". Padahal dokumen garansi memuat soal ini: <b>putaran koreksi tidak berhasil menolong di contoh ini</b>.</td></tr>
+    <tr><td>Apakah karyawan CWM dapat diskon pembelian motor?</td><td>Jawabannya memang tidak ada di dokumen. Tiga percobaan, lalu "Tidak tahu". Ini perilaku yang benar.</td></tr>
+  </table>
+  <ul>
+    <li><b>Yang terbukti:</b> cabang, siklus, dan batas percobaan bekerja. Pertanyaan tanpa jawaban berhenti dengan "tidak tahu" dan tidak berputar tanpa ujung.</li>
+    <li><b>Yang belum terbukti:</b> bahwa menulis ulang query menolong. Satu contoh uji yang kami harapkan tertolong ("ngadat") tetap gagal. Penilai, penulis ulang, dan penjawab sama-sama model 4B. Ukur dulu dengan pertanyaan berlabel sebelum alur ini dianggap memperbaiki sesuatu.</li>
+    <li>Penilai bisa salah ke dua arah: meloloskan hasil yang tidak relevan, atau menolak hasil yang sebenarnya cukup. Kalau penilai gagal mengisi skema, kode memilih "relevan" supaya alur tidak macet (jalan pintas yang ditandai di kode).</li>
+    <li>Biaya: tiap putaran tambahan adalah dua panggilan LLM (nilai, tulis ulang) plus satu pencarian. Pipeline tetap Day 1 selalu satu jalur.</li>
+  </ul>
+  <p class="mut">Notebook: <code>03_corrective_retrieval.ipynb</code></p>
+
+  <h2>4. Worker dan evaluator</h2>
+  <p>Pola dari notebook <code>4_lab4</code>: satu node menjawab (worker), satu node menilai jawaban <b>terhadap kriteria sukses yang kita tulis</b> (evaluator), lalu diulang sampai lolos, sampai butuh input pengguna, atau sampai batas putaran habis. Bedanya dengan topik 3: di sana yang dinilai adalah hasil pencarian, di sini yang dinilai adalah jawabannya. Keluaran evaluator ditulis dengan Pydantic. Konteks dicari sekali di awal supaya yang berulang hanya penulisan jawaban.</p>
+<pre><code>class Evaluation(BaseModel):
+    feedback: str = Field(description="Umpan balik untuk jawaban, satu atau dua kalimat")
+    criteria_met: bool = Field(description="True kalau jawaban memenuhi semua kriteria")
+    needs_user_input: bool = Field(description="True kalau pertanyaan kurang jelas dan perlu klarifikasi")
+
+def after_evaluator(state: GraphState) -&gt; Literal["worker", "done"]:
+    if state.passed or state.needs_input or state.rounds &gt;= MAX_ROUNDS:
+        return "done"
+    return "worker"</code></pre>
+  <table>
+    <tr><th>Percobaan (kriteria: sebut angka dari konteks dan nomor sumber format <code>[n]</code>)</th><th>Yang terjadi (eksekusi nyata)</th></tr>
+    <tr><td>Berapa uang muka minimal untuk kredit motor sport?</td><td>Eksekusi terbaru: putaran 1 "20% dari harga", ditolak (tanpa sumber). Putaran 2 "...20% dari harga [1]", lolos, dua putaran. Eksekusi sebelumnya (kode sama, nama Indonesia): putaran 2 ditolak dengan alasan berbelit ("perlu diperjelas apakah 20% itu berasal dari sumber [1]") padahal jawabannya sudah memuat angka dan sumber, putaran 3 menghasilkan jawaban yang sama dan lolos, batas tiga putaran tercapai.</td></tr>
+  </table>
+  <ul>
+    <li><b>Jumlah putaran berbeda antar-eksekusi untuk jawaban yang sama.</b> Di eksekusi sebelumnya putaran 2 dan 3 menghasilkan jawaban yang identik, tetapi penilaiannya berbeda (ditolak lalu lolos). Itu bukti nyata bahwa evaluator LLM kecil tidak konsisten. Di eksekusi terbaru evaluator juga menambahkan catatan yang tidak diminta soal apakah [1] benar-benar memuat angka itu, jadi keputusan lolos tidak sepenuhnya bisa dipercaya.</li>
+    <li>Pola ini cocok untuk syarat bentuk yang bisa diperiksa (ada sumber, ada angka, format tertentu), dan pemeriksaan semacam itu sebenarnya bisa ditulis sebagai kode Python biasa, tanpa LLM. Untuk syarat yang kabur ("jawaban bagus"), evaluator LLM tidak bisa diandalkan.</li>
+    <li>Batas putaran (<code>MAX_ROUNDS</code>) menjaga alur berhenti. <code>needs_user_input</code> adalah pintu keluar untuk pertanyaan yang kurang jelas, dan bisa disambung ke <code>interrupt</code> (topik 5).</li>
+    <li>Biaya naik linear: tiap putaran adalah dua panggilan LLM.</li>
+  </ul>
+  <p class="mut">Notebook: <code>04_worker_evaluator.ipynb</code></p>
+
+  <h2>5. Persistensi dan human-in-the-loop</h2>
+  <p>Nilai jual LangGraph yang paling khas: alur bisa <b>berhenti di tengah, menunggu manusia, lalu dilanjutkan dari titik yang sama</b>. Ini mungkin karena checkpointer menyimpan state setelah tiap langkah. Notebook ini memakai kasus pengajuan kredit tanpa LLM sama sekali, supaya yang terlihat murni mekanisme graph-nya.</p>
+<pre><code>def request_approval(state: CreditApplication):
+    decision = interrupt({"question": "Setujui pengajuan kredit ini?", "name": state.name, ...})
+    return {"decision": decision}
+
+graph = builder.compile(checkpointer=InMemorySaver())
+config = {"configurable": {"thread_id": "credit-1"}}
+
+result = graph.invoke({"name": "Budi", ...}, config)        # berhenti: result["__interrupt__"]
+result = graph.invoke(Command(resume="approve"), config)     # lanjut dari titik berhenti</code></pre>
+  <table>
+    <tr><th>Percobaan</th><th>Hasil (eksekusi nyata)</th></tr>
+    <tr><td>Jalankan sampai <code>interrupt</code></td><td><code>__interrupt__</code> berisi pertanyaan dan data pengajuan. <code>get_state(config).next</code> menunjukkan node yang menunggu (<code>request_approval</code>).</td></tr>
+    <tr><td><code>Command(resume="approve")</code></td><td>Pengajuan tercatat, tidak ada node yang menunggu</td></tr>
+    <tr><td>Thread lain dengan <code>resume="reject"</code></td><td>Jalur <code>cancel</code> terpakai</td></tr>
+    <tr><td>Graph baru (objek berbeda) dengan checkpointer yang sama, melanjutkan thread yang sedang berhenti</td><td>Berhasil dilanjutkan: state ada di checkpointer, bukan di objek graph</td></tr>
+    <tr><td><code>get_state_history(config)</code></td><td>Empat checkpoint dari terbaru ke terlama (<code>__start__</code>, <code>request_approval</code>, <code>submit</code>, selesai)</td></tr>
+  </table>
+  <ul>
+    <li><b>Beda dengan <code>HumanInTheLoopMiddleware</code> (LangChain topik 5):</b> di sana kita menyebut nama tool yang perlu persetujuan. Di sini kita menentukan titik berhenti, isi pertanyaan ke manusia, dan jalur setelahnya.</li>
+    <li>Saat dilanjutkan, node yang berhenti dijalankan <b>dari awal</b>, dan <code>interrupt(...)</code> langsung mengembalikan nilai resume. Jangan taruh efek samping sebelum <code>interrupt</code> di node yang sama.</li>
+    <li><code>interrupt</code> butuh checkpointer dan <code>thread_id</code>.</li>
+    <li><code>InMemorySaver</code> hanya menyimpan di memori proses. "Graph baru" di atas mensimulasikan aplikasi dijalankan ulang, bukan proses yang benar-benar mati. Checkpointer yang menyimpan ke database belum dicoba.</li>
+  </ul>
+  <p class="mut">Notebook: <code>05_persistence_hitl.ipynb</code></p>
+
+  <h2>6. Beberapa agent dengan router</h2>
+  <p>Satu pertanyaan bisa butuh sumber berbeda: dokumen (garansi, kredit, servis) atau tabel produk (<code>motors</code>: kategori, cc, harga). Ada dua agent spesialis yang dibuat dengan <code>create_agent</code>, dipasang sebagai node, dan satu router (LLM dengan keluaran terstruktur) yang memilih. Ini cara menggabungkan keduanya: LangChain untuk agent siap pakai, LangGraph untuk alur di atasnya.</p>
+<pre><code>class Route(BaseModel):
+    target: Literal["documents", "product"] = Field(description="product untuk daftar motor, harga, spesifikasi. documents untuk garansi, kredit, servis, dealer.")
+
+def product_node(state: GraphState):
+    result = product_agent.invoke({"messages": state.messages})
+    return {"messages": result["messages"][len(state.messages):]}   # hanya pesan baru
+
+builder.add_conditional_edges("router", pick_agent)</code></pre>
+  <p>Tool produk <code>search_motors</code> memakai skema Pydantic dengan <code>Literal</code> untuk kategori, SQL berparameter, dan database dibuka read-only: LLM hanya mengisi nilai filter, tidak pernah menulis SQL.</p>
+  <table>
+    <tr><th>Pertanyaan</th><th>Yang terjadi (eksekusi nyata)</th></tr>
+    <tr><td>Motor matic apa saja yang harganya di bawah 22 juta?</td><td>Rute <code>product</code>, tool <code>search_motors(category=Matic, max_price=22000000)</code>, delapan motor sama dengan hasil tool langsung. Satu catatan: filternya <code>&lt;=</code>, jadi motor Rp 22.000.000 ikut walau pertanyaannya "di bawah".</td></tr>
+    <tr><td>Berapa lama masa garansi motor CWM?</td><td>Rute <code>documents</code>, tool <code>search_documents</code>. Jawabannya hanya menyebut syarat berlaku garansi, tidak menyebut lamanya, karena empat potongan teratas tidak memuat durasi.</td></tr>
+  </table>
+  <ul>
+    <li><b>Pelajaran dari eksekusi pertama:</b> dengan prompt agent dan router yang lebih longgar, router mengirim pertanyaan garansi ke agent produk. Agent produk <b>tidak memanggil tool sama sekali</b> dan menjawab "6 bulan atau 10.000 km", angka yang tidak ada di dokumen (garansi mesin di dokumen: 3 tahun atau 30.000 km). Memperbaikinya butuh dua hal: prompt router yang menyebut contoh topik tiap agent, dan prompt agent yang menyuruhnya menolak topik di luar tugasnya. Jawaban tanpa tool call dari agent spesialis adalah tanda bahaya.</li>
+    <li>Router adalah LLM, jadi bisa salah pilih. Pertanyaan yang butuh dua sumber sekaligus ("motor matic termurah dan garansinya") hanya dijawab sebagian karena router memilih satu jalan. Tidak dicoba di notebook.</li>
+    <li><b>Alternatif yang sering cukup:</b> satu agent dengan dua tool dan LLM memilih sendiri. Router terpisah baru layak bila tiap agent punya prompt, model, atau aturan akses yang berbeda.</li>
+    <li>Jangan pernah membiarkan LLM menulis SQL mentah ke database berisi data nyata tanpa batasan.</li>
+  </ul>
+  <p class="mut">Notebook: <code>06_multi_agent.ipynb</code></p>
+
+  <h2>Ringkasan: kapan pindah ke LangGraph</h2>
+  <table>
+    <tr><th>Kebutuhan</th><th>Alat</th></tr>
+    <tr><td>Loop "model, tool, model", dengan batas dan persetujuan</td><td><code>create_agent</code> dengan middleware (<a href="langchain.html">halaman LangChain</a>)</td></tr>
+    <tr><td>Menilai lalu memilih jalan, siklus dengan syarat sendiri</td><td>LangGraph (topik 3, 4)</td></tr>
+    <tr><td>Berhenti menunggu manusia di titik yang kita tentukan, lanjut dari checkpoint</td><td>LangGraph (topik 5)</td></tr>
+    <tr><td>Beberapa agent dengan pembagian tugas</td><td>LangGraph sebagai kerangka, agent dari <code>create_agent</code> (topik 6). Cek dulu apakah satu agent dengan beberapa tool sudah cukup.</td></tr>
+    <tr><td>Alur yang selalu satu jalur</td><td>Pipeline biasa (Day 1), tidak perlu agent sama sekali</td></tr>
+  </table>
+  <p>Jawaban untuk "mana yang lebih efektif": bukan peringkat. Makin tetap dan sederhana bentuk alurnya, makin sedikit yang dibutuhkan. LangGraph dipakai saat bentuk alur tidak muat di loop standar, dan setiap cabang atau siklus yang ditambahkan membawa biaya (panggilan LLM tambahan, penilai yang bisa salah, batas yang harus dijaga).</p>
+
+  <h2>Belum diverifikasi</h2>
+  <ul>
+    <li>Menulis ulang query benar-benar menaikkan kualitas jawaban (topik 3): belum terbukti, perlu pengukuran dengan golden set.</li>
+    <li>Subgraph dan streaming <code>stream_mode="messages"</code> dari graph yang punya beberapa LLM di dalamnya.</li>
+    <li>Checkpointer yang menyimpan ke database, dan LangSmith.</li>
+    <li>Router yang memilih lebih dari satu agent, dan paralelisasi node.</li>
+    <li>Model yang lebih kuat dari <code>qwen3:4b-instruct</code>: hasil di halaman ini sangat bergantung pada model 4B di CPU, dan satu eksekusi per notebook (semua notebook dijalankan penuh dua kali; hasilnya sama dalam pola, hanya kata-kata berbeda. 06 punya satu eksekusi tambahan yang dicatat di topik 6).</li>
+    <li>Sel Gradio di notebook 02 dijalankan (server menyala), tetapi chat-nya diuji lewat pemanggilan fungsi <code>chat</code> langsung, bukan lewat klik di browser. Halaman HTML ini juga belum dibuka di browser (tata letak mobile belum dicek).</li>
+  </ul>
+</main>
+</body>
+</html>

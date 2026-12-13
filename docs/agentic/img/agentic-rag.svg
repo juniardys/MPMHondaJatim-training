@@ -24,7 +24,7 @@
 <text x="380" y="200" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Agent (LLM)</text>
 <text x="380" y="222" font-size="12" fill="#ccc" text-anchor="middle">cari lagi atau jawab?</text>
 <rect x="250" y="296" width="260" height="46" fill="#fff" stroke="#111" stroke-width="1.5"/>
-<text x="380" y="324" font-size="13" font-weight="700" fill="#111" text-anchor="middle">Tool cari_dokumen</text>
+<text x="380" y="324" font-size="13" font-weight="700" fill="#111" text-anchor="middle">Tool search_documents</text>
 <line x1="320" y1="260" x2="320" y2="292" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>
 <text x="304" y="282" font-size="12" fill="#666" text-anchor="end">query</text>
 <line x1="440" y1="292" x2="440" y2="260" stroke="#111" stroke-width="1.5" marker-end="url(#a)"/>

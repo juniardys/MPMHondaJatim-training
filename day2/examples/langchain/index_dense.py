@@ -55,22 +55,22 @@ def clean(md):
 def load_chunks():
     """8 PDF jadi Markdown bersih, dipotong per sub-bab (heading hanya di metadata)."""
     splitter = MarkdownHeaderTextSplitter([("#", "bab"), ("##", "sub")], strip_headers=True)
-    topik_pdf = {"01": "perusahaan", "02": "perusahaan", "03": "produk", "04": "layanan",
+    topic_by_pdf = {"01": "perusahaan", "02": "perusahaan", "03": "produk", "04": "layanan",
                  "05": "layanan", "06": "pembiayaan", "07": "dealer", "08": "faq"}
     chunks = []
     for path in sorted(glob.glob(str(KNOWLEDGE_DOCS / "*.pdf"))):
-        nama = Path(path).name
+        filename = Path(path).name
         doc = PyMuPDF4LLMLoader(path, mode="single").load()[0]
         for c in splitter.split_text(clean(doc.page_content)):
             chunks.append(Document(
                 page_content=c.page_content.strip(),
-                metadata={**c.metadata, "sumber": nama, "topik": topik_pdf[nama[:2]]},
+                metadata={**c.metadata, "sumber": filename, "topik": topic_by_pdf[filename[:2]]},
             ))
     return chunks
 
 
-def rupiah(angka):
-    return "Rp " + f"{angka:,}".replace(",", ".")
+def format_rupiah(number):
+    return "Rp " + f"{number:,}".replace(",", ".")
 
 
 def load_rows():
@@ -78,7 +78,7 @@ def load_rows():
     con = sqlite3.connect(KNOWLEDGE_DOCS / "motors.db")
     con.row_factory = sqlite3.Row
     motors = [Document(
-        page_content=f"{r['jenis']} adalah motor {r['kategori'].lower()} merek {r['merk']} dengan mesin {r['volume_mesin_cc']} cc. Harga {rupiah(r['harga'])}.",
+        page_content=f"{r['jenis']} adalah motor {r['kategori'].lower()} merek {r['merk']} dengan mesin {r['volume_mesin_cc']} cc. Harga {format_rupiah(r['harga'])}.",
         metadata={"sumber": "motors", "topik": "produk"})
         for r in con.execute("SELECT * FROM motors ORDER BY id")]
     dealers = [Document(
@@ -89,23 +89,23 @@ def load_rows():
 
 
 def main():
-    chunks_pdf = load_chunks()
+    pdf_chunks = load_chunks()
     motors, dealers = load_rows()
-    semua = chunks_pdf + motors + dealers
-    print(f"{len(chunks_pdf)} chunk PDF + {len(motors)} motor + {len(dealers)} dealer = {len(semua)} dokumen")
+    all_docs = pdf_chunks + motors + dealers
+    print(f"{len(pdf_chunks)} chunk PDF + {len(motors)} motor + {len(dealers)} dealer = {len(all_docs)} dokumen")
 
     kwargs = dict(collection_name=COLLECTION, embedding_function=embeddings,
                   persist_directory=str(CHROMA_DIR), collection_metadata={"hnsw:space": "cosine"})
     Chroma(**kwargs).delete_collection()   # buang koleksi lama supaya aman dijalankan berulang
     store = Chroma(**kwargs)
-    store.add_documents(semua)
+    store.add_documents(all_docs)
     print(store._collection.count(), "dokumen tersimpan di", CHROMA_DIR)
 
     # cek cepat: satu pencarian
-    tanya = "Berapa lama batas waktu mengajukan klaim garansi?"
-    print(f"\nQ: {tanya}")
-    for doc, jarak in store.similarity_search_with_score(tanya, k=3):
-        print(f"  {jarak:.3f}  [{doc.metadata['sumber'][:2]}] {doc.metadata.get('sub')}")
+    query = "Berapa lama batas waktu mengajukan klaim garansi?"
+    print(f"\nQ: {query}")
+    for doc, distance in store.similarity_search_with_score(query, k=3):
+        print(f"  {distance:.3f}  [{doc.metadata['sumber'][:2]}] {doc.metadata.get('sub')}")
 
 
 if __name__ == "__main__":
