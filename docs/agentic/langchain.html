@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangChain: tool sampai Agentic RAG</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  a { color:#111; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  h2 { font-size:20px; margin:48px 0 8px; padding-top:20px; border-top:1.5px solid #111; }
+  p { margin:8px 0; }
+  .lead { color:#666; max-width:62ch; }
+  .mut { color:#666; font-size:14px; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:4px 0; }
+  img { display:block; width:100%; height:auto; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border:1.5px solid #111; vertical-align:top; }
+  th { background:#f4f4f4; }
+  code { background:#f4f4f4; padding:1px 5px; font-size:14px; }
+  pre { background:#f4f4f4; border:1.5px solid #111; padding:12px 16px; margin:12px 0; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:none; padding:0; font-size:inherit; }
+  .box { border:1.5px solid #111; padding:12px 16px; margin:16px 0; background:#f4f4f4; }
+  @media (max-width:640px) { table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>LangChain: tool sampai Agentic RAG</h1>
+  <p class="lead">Enam topik LangChain <code>create_agent</code>, dari tool paling sederhana sampai retrieval yang dijadikan tool. Tiap topik punya satu notebook yang sudah dijalankan, dan semua hasil di halaman ini diambil dari eksekusi nyata, termasuk yang gagal. Latar belakang kenapa LangChain dulu baru LangGraph ada di <a href="langchain-langgraph.html">halaman perbandingan</a>.</p>
+
+  <div class="box">
+    <b>Cara menjalankan.</b> Notebook ada di <code>day2/examples/langchain/</code>.
+    <ul>
+      <li>Pasang paket (tutup kernel notebook dulu): <code>uv add langchain langgraph</code>. Diuji dengan <code>langchain</code> 1.6.0 dan <code>langgraph</code> 1.3.3.</li>
+      <li>Buat indeks Chroma sekali, dari root repo: <code>uv run day2/examples/langchain/index_dense.py</code>. Script ini mengindeks seluruh <code>knowledge-docs</code> (259 dokumen) ke <code>chroma_dense/</code> di samping script. Notebook 02, 05, dan 06 membukanya.</li>
+      <li>Model: <code>LLM_MODEL</code> di <code>.env</code> (diuji dengan <code>qwen3:4b-instruct</code> di Ollama, CPU). Jalankan notebook dengan working dir = folder notebook.</li>
+    </ul>
+  </div>
+
+  <h2>1. Tool</h2>
+  <p>Tool adalah fungsi Python biasa yang dibungkus agar LLM bisa memintanya dijalankan. LLM hanya menulis nama tool dan argumennya. Agent yang menjalankan, lalu hasilnya masuk lagi ke LLM. Yang LLM lihat dari sebuah tool: nama fungsi, docstring, dan skema argumen. Skema argumen ditulis sebagai kelas Pydantic dengan <code>Field(description=...)</code>, jadi deskripsi tiap argumen ikut terkirim ke LLM dan Pydantic memvalidasi argumen sebelum fungsi jalan. Docstring dan deskripsi field adalah petunjuk pemakaian, bukan hiasan.</p>
+<pre><code>class HitungCicilanInput(BaseModel):
+    harga: int = Field(description="Harga motor dalam rupiah, contoh 30000000")
+    dp_persen: float = Field(description="Uang muka dalam persen dari harga, contoh 15")
+    tenor_bulan: int = Field(description="Lama cicilan dalam bulan, contoh 24")
+
+@tool(args_schema=HitungCicilanInput)
+def hitung_cicilan(harga: int, dp_persen: float, tenor_bulan: int) -&gt; str:
+    """Hitung cicilan per bulan (tanpa bunga) dalam rupiah."""
+    ...
+
+agent = create_agent(model=llm, tools=[hitung_cicilan, waktu_sekarang],
+                     system_prompt=SYSTEM_PROMPT)
+hasil = agent.invoke({"messages": [{"role": "user", "content": "..."}]})</code></pre>
+  <p>Urutan pesan dalam satu putaran: <code>human</code> (pertanyaan), <code>ai</code> (meminta tool), <code>tool</code> (hasil), <code>ai</code> (jawaban).</p>
+  <table>
+    <tr><th>Pertanyaan</th><th>Yang terjadi (eksekusi nyata)</th></tr>
+    <tr><td>Motor harga 30.000.000, DP 15%, tenor 24 bulan, cicilan?</td><td>Memanggil <code>hitung_cicilan</code> dengan argumen yang benar, hasil Rp 1.062.500</td></tr>
+    <tr><td>Halo, selamat pagi!</td><td>Dijawab langsung, tanpa tool</td></tr>
+    <tr><td>Tanggal berapa, dan cicilan 20.000.000, DP 20%, 12 bulan?</td><td>Dua tool dipanggil sekaligus dalam satu putaran: <code>waktu_sekarang</code> dan <code>hitung_cicilan</code> (Rp 1.333.333)</td></tr>
+  </table>
+  <ul>
+    <li><b>Batas:</b> argumen yang LLM tulis bisa salah, dan model kecil lebih sering salah memilih tool. Skema Pydantic menolak tipe yang salah, tapi tidak tahu apakah angkanya masuk akal. Tool yang berdampak perlu validasi dan persetujuan manusia (topik 5).</li>
+  </ul>
+  <p class="mut">Notebook: <code>01_tool.ipynb</code></p>
+
+  <h2>2. Retrieval jadi tool (Agentic RAG)</h2>
+  <img src="img/agentic-rag.svg" alt="Pipeline tetap: pertanyaan, query transform, retrieve, rerank, generate, jawaban. Agentic RAG: pertanyaan masuk ke agent LLM yang bisa memanggil tool cari_dokumen berulang kali sebelum menjawab">
+  <p>Di pipeline Day 1, langkahnya tetap. Di sini retrieval dibungkus jadi satu tool, dan LLM yang memutuskan kapan mencari, mencari apa, dan berapa kali. Query transform diambil alih LLM: dia yang memecah pertanyaan dan menulis query pencarian.</p>
+<pre><code>class CariDokumenInput(BaseModel):
+    pertanyaan: str = Field(description="Topik yang dicari, satu topik per pencarian. Tulis lengkap, jangan pakai kata ganti.")
+
+@tool(args_schema=CariDokumenInput)
+def cari_dokumen(pertanyaan: str) -&gt; str:
+    """Cari informasi di dokumen perusahaan CWM: produk, harga, garansi, kredit, servis, dealer, FAQ."""
+    hasil = store.similarity_search(pertanyaan, k=4)
+    return "\n\n".join(f"[{i}] ({d.metadata['sumber']}) {d.page_content}" for i, d in enumerate(hasil, 1))</code></pre>
+  <p>Pertanyaan uji sama dengan <code>day1/examples/rag_generation</code>: riwayat "Kencana Rimba 160 CBS harganya berapa?", lalu "Mesinnya berapa cc? Terus garansi mesin motor CWM berapa lama, uang muka minimal kalau kredit motor matic berapa, dan servis pertama gratis atau tidak?".</p>
+  <table>
+    <tr><th>Eksekusi nyata</th><th>Pencarian yang LLM tulis</th><th>Hasil</th></tr>
+    <tr><td>Notebook (final)</td><td>3: garansi mesin, DP kredit matic, servis pertama gratis. Poin mesin dijawab tanpa mencari</td><td>Keempat poin benar: 160 cc, garansi 3 tahun atau 30.000 km, DP 15%, servis pertama gratis jasa. Poin mesin tidak berdasarkan dokumen, kemungkinan dari angka di nama model</td></tr>
+    <tr><td>Eksekusi sebelumnya (kode sama, sebelum argumen tool ditulis dengan Pydantic)</td><td>4, termasuk <i>cc mesin Kencana Rimba 160 CBS</i> (menyelesaikan "mesinnya" dari riwayat)</td><td>Tiga poin benar, masa garansi tidak ketemu (jawaban: "tidak disebutkan secara eksplisit")</td></tr>
+    <tr><td>Sapaan ("Halo, selamat siang!")</td><td>0</td><td>Dijawab langsung</td></tr>
+  </table>
+  <ul>
+    <li><b>Kelebihan dibanding pipeline tetap:</b> pertanyaan yang tidak butuh retrieval tidak mencari. Pertanyaan multi-poin dipecah sendiri oleh LLM, tanpa kita menulis langkah decomposition.</li>
+    <li><b>Kekurangan:</b> jumlah pencarian dan waktu per pertanyaan tidak tetap, dan hasilnya berubah antar-eksekusi: sekali poin garansi hilang, sekali lengkap tetapi poin mesin dijawab tanpa mencari. Tool di sini tidak memakai reranking, sedangkan pipeline Day 1 punya reranking yang menaikkan chunk garansi. Satu kali jalan tidak cukup untuk menyimpulkan, ukur dengan golden set yang sama.</li>
+    <li><b>Mengganti isi tool:</b> tool bisa dibuat lebih dari satu (dense, BM25, SQL <code>motors.db</code>), dan LLM memilih per pertanyaan. Belum dicoba di notebook ini, baru dense.</li>
+  </ul>
+  <p class="mut">Notebook: <code>02_agentic_rag.ipynb</code> (termasuk chat Gradio dengan streaming). Script indeks: <code>index_dense.py</code>.</p>
+
+  <h2>3. Memori percakapan</h2>
+  <p>Agent tidak mengingat antar-pemanggilan. Di <code>simple_chat</code>, ingatan dikirim ulang oleh Gradio lewat <code>history</code>. LangChain punya alternatif: <b>checkpointer</b> menyimpan percakapan per <code>thread_id</code>, jadi cukup kirim pesan baru.</p>
+<pre><code>agent = create_agent(model=llm, tools=[], system_prompt=SYSTEM_PROMPT,
+                     checkpointer=InMemorySaver())
+config = {"configurable": {"thread_id": "budi"}}
+agent.invoke({"messages": [{"role": "user", "content": "Namaku Budi ..."}]}, config)</code></pre>
+  <table>
+    <tr><th>Kondisi</th><th>Hasil (eksekusi nyata)</th></tr>
+    <tr><td>Tanpa checkpointer, "Siapa namaku tadi?"</td><td>Tidak tahu</td></tr>
+    <tr><td>Thread <code>budi</code>, pertanyaan yang sama</td><td>"Namaku Budi."</td></tr>
+    <tr><td>Thread <code>sari</code>, pertanyaan yang sama</td><td>Tidak tahu (percakapan terpisah)</td></tr>
+  </table>
+  <ul>
+    <li>Di Gradio, <code>session_hash</code> dipakai sebagai <code>thread_id</code>, jadi dua tab browser = dua percakapan. Diuji lewat <code>gradio_client</code> dengan dua giliran, riwayat terbawa.</li>
+    <li><b>Batas:</b> <code>InMemorySaver</code> hilang saat proses mati dan memakan memori. Untuk produksi ada checkpointer database di paket terpisah, belum dicoba. Riwayat yang terus tumbuh perlu diringkas (<code>SummarizationMiddleware</code>, topik 5, belum dicoba).</li>
+  </ul>
+  <p class="mut">Notebook: <code>03_memory.ipynb</code></p>
+
+  <h2>4. Structured output</h2>
+  <p>LLM mengisi sebuah skema Pydantic, hasilnya objek Python yang tervalidasi, bukan teks yang di-parse sendiri. Kasus di notebook: pesan pelanggan jadi <code>topik</code>, <code>motor</code>, <code>mendesak</code>, <code>ringkasan</code>.</p>
+<pre><code>class PesanPelanggan(BaseModel):
+    topik: Literal["produk", "harga", "garansi", "kredit", "servis", "dealer", "keluhan", "lainnya"]
+    motor: Optional[str]
+    mendesak: bool
+    ringkasan: str
+
+agent = create_agent(model=llm, tools=[], system_prompt=..., response_format=PesanPelanggan)
+hasil["structured_response"]   # objek PesanPelanggan</code></pre>
+  <table>
+    <tr><th>Pesan</th><th>Hasil (eksekusi nyata)</th><th>Benar?</th></tr>
+    <tr><td>Kencana Rimba 160 mogok di jalan tol, baru servis kemarin</td><td>servis, motor Kencana Rimba 160, mendesak</td><td>Ya</td></tr>
+    <tr><td>Beli matic 125 cc, DP minimalnya?</td><td>kredit, motor "matic 125 cc"</td><td>Topik ya, field motor kurang tepat (bukan nama model)</td></tr>
+    <tr><td>Dealer resmi di Malang?</td><td>dealer, tanpa motor</td><td>Ya</td></tr>
+    <tr><td>Garansi mesin motor saya sampai kapan?</td><td>garansi, motor "CBR250R"</td><td>Motor karangan: tidak ada motor yang disebut</td></tr>
+    <tr><td>Terima kasih, pelayanannya bagus.</td><td>Gagal: error 400, "Cannot have 2 or more assistant messages at the end of the list"</td><td>Tidak (pemanggilan gagal)</td></tr>
+    <tr><td>Rem motor saya blong, tolong cepat!</td><td>servis, mendesak, jadi masuk antrean darurat</td><td>Ya</td></tr>
+  </table>
+  <ul>
+    <li><b>Kelebihan:</b> hasilnya langsung dipakai di kode (percabangan, antrean, database).</li>
+    <li><b>Batas yang nyata di model kecil:</b> skema menjamin bentuk, bukan kebenaran. Satu pesan tanpa topik jelas membuat pemanggilan gagal, dan field opsional bisa terisi karangan. Strategi <code>ProviderStrategy</code> (skema JSON dari penyedia model) yang dicoba terpisah pernah kehabisan waktu pada pesan lain. Bungkus dengan <code>try/except</code>, periksa nilai, dan ukur dengan contoh berlabel. Ini juga kriteria memilih model di Day 3.</li>
+  </ul>
+  <p class="mut">Notebook: <code>04_structured_output.ipynb</code></p>
+
+  <h2>5. Middleware</h2>
+  <p>Middleware menyela loop agent di titik tertentu, jadi perilaku agent bisa disesuaikan tanpa menulis ulang loop. Ini yang menentukan kapan <code>create_agent</code> cukup. Di versi terpasang ada antara lain <code>ToolCallLimitMiddleware</code>, <code>ModelCallLimitMiddleware</code>, <code>HumanInTheLoopMiddleware</code>, <code>SummarizationMiddleware</code>, <code>ModelFallbackMiddleware</code>, <code>ToolRetryMiddleware</code>, <code>PIIMiddleware</code>, dan dekorator seperti <code>@wrap_tool_call</code> untuk membuat sendiri. Tiga yang dicoba:</p>
+  <table>
+    <tr><th>Contoh</th><th>Hasil (eksekusi nyata)</th></tr>
+    <tr><td><code>ToolCallLimitMiddleware(run_limit=2)</code> di agent Agentic RAG</td><td>Agent menulis tiga pencarian, satu ditolak dengan hasil tool "Tool call limit exceeded. Do not make additional tool calls." dan poin servis pertama jadi "tidak disebutkan". Di eksekusi sebelumnya agent menyiasati dengan menggabungkan empat topik jadi satu query: batas tidak terpicu dan jawaban memburuk (DP "tidak disebutkan", padahal ada).</td></tr>
+    <tr><td><code>HumanInTheLoopMiddleware(interrupt_on={"ajukan_kredit": True})</code> + checkpointer</td><td>Agent berhenti sebelum tool jalan dan mengembalikan <code>__interrupt__</code> berisi nama tool dan argumen. <code>approve</code>: tool jalan, pengajuan tercatat. <code>reject</code> dengan alasan: tool tidak jalan, LLM menyampaikan alasannya.</td></tr>
+    <tr><td><code>@wrap_tool_call</code> buatan sendiri (log nama tool, argumen, lama)</td><td>Tercatat: <code>cari_dokumen(...)</code> 2,16 detik. Jawaban benar (DP 15%).</td></tr>
+  </table>
+<pre><code>agent = create_agent(model=llm, tools=[ajukan_kredit], system_prompt=...,
+    middleware=[HumanInTheLoopMiddleware(interrupt_on={"ajukan_kredit": True})],
+    checkpointer=InMemorySaver())
+agent.invoke(pesan, config)                                            # berhenti
+agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}), config)   # lanjut</code></pre>
+  <ul>
+    <li><b>Batas antara LangChain dan LangGraph:</b> middleware mengubah perilaku di dalam loop standar (batas, persetujuan, logging, ringkas riwayat). Kalau yang berbeda adalah bentuk alurnya (cabang bersyarat, beberapa agent bergantian, siklus buatan sendiri), itu wilayah LangGraph.</li>
+    <li><b>Peringatan:</b> batas yang ketat bisa membuat LLM menyiasati dengan query gabungan yang hasilnya lebih buruk. Pilih nilainya dari pengukuran.</li>
+  </ul>
+  <p class="mut">Notebook: <code>05_middleware.ipynb</code></p>
+
+  <h2>6. Streaming dan debugging</h2>
+  <p><code>agent.stream</code> mengeluarkan hasil per langkah. <code>stream_mode="updates"</code>: satu kejadian per langkah (node <code>model</code> memutuskan, node <code>tools</code> menjalankan). <code>stream_mode="messages"</code>: potongan token, dipakai untuk chat Gradio. Hasil tool ikut keluar di mode ini, jadi di chat Gradio perlu disaring.</p>
+  <table>
+    <tr><th>Langkah (eksekusi nyata, pertanyaan multi-poin)</th><th>Waktu</th></tr>
+    <tr><td><code>model</code>: LLM menulis tiga pencarian</td><td>14,0 detik</td></tr>
+    <tr><td><code>tools</code>: tiga pencarian dijalankan</td><td>sekitar 2,2 detik total</td></tr>
+    <tr><td><code>model</code>: LLM menulis jawaban dari hasil pencarian</td><td>19,1 detik</td></tr>
+    <tr><td>Total</td><td>35,4 detik</td></tr>
+  </table>
+  <ul>
+    <li>Di CPU, waktu agent hampir seluruhnya waktu LLM, jadi jumlah panggilan LLM yang menentukan, bukan pencariannya. Angkanya bervariasi antar-eksekusi: di eksekusi sebelumnya dua langkah LLM itu 22 dan 29 detik, dan langkah jawaban akhir pernah 85 detik.</li>
+    <li>Saat jawaban salah, lihat dulu urutan langkahnya: salahnya di query pencarian, di hasil yang terambil, atau di jawaban.</li>
+    <li>Tracing layanan (LangSmith) belum dicoba.</li>
+  </ul>
+  <p class="mut">Notebook: <code>06_streaming.ipynb</code></p>
+
+  <h2>Ringkasan: kapan LangChain cukup</h2>
+  <table>
+    <tr><th>Kebutuhan</th><th>Cukup dengan <code>create_agent</code>?</th></tr>
+    <tr><td>Beberapa tool, loop standar</td><td>Ya (topik 1, 2)</td></tr>
+    <tr><td>Riwayat per pengguna</td><td>Ya, checkpointer (topik 3)</td></tr>
+    <tr><td>Keluaran berbentuk objek</td><td>Ya, dengan penjagaan karena model kecil (topik 4)</td></tr>
+    <tr><td>Batas, persetujuan manusia, logging, ringkas riwayat</td><td>Ya, middleware (topik 5)</td></tr>
+    <tr><td>Alur bercabang atau beberapa agent bergantian, siklus buatan sendiri</td><td>Tidak, pindah ke LangGraph</td></tr>
+  </table>
+
+  <h2>Belum diverifikasi</h2>
+  <ul>
+    <li><code>SummarizationMiddleware</code>, <code>ModelFallbackMiddleware</code>, <code>ToolRetryMiddleware</code>, <code>PIIMiddleware</code>.</li>
+    <li>Checkpointer yang menyimpan ke database, dan LangSmith.</li>
+    <li>Agentic RAG dengan lebih dari satu retriever (BM25, SQL), dan dengan reranking di dalam tool.</li>
+    <li>Model yang lebih kuat dari <code>qwen3:4b-instruct</code>: hasil di halaman ini sangat bergantung pada model 4B di CPU, dan satu eksekusi per notebook.</li>
+    <li>Sel terakhir (<code>launch(inbrowser=True)</code>) di notebook 02 dan 03 tidak dijalankan. Fungsi chat-nya diuji lewat <code>gradio_client</code>.</li>
+  </ul>
+</main>
+</body>
+</html>
