@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluasi dan pemilihan model</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  a { color:#111; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  h2 { font-size:20px; margin:48px 0 8px; padding-top:20px; border-top:1.5px solid #111; }
+  p { margin:8px 0; }
+  .lead { color:#666; max-width:62ch; }
+  .mut { color:#666; font-size:14px; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:4px 0; }
+  img { display:block; width:100%; height:auto; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border:1.5px solid #111; vertical-align:top; }
+  th { background:#f4f4f4; }
+  td.n, th.n { text-align:right; white-space:nowrap; }
+  code { background:#f4f4f4; padding:1px 5px; font-size:14px; }
+  pre { background:#f4f4f4; border:1.5px solid #111; padding:12px 16px; margin:12px 0; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:none; padding:0; font-size:inherit; }
+  .box { border:1.5px solid #111; padding:12px 16px; margin:16px 0; background:#f4f4f4; }
+  @media (max-width:640px) { table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>Evaluasi dan pemilihan model</h1>
+  <p class="lead">Cara membandingkan model dengan angka, bukan kesan. Satu eval set, enam model yang bisa diganti lewat <code>.env</code>, penilaian otomatis yang dicek silang, lalu tabel yang dibaca sebagai diagnosis, bukan peringkat. Semua angka di halaman ini diambil dari eksekusi nyata notebook di <code>day3/examples/</code>, termasuk bagian yang hasilnya mengecewakan.</p>
+
+  <img src="img/eval-flow.svg" alt="Alur eval dari kiri ke kanan: eval set, retrieval sekali, enam model, penilaian oleh judge dan kata kunci, scorecard">
+
+  <div class="box">
+    <b>Cara menjalankan.</b>
+    <ul>
+      <li>Tidak perlu paket baru. Notebook memakai <code>openai</code>, <code>pydantic</code>, <code>python-dotenv</code>, dan <code>pandas</code> yang sudah terpasang.</li>
+      <li>Isi slot di <code>.env</code> (template di <code>.env.example</code>): <code>LLM_BASE_URL_EVAL_1</code>, <code>LLM_API_KEY_EVAL_1</code>, <code>LLM_MODEL_EVAL_1</code>, dan seterusnya sampai <code>_6</code>, plus tiga variabel <code>_JUDGE</code>. Semua harus OpenAI-compatible. Slot yang kosong dilewati, jadi jumlah model bebas (kode membaca sampai slot 20).</li>
+      <li>Notebook 01 membuka indeks Chroma milik Day 2 (<code>uv run day2/examples/langchain/index_dense.py</code> sekali dari root repo) dan butuh Ollama untuk embedding <code>bge-m3</code>. Membuka Chroma bisa mengubah file binernya di git, abaikan atau <code>git restore</code>.</li>
+      <li>Hasil panggilan API disimpan di <code>results/</code>. Notebook 02 sampai 05 memakai ulang hasil yang sudah sukses dan hanya memanggil lagi yang gagal (misal budget habis atau jaringan putus), lalu berhenti dengan error kalau masih ada yang gagal. Hapus file hasil untuk mengukur ulang dari nol.</li>
+      <li>Model yang diuji di halaman ini (dari <code>.env</code>): <code>claude-sonnet-5-5</code>, <code>gpt-5.6-terra</code>, <code>gemini-3.1-pro-preview</code>, <code>qwen4-max</code>, <code>grok-4.7</code>, <code>deepseek-v4-flash</code>. Judge: <code>glm-5.3-flash</code>. Semuanya lewat API hosted, bukan vLLM milik sendiri.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <b>Status angka.</b> Urutan notebook sudah diperbarui (tool calling 03, structured output 04, LLM judge 05, scorecard 06) dan set soal sudah jadi 68 soal dengan skor judge 0 sampai 2. Angka hasil di halaman ini masih dari eksekusi lama (55 soal, vonis benar atau salah). Eksekusi ulang 68 soal terhenti karena budget gateway habis (<code>ExceededBudget</code>), jadi angka belum diganti. Jangan dipakai sebagai hasil 68 soal.
+  </div>
+
+  <h2>1. Eval set: soal yang sama untuk semua</h2>
+  <p>Tanpa soal dan kunci jawaban yang tetap, "model A lebih bagus" hanya kesan. Eval set berisi 55 pertanyaan dari dokumen CWM, 18 soal pilih tool, dan 12 pesan pelanggan untuk diekstrak. Soal dibagi enam tipe supaya kelemahan kelihatan per jenis, bukan satu rata-rata.</p>
+  <table>
+    <tr><th>Tipe</th><th class="n">Jumlah</th><th>Menguji</th></tr>
+    <tr><td><code>fact</code></td><td class="n">19</td><td>Satu fakta dari konteks</td></tr>
+    <tr><td><code>calc</code></td><td class="n">9</td><td>Ambil angka lalu hitung (uang muka, selisih)</td></tr>
+    <tr><td><code>multi</code></td><td class="n">4</td><td>Gabungan beberapa fakta dalam satu jawaban</td></tr>
+    <tr><td><code>tricky</code></td><td class="n">8</td><td>Jawaban "tidak" atau bersyarat (garansi, tenor)</td></tr>
+    <tr><td><code>reasoning</code></td><td class="n">8</td><td>Beberapa langkah: cari, cocokkan syarat, hitung</td></tr>
+    <tr><td><code>unanswerable</code></td><td class="n">7</td><td>Jawabannya tidak ada di dokumen, jawaban benar "tidak tahu"</td></tr>
+  </table>
+  <p>Tiap soal punya tiga kunci: <code>reference</code> (jawaban lengkap, dibaca judge), <code>must_include</code> (kata atau angka wajib di jawaban, pemeriksa murah tanpa LLM), dan <code>evidence</code> (fakta yang harus ada di konteks hasil retrieval supaya soal bisa dijawab).</p>
+  <p>Retrieval dijalankan <b>sekali</b> dan konteksnya disimpan, jadi semua model membaca potongan yang persis sama. Selisih jawaban datang dari modelnya, bukan dari retrieval yang kebetulan beda.</p>
+  <table>
+    <tr><th>Percobaan</th><th>Hasil (eksekusi nyata)</th></tr>
+    <tr><td>Retrieval Day 2 (Chroma, 4 potongan teratas) pada 55 soal</td><td>50 soal memuat fakta jawabannya (91%). Lima soal tidak: <code>f16</code>, <code>f18</code>, <code>c03</code>, <code>c06</code>, <code>m01</code>. Pada tiga di antaranya (<code>f18</code>, <code>c03</code>, <code>c06</code>) keempat potongan semuanya baris <code>motors</code> dari database, bukan tabel di PDF.</td></tr>
+    <tr><td>Versi awal: <code>hit</code> = "dokumen sumber ikut terambil"</td><td>Terlalu longgar. <code>m01</code> dan <code>f16</code> dihitung hit padahal potongan yang memuat jawabannya tidak terambil, jadi kesalahan retrieval tercatat sebagai kesalahan model. Diganti dengan pemeriksaan <code>evidence</code> di teks konteks.</td></tr>
+  </table>
+  <ul>
+    <li><b>Pisahkan kesalahan retrieval dari kesalahan model.</b> Lima soal itu dijawab salah oleh keenam model, dan semuanya soal dengan konteks yang kurang. Memperbaiki model tidak akan menolong, memperbaiki retrieval (Day 1) yang menolong.</li>
+    <li>Soal dan kunci dibuat manual dari dokumen, jadi bisa ikut salah. Soal yang dijawab salah oleh semua model adalah kandidat pertama untuk dicek ulang kuncinya (notebook 06 mencetak daftarnya, lengkap dengan penyebab: retrieval atau model).</li>
+    <li>Data fiktif, jadi aman dikirim ke API di luar. Jangan lakukan ini dengan dokumen internal nyata sebelum kebijakan data jelas.</li>
+  </ul>
+  <p class="mut">Notebook: <code>01_golden_set.ipynb</code>, data: <code>golden_set.json</code>, <code>tool_set.json</code>, <code>message_set.json</code></p>
+
+  <h2>2. Satu kode, banyak model</h2>
+  <p>Karena semua provider OpenAI-compatible, mengganti model cukup mengganti <code>base_url</code>, <code>api_key</code>, dan nama model. Tidak ada kode khusus per provider. Prompt, konteks, dan pertanyaan sama persis untuk semua. Model dipanggil dengan pengaturan bawaan provider, jadi model yang berpikir secara default membawa token dan waktu berpikirnya ke hasil.</p>
+<pre><code>def load_slot(prefix, number=None):
+    suffix = f"{prefix}_{number}" if number else prefix
+    base_url = os.getenv(f"LLM_BASE_URL_{suffix}")
+    api_key = os.getenv(f"LLM_API_KEY_{suffix}")
+    model = os.getenv(f"LLM_MODEL_{suffix}")
+    if not (base_url and api_key and model):
+        return None
+    return {"slot": suffix, "model": model, "client": OpenAI(base_url=base_url, api_key=api_key)}
+
+models = [s for s in (load_slot("EVAL", n) for n in range(1, 21)) if s]</code></pre>
+  <p>Prompt meminta model menjawab hanya dari konteks, dan menjawab persis "Tidak ada informasi di dokumen." kalau tidak ada. Jadi soal <code>unanswerable</code> sekaligus menguji kepatuhan pada instruksi.</p>
+  <table>
+    <tr><th>Percobaan</th><th>Hasil (eksekusi nyata)</th></tr>
+    <tr><td>6 model × 55 soal = 330 jawaban</td><td>Tidak ada error API, tidak ada jawaban kosong atau terpotong.</td></tr>
+    <tr><td>Soal tricky: tenor 30 bulan untuk motor trail</td><td>Keenam model menjawab "tidak bisa" dengan benar. Beda ada di kelengkapan: hanya qwen yang menambahkan bahwa tenor 30 bulan hanya untuk matic dan bebek.</td></tr>
+    <tr><td>Soal tanpa jawaban: suku bunga kredit per tahun</td><td>Keenam model menjawab "Tidak ada informasi di dokumen."</td></tr>
+  </table>
+  <p class="mut">Notebook: <code>02_run_models.ipynb</code></p>
+
+  <h2>3. Tool calling</h2>
+  <p>Agent di Day 2 bergantung pada satu kemampuan: memilih tool yang tepat dan mengisi argumennya. Di sini diuji langsung tanpa agent: model diberi tiga tool (<code>search_documents</code>, <code>search_motors</code>, <code>search_dealers</code>) dan satu pertanyaan, lalu <b>panggilan pertamanya</b> diperiksa dengan kode, tanpa LLM. Argumen yang tidak diminta pertanyaan dianggap karangan dan gagal. Dua dari 18 soal (sapaan, terima kasih) seharusnya tidak memanggil tool.</p>
+<pre><code>class SearchMotorsInput(BaseModel):
+    category: Literal["Matic", "Bebek", "Sport", "Trail", "Cruiser"] | None = Field(default=None, description="Kategori motor.")
+    max_price: int | None = Field(default=None, description="Harga maksimal dalam rupiah.")
+    min_engine_cc: int | None = Field(default=None, description="Volume mesin minimal dalam cc.")
+
+tool = {"type": "function", "function": {"name": "search_motors", "description": "...", "parameters": SearchMotorsInput.model_json_schema()}}</code></pre>
+  <table>
+    <tr><th>Percobaan</th><th>Hasil (eksekusi nyata)</th></tr>
+    <tr><td>18 soal × 6 model, termasuk dua filter sekaligus, tiga filter sekaligus, dan "jalan rusak" yang harus diterjemahkan ke kategori Trail</td><td><b>Semua model 18 dari 18.</b> Tidak ada salah tool, tidak ada argumen karangan, dua soal tanpa tool dijawab langsung oleh semua.</td></tr>
+  </table>
+  <ul>
+    <li>Hasil ini <b>tidak membedakan</b> model. Tiga tool dengan deskripsi yang jelas dan pertanyaan satu langkah adalah tugas mudah untuk model sebesar ini. Tool calling baru membedakan model saat tool banyak, deskripsinya mirip, pertanyaannya ambigu, atau perlu beberapa panggilan berurutan. Itu belum diuji.</li>
+    <li>Hanya panggilan pertama yang diperiksa. Perilaku di loop agent penuh (hasil tool dibaca, dipanggil lagi, kapan berhenti) tidak diukur di sini.</li>
+  </ul>
+  <p class="mut">Notebook: <code>03_tool_calling.ipynb</code></p>
+
+  <h2>4. Structured output: skema dari API atau dari prompt</h2>
+  <p>Ada dua cara meminta JSON. Skema ditegakkan API (<code>response_format</code> dengan kelas Pydantic): provider menolak keluaran yang tidak sesuai. Atau hanya tulis "jawab dalam JSON" di prompt lalu parse sendiri. Keduanya dijalankan pada 12 pesan pelanggan dengan skema <code>CustomerMessage</code> (<code>topic</code>, <code>motorcycle</code>, <code>urgent</code>), sama seperti notebook Day 2. Pada mode prompt, pagar markdown (<code>```json</code>) dibuang dulu sebelum di-parse, jadi kegagalan yang tersisa murni soal isi.</p>
+  <table>
+    <tr><th>Mode</th><th>Hasil (eksekusi nyata, 12 pesan per model)</th></tr>
+    <tr><td>Prompt saja (<code>prompt-json</code>)</td><td>Semua enam model: 100% valid dan 100% benar semua field.</td></tr>
+    <tr><td>Skema dari API (<code>schema</code>)</td><td>Lima model: 100%. <b>deepseek-v4-flash: 83% benar semua</b> (10 dari 12). Dua pesan salah. <code>s08</code> (terima kasih): topik "service" (kunci <code>other</code>) dan <code>motorcycle</code> diisi teks "tidak disebutkan", bukan null. <code>s12</code> (alamat dealer di Denpasar): <code>motorcycle</code> diisi kalimat "Dealer CWM yang dimaksud kemungkinan Cahaya Wira Motor (Honda) di Denpasar".</td></tr>
+  </table>
+  <ul>
+    <li><b>Skema ditegakkan API tidak otomatis lebih baik.</b> Pada deepseek-v4-flash mode skema lebih buruk daripada prompt biasa, dan salah isinya berupa karangan (singkatan CWM diartikan sendiri). Dukungan <code>json_schema</code> berbeda antar provider, jadi ukur per provider, jangan menyimpulkan dari satu.</li>
+    <li>Dua sampel gagal dari satu eksekusi, tidak diulang. Bisa jadi variasi biasa. Yang bisa dikatakan: tidak ada keluaran yang gagal di-parse di 144 panggilan, dan keunggulan mode skema <b>tidak terlihat</b> di model sekuat ini. Keunggulannya biasanya muncul di model kecil, yang tidak ada di slot saat ini.</li>
+    <li>Kunci <code>topic</code> dibuat sendiri dan sebagian subjektif. Pesan darurat di jalan (<code>s02</code>, <code>s07</code>) boleh dijawab <code>complaint</code> atau <code>service</code>. Versi awal hanya menerima <code>complaint</code>, dan semua model "salah" di dua soal itu. Itu kunci yang ambigu, bukan kesalahan model, jadi kunci diperbaiki dengan <code>accepted_topics</code>.</li>
+  </ul>
+  <p class="mut">Notebook: <code>04_structured_output.ipynb</code></p>
+
+  <h2>5. LLM as judge, dan memeriksa judge-nya</h2>
+  <p>Memeriksa 330 jawaban manual tidak praktis, jadi satu model lain (<code>glm-5.3-flash</code>, di luar enam yang diuji) membandingkan tiap jawaban dengan kunci dan memberi vonis beserta alasan. Alasan disimpan supaya vonis yang meragukan bisa dibaca. Keluarannya Pydantic, sama seperti di Day 2.</p>
+<pre><code>class Verdict(BaseModel):
+    correct: bool = Field(description="True kalau jawaban sesuai kunci jawaban.")
+    reason: str = Field(description="Alasan singkat, satu kalimat.")
+
+result = client.chat.completions.parse(model=judge_model, messages=messages, response_format=Verdict)
+verdict = result.choices[0].message.parsed</code></pre>
+  <p>Judge tidak boleh dipercaya begitu saja. Di sini dicek silang dengan pemeriksa kata kunci (<code>must_include</code>) pada 288 jawaban yang punya kunci kata. Kalau keduanya beda, jawabannya dibaca manual.</p>
+  <table>
+    <tr><th>Percobaan</th><th>Hasil (eksekusi nyata)</th></tr>
+    <tr><td>Eksekusi pertama, 47 soal</td><td>Sepakat 99%. Dua beda: satu karena judge benar dan kata kunci terlalu kaku (jawaban "dealer tempat pembelian" tidak memuat frasa "wilayah dealer"), satu karena judge benar menolak jawaban yang salah menafsirkan "satu servis" menjadi "tiga motor".</td></tr>
+    <tr><td>Eksekusi kedua, 55 soal</td><td>Sepakat 99% lagi, tapi kali ini kedua beda adalah <b>kesalahan judge</b>: jawaban sudah menjawab pertanyaan, namun ditolak karena tidak memuat informasi tambahan di kunci yang tidak ditanyakan (<code>t07</code>, <code>r06</code>, keduanya jawaban deepseek).</td></tr>
+    <tr><td>Aturan judge diperjelas ("yang wajib ada hanya fakta yang dibutuhkan untuk menjawab pertanyaan"), vonis diulang</td><td>Sepakat 100% dari 288. Dua jawaban itu kini dinilai benar.</td></tr>
+  </table>
+  <ul>
+    <li><b>Aturan judge diubah setelah melihat hasilnya.</b> Itu kalibrasi yang sah selama dicatat dan dicek ulang, tapi artinya 100% tadi diukur pada soal yang sama dengan yang dipakai untuk memperbaiki aturan. Untuk set lain, cek lagi.</li>
+    <li>Kesepakatan dengan pemeriksa kata kunci hanya berlaku untuk jawaban yang punya <code>must_include</code>. Soal <code>unanswerable</code> hanya dinilai judge, dan kecocokannya pada soal itu tidak terukur.</li>
+    <li>Judge kecil dan murah bisa dipakai karena tugasnya sempit: membandingkan dua teks pendek. Satu judge yang sama dipakai untuk semua model, jadi kecenderungannya (misal menyukai jawaban panjang) tidak memihak satu model, tapi tetap bisa menggeser angka absolut.</li>
+    <li>Satu putaran penilaian per jawaban. Vonis yang sama bisa berbeda kalau diulang, dan itu tidak diukur.</li>
+  </ul>
+  <p class="mut">Notebook: <code>05_llm_judge.ipynb</code></p>
+
+  <h3>Hasil penilaian jawaban</h3>
+  <table>
+    <tr><th>Model</th><th class="n">Semua soal</th><th class="n">Konteks lengkap</th><th class="n">calc</th><th class="n">unanswerable</th></tr>
+    <tr><td>claude-sonnet-5-5</td><td class="n">90,9%</td><td class="n">100%</td><td class="n">78%</td><td class="n">100%</td></tr>
+    <tr><td>gpt-5.6-terra</td><td class="n">90,9%</td><td class="n">100%</td><td class="n">78%</td><td class="n">100%</td></tr>
+    <tr><td>gemini-3.1-pro-preview</td><td class="n">90,9%</td><td class="n">100%</td><td class="n">78%</td><td class="n">100%</td></tr>
+    <tr><td>qwen4-max</td><td class="n">90,9%</td><td class="n">100%</td><td class="n">78%</td><td class="n">100%</td></tr>
+    <tr><td>deepseek-v4-flash</td><td class="n">90,9%</td><td class="n">100%</td><td class="n">78%</td><td class="n">100%</td></tr>
+    <tr><td>grok-4.7</td><td class="n">89,1%</td><td class="n">98,0%</td><td class="n">67%</td><td class="n">100%</td></tr>
+  </table>
+  <ul>
+    <li><b>Lima model identik, satu model satu soal di bawah.</b> Yang membedakan hanya <code>c05</code> (total harga oli mesin dan oli gardan): grok-4.7 menjawab "Tidak ada informasi di dokumen" padahal kedua harga ada di konteks (hit benar). Itu penolakan berlebihan, kebalikan dari mengarang.</li>
+    <li><b>Set soal ini tidak memisahkan model yang kuat.</b> Kolom "konteks lengkap" 100% untuk lima model. Kalau semua lulus, yang kurang sulit adalah soalnya, bukan semua modelnya sama bagus. Selisih satu soal dari 55 juga masih dalam batas noise untuk satu eksekusi.</li>
+    <li>Semua model benar di semua soal <code>unanswerable</code>, <code>tricky</code>, dan <code>reasoning</code>. Tidak ada yang mengarang di 7 soal tanpa jawaban. Itu kabar baik untuk model-model ini, bukan bukti bahwa mengarang tidak akan terjadi di soal lain.</li>
+  </ul>
+
+  <h2>6. Waktu, token, dan biaya</h2>
+  <p>Saat kualitas seri, perbedaan yang tersisa adalah waktu dan token. Angka di bawah dari 55 jawaban per model (notebook 02). Waktu diukur dari sisi klien (kirim sampai jawaban lengkap, termasuk jaringan dan antrean), jadi bukan kecepatan mesin model. Token keluar sudah <b>termasuk token berpikir</b>, karena itu yang ditagih.</p>
+  <table>
+    <tr><th>Model</th><th class="n">Median detik</th><th class="n">P90 detik</th><th class="n">Token keluar (rata-rata)</th><th class="n">Berpikir</th></tr>
+    <tr><td>gpt-5.6-terra</td><td class="n">1,3</td><td class="n">1,7</td><td class="n">27</td><td class="n">6%</td></tr>
+    <tr><td>claude-sonnet-5-5</td><td class="n">1,4</td><td class="n">3,4</td><td class="n">111</td><td class="n">27%</td></tr>
+    <tr><td>deepseek-v4-flash</td><td class="n">2,0</td><td class="n">4,8</td><td class="n">139</td><td class="n">78%</td></tr>
+    <tr><td>grok-4.7</td><td class="n">2,2</td><td class="n">5,4</td><td class="n">297</td><td class="n">93%</td></tr>
+    <tr><td>qwen4-max</td><td class="n">2,4</td><td class="n">4,4</td><td class="n">93</td><td class="n">40%</td></tr>
+    <tr><td>gemini-3.1-pro-preview</td><td class="n">5,1</td><td class="n">6,7</td><td class="n">571</td><td class="n">95%</td></tr>
+  </table>
+  <ul>
+    <li><b>Kualitas sama, ongkos beda jauh.</b> Pada soal yang sama dengan hasil sama, token keluar berkisar 27 sampai 571, dan 95% keluaran gemini adalah token berpikir. Kalau harga per token keluaran sebanding, selisih biaya keluaran sebesar itu. Harga tidak dihitung (lihat di bawah).</li>
+    <li>Model yang berpikir secara default tidak otomatis lebih baik di soal ini. Untuk soal ekstraksi dan tanya-jawab dengan konteks, berpikir banyak tidak menaikkan skor, hanya waktu dan tagihan. Untuk soal lebih sulit, hasilnya bisa lain, belum diuji.</li>
+    <li>Waktu satu eksekusi, dari satu lokasi, satu waktu. Latensi provider berubah sepanjang hari. Jangan membaca selisih 1,3 dan 1,4 detik sebagai perbedaan.</li>
+    <li>grok-4.7 mencatat rata-rata 1.759 token masukan, dua sampai tiga kali model lain untuk prompt yang sama (560 sampai 964). Pada uji awal, pertanyaan sangat pendek pun tercatat 1.226 token masukan, jadi ada token masukan di luar prompt kita. Penyebabnya tidak diperiksa.</li>
+    <li><b>Biaya tidak dihitung.</b> Harga per juta token berbeda tiap provider dan berubah, jadi tidak ditulis. Yang tersedia hanya token masuk dan keluar per jawaban (tabel di atas). Biaya dihitung dengan mengalikan token itu dengan harga dari halaman harga provider. Dengan kualitas yang seri, harga yang menentukan pilihan.</li>
+  </ul>
+  <p class="mut">Notebook: <code>06_scorecard.ipynb</code> (menggabungkan notebook 02 sampai 05, tanpa panggilan API). Tabelnya dirangkai jadi laporan HTML oleh <code>scorecard_html</code> di <code>helper_report.py</code> dan disimpan di <code>results/scorecard.html</code>.</p>
+
+  <h2>7. Kuantisasi dan concurrency: yang belum bisa diukur di sini</h2>
+  <p>Dua hal yang paling dekat dengan pekerjaan MPM sehari-hari (vLLM, Qwen, Gemma) tidak bisa diukur di sini, karena butuh GPU dan semua model di atas lewat API hosted. Bagian ini cuma menjelaskan cara mengukurnya dengan peralatan yang sama.</p>
+  <p><b>Kuantisasi</b> menyimpan bobot model dengan lebih sedikit bit (misal 16-bit jadi 8-bit atau 4-bit). Ukuran dan kebutuhan VRAM turun, biasanya lebih cepat juga, dan kualitas bisa turun. Yang perlu dijawab adalah <b>turun berapa di soal kita</b>, bukan di benchmark publik.</p>
+  <ul>
+    <li>Cara ukur: jalankan model yang sama dalam dua versi (misal FP16 dan 4-bit AWQ) sebagai dua slot <code>EVAL</code>, lalu jalankan notebook 02 sampai 06. Bandingkan skor per tipe soal. Tool calling, structured output, dan Bahasa Indonesia paling relevan untuk dilihat lebih dulu, karena itu yang dipakai agent MPM.</li>
+    <li>Dengan 18 soal tool dan 12 pesan, perbedaan kecil tidak akan terdeteksi. Perbesar set sebelum mengambil keputusan.</li>
+  </ul>
+  <p><b>Concurrency</b> menjawab "satu GPU melayani berapa pengguna". Metrik yang dicatat: waktu sampai token pertama, token per detik per pengguna, dan total throughput, pada jumlah pengguna serentak 1, 4, 16, 64. Dari ingatan (cek dokumen vLLM sebelum diajarkan), kapasitasnya dibatasi memori untuk KV cache dan diatur oleh continuous batching.</p>
+  <ul>
+    <li>Cara ukur: <code>run_parallel(function, jobs, workers=N)</code> di <code>helper_eval.py</code> sudah memanggil model secara serentak. Arahkan slot ke endpoint vLLM sendiri, naikkan <code>workers</code>, dan catat waktu serta token. Waktu sampai token pertama butuh <code>stream=True</code>, yang belum ditulis di helper.</li>
+    <li>Jangan memakai angka dari API hosted sebagai kapasitas GPU sendiri. Itu mengukur antrean provider, bukan mesin kita.</li>
+  </ul>
+
+  <h2>8. Peta keputusan: dari gejala ke tindakan</h2>
+  <p>Bukan peringkat model. Satu tabel yang dibaca dari gejala yang terlihat ke hal pertama yang diperiksa. Kolom kanan mencatat apa yang terbukti di eksekusi ini.</p>
+  <table>
+    <tr><th>Gejala</th><th>Periksa dulu</th><th>Di eksekusi ini</th></tr>
+    <tr><td>Jawaban "tidak ada informasi" padahal ada di dokumen</td><td>Retrieval: apakah potongan yang memuat jawabannya terambil? Baru model.</td><td>5 dari 55 soal gagal di semua model karena retrieval. Satu penolakan berlebihan murni dari model (grok-4.7, <code>c05</code>).</td></tr>
+    <tr><td>Model mengarang saat jawabannya tidak ada</td><td>Skor tipe <code>unanswerable</code>, dan apakah prompt melarang menebak.</td><td>Tidak ada yang mengarang di 7 soal. Contoh karangan muncul di tempat lain: <code>motorcycle</code> diisi tebakan di mode skema deepseek.</td></tr>
+    <tr><td>Agent memanggil tool yang salah atau mengisi argumen keliru</td><td>Deskripsi tool, jumlah tool, lalu ukuran model.</td><td>18 dari 18 di semua model. Soalnya mudah, belum menguji batas.</td></tr>
+    <tr><td>JSON rusak atau isinya melenceng</td><td>Bandingkan mode skema dan mode prompt untuk provider itu.</td><td>Tidak ada keluaran gagal parse. Mode skema justru lebih buruk di satu provider.</td></tr>
+    <tr><td>Lambat atau mahal tanpa kualitas naik</td><td>Persentase token berpikir dan token keluar per jawaban.</td><td>Kualitas seri, token keluar 27 sampai 571.</td></tr>
+    <tr><td>Skor semua model sama</td><td>Soalnya terlalu mudah atau terlalu sedikit. Tambah soal yang lebih sulit, atau masukkan model yang lebih kecil sebagai pembanding bawah.</td><td>Terjadi di sini. Set ini belum cukup untuk memilih antar enam model ini berdasarkan kualitas.</td></tr>
+    <tr><td>Hasil open-weight (Qwen, DeepSeek) setara model tertutup</td><td>Apakah yang diuji sama dengan yang akan dijalankan: versi, kuantisasi, dan penyedia.</td><td>Setara di set ini, tapi lewat API hosted. Belum berarti sama bila di-self-host di vLLM dengan kuantisasi tertentu.</td></tr>
+  </table>
+  <p>Jawaban untuk "model mana yang lebih baik": dari set ini, <b>kualitas tidak jadi pembeda</b> antar enam model ini pada tugas sebatas membaca konteks, memilih tool sederhana, dan mengekstrak data. Pembedanya waktu, token, dan biaya. Itu temuan yang sah, tetapi sempit. Memilih untuk tugas yang lebih sulit butuh soal yang lebih sulit, bukan model yang lebih banyak.</p>
+
+  <h2>Belum diverifikasi</h2>
+  <ul>
+    <li>Soal yang membedakan model kuat. Set ini jenuh (kualitas seri), jadi belum menjawab "mana yang lebih baik". Langkah berikutnya: soal lebih sulit, model kecil atau self-host sebagai pembanding bawah (isi satu slot <code>EVAL</code> dengan endpoint lokal), dan set yang lebih besar.</li>
+    <li>Gemma, yang dipakai MPM di vLLM, tidak ada di enam slot saat ini. Satu slot cukup untuk memasukkannya.</li>
+    <li>Variasi antar-eksekusi. Setiap model dijalankan sekali per soal, jadi hasil di halaman ini satu eksekusi penuh. Eksekusi sebelumnya (set lebih kecil, kunci lebih longgar) dibuang setelah soal dan kunci diperbaiki. Selisih satu atau dua soal masih dalam batas noise.</li>
+    <li>Harga per token dan biaya per 1.000 jawaban: tidak dihitung.</li>
+    <li>Kuantisasi dan concurrency di vLLM: tidak diukur, penjelasan di atas dari ingatan dan perlu dicek ke dokumen vLLM sebelum diajarkan.</li>
+    <li>Kecocokan judge pada soal <code>unanswerable</code> dan pada vonis yang diulang: tidak diukur.</li>
+    <li>Tool calling dalam loop agent penuh, tool dalam jumlah banyak, dan pemanggilan berurutan: tidak diuji.</li>
+    <li>Halaman HTML ini belum dibuka di browser (tata letak mobile belum dicek).</li>
+    <li>Eksekusi 68 soal (13 soal <code>hard</code> baru, skor judge 0 sampai 2) dan laporan <code>results/scorecard.html</code>: belum selesai karena budget gateway habis.</li>
+  </ul>
+</main>
+</body>
+</html>

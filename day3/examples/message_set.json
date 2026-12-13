@@ -1,0 +1,94 @@
+[
+  {
+    "id": "s01",
+    "message": "Berapa harga Surya Petir 250 Deluxe?",
+    "topic": "price",
+    "motorcycle": "Surya Petir 250 Deluxe",
+    "urgent": false
+  },
+  {
+    "id": "s02",
+    "message": "Motor Banyu Arjuna 150 saya mati total di jalan tol sekarang, tolong kirim bantuan segera!",
+    "topic": "complaint",
+    "accepted_topics": [
+      "complaint",
+      "service"
+    ],
+    "motorcycle": "Banyu Arjuna 150",
+    "urgent": true
+  },
+  {
+    "id": "s03",
+    "message": "Garansi mesin Kencana Halilintar 250 berapa lama ya?",
+    "topic": "warranty",
+    "motorcycle": "Kencana Halilintar 250",
+    "urgent": false
+  },
+  {
+    "id": "s04",
+    "message": "Saya mau kredit Garuda Lintas 160, uang muka minimalnya berapa?",
+    "topic": "credit",
+    "motorcycle": "Garuda Lintas 160",
+    "urgent": false
+  },
+  {
+    "id": "s05",
+    "message": "Servis ke-2 untuk Surya Wibawa 125 itu di kilometer berapa?",
+    "topic": "service",
+    "motorcycle": "Surya Wibawa 125",
+    "urgent": false
+  },
+  {
+    "id": "s06",
+    "message": "Ada dealer CWM di Samarinda?",
+    "topic": "dealer",
+    "motorcycle": null,
+    "urgent": false
+  },
+  {
+    "id": "s07",
+    "message": "Rem Banyu Gagah 400 saya blong, tolong segera kirim montir sekarang juga.",
+    "topic": "complaint",
+    "accepted_topics": [
+      "complaint",
+      "service"
+    ],
+    "motorcycle": "Banyu Gagah 400",
+    "urgent": true
+  },
+  {
+    "id": "s08",
+    "message": "Selamat siang, terima kasih atas bantuannya kemarin.",
+    "topic": "other",
+    "motorcycle": null,
+    "urgent": false
+  },
+  {
+    "id": "s09",
+    "message": "Mau tanya, motor trail apa yang cocok untuk jalan rusak?",
+    "topic": "product",
+    "motorcycle": null,
+    "urgent": false
+  },
+  {
+    "id": "s10",
+    "message": "Kapan V-belt Garuda Lintas 160 harus diganti?",
+    "topic": "service",
+    "motorcycle": "Garuda Lintas 160",
+    "urgent": false
+  },
+  {
+    "id": "s11",
+    "message": "Tolong cepat, saya perlu tahu syarat kredit Kencana Bayu 125 hari ini karena besok promonya berakhir.",
+    "topic": "credit",
+    "motorcycle": "Kencana Bayu 125",
+    "urgent": true
+  },
+  {
+    "id": "s12",
+    "message": "Alamat dealer CWM di Denpasar di mana?",
+    "topic": "dealer",
+    "motorcycle": null,
+    "urgent": false
+  }
+]

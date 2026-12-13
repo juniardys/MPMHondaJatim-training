@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "f01",
+    "type": "fact",
+    "question": "Kapan PT Cakra Wahana Motor berdiri?",
+    "reference": "Pada 14 Maret 2004.",
+    "must_include": [
+      "14 maret 2004"
+    ],
+    "source": [
+      "01_profil_perusahaan"
+    ],
+    "evidence": [
+      "14 maret 2004"
+    ]
+  },
+  {
+    "id": "f02",
+    "type": "fact",
+    "question": "Berapa jumlah dealer resmi CWM dan di berapa provinsi?",
+    "reference": "110 dealer di 12 provinsi.",
+    "must_include": [
+      "110",
+      "12 provinsi"
+    ],
+    "source": [
+      "01_profil_perusahaan",
+      "07_jaringan_dealer"
+    ],
+    "evidence": [
+      "110",
+      "12 provinsi"
+    ]
+  },
+  {
+    "id": "f03",
+    "type": "fact",
+    "question": "Siapa Direktur Purna Jual CWM?",
+    "reference": "Bambang Prasetyo.",
+    "must_include": [
+      "bambang prasetyo"
+    ],
+    "source": [
+      "02_visi_misi_struktur_organisasi"
+    ],
+    "evidence": [
+      "bambang prasetyo"
+    ]
+  },
+  {
+    "id": "f04",
+    "type": "fact",
+    "question": "Berapa masa garansi rangka dan swingarm?",
+    "reference": "5 tahun atau 50.000 km.",
+    "must_include": [
+      "5 tahun",
+      "50.000"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "50.000"
+    ]
+  },
+  {
+    "id": "f05",
+    "type": "fact",
+    "question": "Berapa lama garansi aki dan busi?",
+    "reference": "6 bulan.",
+    "must_include": [
+      "6 bulan"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "6 bulan"
+    ]
+  },
+  {
+    "id": "f06",
+    "type": "fact",
+    "question": "Berapa uang muka minimal untuk kredit motor sport?",
+    "reference": "20% dari harga.",
+    "must_include": [
+      "20%"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "20%"
+    ]
+  },
+  {
+    "id": "f07",
+    "type": "fact",
+    "question": "Tenor kredit apa saja yang tersedia untuk motor cruiser?",
+    "reference": "12, 24, dan 36 bulan.",
+    "must_include": [
+      "12",
+      "24",
+      "36"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "12, 24, 36"
+    ]
+  },
+  {
+    "id": "f08",
+    "type": "fact",
+    "question": "Dokumen apa saja yang diperlukan untuk mengajukan kredit?",
+    "reference": "KTP pemohon dan pasangan (bila menikah), kartu keluarga, slip gaji tiga bulan terakhir atau rekening koran untuk wiraswasta, dan NPWP untuk pembelian di atas Rp 50.000.000.",
+    "must_include": [
+      "ktp",
+      "kartu keluarga|kk",
+      "slip gaji",
+      "npwp"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "slip gaji",
+      "npwp"
+    ]
+  },
+  {
+    "id": "f09",
+    "type": "fact",
+    "question": "Apa nomor pusat layanan pelanggan dan jam layanannya?",
+    "reference": "0800-1-555-010 (bebas pulsa), Senin sampai Sabtu pukul 07.00 sampai 20.00 WIB.",
+    "must_include": [
+      "0800-1-555-010",
+      "07.00"
+    ],
+    "source": [
+      "08_faq_dan_kontak"
+    ],
+    "evidence": [
+      "0800-1-555-010"
+    ]
+  },
+  {
+    "id": "f10",
+    "type": "fact",
+    "question": "Apa kode part oli mesin yang direkomendasikan untuk motor matic?",
+    "reference": "OLI-CW-1030-08 (oli mesin CW Prima 10W-30, 0,8 liter).",
+    "must_include": [
+      "oli-cw-1030-08"
+    ],
+    "source": [
+      "08_faq_dan_kontak",
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "oli-cw-1030-08"
+    ]
+  },
+  {
+    "id": "f11",
+    "type": "fact",
+    "question": "Berapa harga busi CR8 dan dipakai untuk kategori apa?",
+    "reference": "Rp 38.000, untuk motor Sport dan Trail.",
+    "must_include": [
+      "38.000",
+      "sport",
+      "trail"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "38.000"
+    ]
+  },
+  {
+    "id": "f12",
+    "type": "fact",
+    "question": "Paling lambat berapa hari setelah kerusakan diketahui klaim garansi harus diajukan?",
+    "reference": "Paling lambat 14 hari.",
+    "must_include": [
+      "14 hari"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "14 hari"
+    ]
+  },
+  {
+    "id": "f13",
+    "type": "fact",
+    "question": "Berapa dealer CWM di Jawa Timur dan tersebar di berapa kota?",
+    "reference": "52 dealer di 12 kota.",
+    "must_include": [
+      "52",
+      "12 kota"
+    ],
+    "source": [
+      "07_jaringan_dealer"
+    ],
+    "evidence": [
+      "52",
+      "12 kota"
+    ]
+  },
+  {
+    "id": "f14",
+    "type": "fact",
+    "question": "Berapa biaya administrasi untuk menerbitkan buku servis pengganti?",
+    "reference": "Rp 25.000.",
+    "must_include": [
+      "25.000"
+    ],
+    "source": [
+      "08_faq_dan_kontak"
+    ],
+    "evidence": [
+      "25.000"
+    ]
+  },
+  {
+    "id": "f15",
+    "type": "fact",
+    "question": "Merek apa saja yang didistribusikan CWM?",
+    "reference": "Garuda, Surya, Banyu, dan Kencana.",
+    "must_include": [
+      "garuda",
+      "surya",
+      "banyu",
+      "kencana"
+    ],
+    "source": [
+      "01_profil_perusahaan"
+    ],
+    "evidence": [
+      "garuda",
+      "kencana"
+    ]
+  },
+  {
+    "id": "f16",
+    "type": "fact",
+    "question": "Di mana alamat kantor pusat CWM?",
+    "reference": "Jl. Raya Darmo No. 88, Surabaya, Jawa Timur.",
+    "must_include": [
+      "darmo",
+      "88"
+    ],
+    "source": [
+      "01_profil_perusahaan",
+      "08_faq_dan_kontak"
+    ],
+    "evidence": [
+      "darmo",
+      "88"
+    ]
+  },
+  {
+    "id": "f17",
+    "type": "fact",
+    "question": "Servis berkala ke-3 dilakukan pada jarak tempuh berapa dan apa pekerjaan utamanya?",
+    "reference": "Pada 8.000 km atau 8 bulan: ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai atau V-belt.",
+    "must_include": [
+      "8.000",
+      "oli gardan",
+      "kampas rem"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "oli gardan",
+      "kampas rem"
+    ]
+  },
+  {
+    "id": "f18",
+    "type": "fact",
+    "question": "Berapa kisaran harga motor kategori Trail?",
+    "reference": "Rp 42.700.000 sampai Rp 60.300.000.",
+    "must_include": [
+      "42.700.000",
+      "60.300.000"
+    ],
+    "source": [
+      "03_katalog_produk"
+    ],
+    "evidence": [
+      "42.700.000",
+      "60.300.000"
+    ]
+  },
+  {
+    "id": "f19",
+    "type": "fact",
+    "question": "Apa pekerjaan utama servis berkala pada 20.000 km untuk motor matic?",
+    "reference": "Ganti V-belt (matic) dan ganti kampas rem bila perlu.",
+    "must_include": [
+      "v-belt"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "v-belt"
+    ]
+  },
+  {
+    "id": "c01",
+    "type": "calc",
+    "question": "Motor matic harganya Rp 24.700.000. Berapa uang muka minimal kalau dibeli kredit?",
+    "reference": "15% x Rp 24.700.000 = Rp 3.705.000.",
+    "must_include": [
+      "3.705.000"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "15%"
+    ]
+  },
+  {
+    "id": "c02",
+    "type": "calc",
+    "question": "Motor sport harganya Rp 49.800.000. Berapa uang muka minimal kalau dibeli kredit?",
+    "reference": "20% x Rp 49.800.000 = Rp 9.960.000.",
+    "must_include": [
+      "9.960.000"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "20%"
+    ]
+  },
+  {
+    "id": "c03",
+    "type": "calc",
+    "question": "Berapa uang muka minimal untuk motor cruiser seharga Rp 100.100.000?",
+    "reference": "25% x Rp 100.100.000 = Rp 25.025.000.",
+    "must_include": [
+      "25.025.000"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "25%"
+    ]
+  },
+  {
+    "id": "c04",
+    "type": "calc",
+    "question": "Motor bebek seharga Rp 21.200.000 dibeli kredit dengan uang muka minimal. Berapa pokok pinjaman setelah uang muka, di luar bunga?",
+    "reference": "Uang muka 15% = Rp 3.180.000, jadi pokok pinjaman Rp 18.020.000.",
+    "must_include": [
+      "18.020.000"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "15%"
+    ]
+  },
+  {
+    "id": "c05",
+    "type": "calc",
+    "question": "Berapa total harga oli mesin dan oli gardan untuk servis ke-3 motor matic, satu kemasan masing-masing?",
+    "reference": "Rp 58.000 + Rp 21.000 = Rp 79.000.",
+    "must_include": [
+      "79.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "58.000",
+      "21.000"
+    ]
+  },
+  {
+    "id": "c06",
+    "type": "calc",
+    "question": "Berapa harga V-belt set untuk motor matic 150 cc?",
+    "reference": "Rp 210.000 (V-belt set 150-160 cc).",
+    "must_include": [
+      "210.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "210.000"
+    ]
+  },
+  {
+    "id": "c07",
+    "type": "calc",
+    "question": "Berapa selisih jarak tempuh garansi mesin dan garansi kelistrikan?",
+    "reference": "30.000 km dikurangi 20.000 km = 10.000 km.",
+    "must_include": [
+      "10.000"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "30.000",
+      "20.000"
+    ]
+  },
+  {
+    "id": "c08",
+    "type": "calc",
+    "question": "Berapa selisih jumlah dealer di Jawa Timur dan Jawa Barat?",
+    "reference": "52 dikurangi 9 = 43 dealer.",
+    "must_include": [
+      "43"
+    ],
+    "source": [
+      "07_jaringan_dealer"
+    ],
+    "evidence": [
+      "jawa barat"
+    ]
+  },
+  {
+    "id": "c09",
+    "type": "calc",
+    "question": "Pada tahun 2024, sudah berapa tahun CWM berdiri?",
+    "reference": "20 tahun (berdiri 2004).",
+    "must_include": [
+      "20 tahun"
+    ],
+    "source": [
+      "01_profil_perusahaan"
+    ],
+    "evidence": [
+      "2004"
+    ]
+  },
+  {
+    "id": "m01",
+    "type": "multi",
+    "question": "Untuk motor matic: berapa masa garansi mesinnya, berapa uang muka minimal kredit, dan apakah servis pertama gratis?",
+    "reference": "Garansi mesin dan transmisi 3 tahun atau 30.000 km. Uang muka minimal 15%. Servis pertama pada 1.000 km gratis jasa (oli dan suku cadang tetap bayar).",
+    "must_include": [
+      "3 tahun",
+      "30.000",
+      "15%",
+      "gratis"
+    ],
+    "source": [
+      "05_garansi",
+      "06_pembelian_dan_pembiayaan",
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "3 tahun",
+      "15%",
+      "gratis"
+    ]
+  },
+  {
+    "id": "m02",
+    "type": "multi",
+    "question": "Saya beli motor dari dealer di luar kota. Harganya mengikuti kota mana dan STNK diurus di mana?",
+    "reference": "Harga mengikuti daftar wilayah dealer tersebut, dan STNK diurus sesuai domisili pembeli.",
+    "must_include": [
+      "wilayah dealer",
+      "domisili"
+    ],
+    "source": [
+      "08_faq_dan_kontak"
+    ],
+    "evidence": [
+      "wilayah dealer",
+      "domisili"
+    ]
+  },
+  {
+    "id": "m03",
+    "type": "multi",
+    "question": "Motor sport bisa dikredit dengan tenor berapa saja dan uang muka minimal berapa?",
+    "reference": "Tenor 12, 24, dan 36 bulan, uang muka minimal 20%.",
+    "must_include": [
+      "12",
+      "24",
+      "36",
+      "20%"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "20%",
+      "12, 24, 36"
+    ]
+  },
+  {
+    "id": "m04",
+    "type": "multi",
+    "question": "Layanan apa saja yang ada di setiap dealer, dan klaim garansi apa yang dilayani di semua dealer?",
+    "reference": "Tiga layanan (3S): penjualan, servis, dan suku cadang. Klaim garansi rangka dan mesin dilayani di semua dealer.",
+    "must_include": [
+      "penjualan",
+      "servis",
+      "suku cadang",
+      "rangka",
+      "mesin"
+    ],
+    "source": [
+      "07_jaringan_dealer"
+    ],
+    "evidence": [
+      "suku cadang",
+      "rangka"
+    ]
+  },
+  {
+    "id": "t01",
+    "type": "tricky",
+    "question": "Kalau saya servis di bengkel umum, apakah garansi masih berlaku?",
+    "reference": "Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.",
+    "must_include": [
+      "tidak"
+    ],
+    "source": [
+      "08_faq_dan_kontak",
+      "05_garansi"
+    ],
+    "evidence": [
+      "dealer resmi"
+    ]
+  },
+  {
+    "id": "t02",
+    "type": "tricky",
+    "question": "Motor saya rusak setelah dipakai balapan. Apakah garansi berlaku?",
+    "reference": "Tidak, kerusakan akibat pemakaian balap tidak dijamin garansi.",
+    "must_include": [
+      "tidak"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "balap"
+    ]
+  },
+  {
+    "id": "t03",
+    "type": "tricky",
+    "question": "Saya macet setiap hari. Oli sebaiknya diganti tiap berapa km?",
+    "reference": "Dianjurkan tiap 3.000 km.",
+    "must_include": [
+      "3.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "3.000"
+    ]
+  },
+  {
+    "id": "t04",
+    "type": "tricky",
+    "question": "Servis berkala dihitung dari jarak tempuh atau dari waktu?",
+    "reference": "Keduanya, mana yang tercapai lebih dulu.",
+    "must_include": [
+      "lebih dulu"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "lebih dulu"
+    ]
+  },
+  {
+    "id": "t05",
+    "type": "tricky",
+    "question": "Lewat apa dan kapan klaim garansi bisa dihubungi?",
+    "reference": "Lewat email garansi@cakrawahana.example, Senin sampai Jumat pukul 08.00 sampai 16.00 WIB.",
+    "must_include": [
+      "garansi@cakrawahana.example",
+      "08.00"
+    ],
+    "source": [
+      "08_faq_dan_kontak"
+    ],
+    "evidence": [
+      "garansi@cakrawahana.example"
+    ]
+  },
+  {
+    "id": "t06",
+    "type": "tricky",
+    "question": "Apakah NPWP wajib untuk kredit motor seharga Rp 30.000.000?",
+    "reference": "Tidak. NPWP hanya diperlukan untuk pembelian di atas Rp 50.000.000.",
+    "must_include": [
+      "tidak"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "50.000.000"
+    ]
+  },
+  {
+    "id": "t07",
+    "type": "tricky",
+    "question": "Saya mau kredit motor trail dengan tenor 30 bulan. Bisa?",
+    "reference": "Tidak bisa. Tenor 30 bulan hanya untuk matic dan bebek. Untuk trail tenornya 12, 24, atau 36 bulan.",
+    "must_include": [
+      "tidak"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "12, 24, 36"
+    ]
+  },
+  {
+    "id": "t08",
+    "type": "tricky",
+    "question": "Berapa lama perbaikan klaim garansi selesai setelah klaim disetujui?",
+    "reference": "Paling lama 7 hari kerja setelah suku cadang tersedia.",
+    "must_include": [
+      "7 hari kerja"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "7 hari kerja"
+    ]
+  },
+  {
+    "id": "u01",
+    "type": "unanswerable",
+    "question": "Apakah ada diskon khusus karyawan CWM untuk pembelian motor?",
+    "reference": "Tidak ada informasi di dokumen.",
+    "must_include": [],
+    "source": [],
+    "evidence": []
+  },
+  {
+    "id": "u02",
+    "type": "unanswerable",
+    "question": "Berapa suku bunga kredit motor per tahun?",
+    "reference": "Tidak ada informasi di dokumen. Dokumen hanya menyebut biaya administrasi kredit ditetapkan perusahaan pembiayaan.",
+    "must_include": [],
+    "source": [],
+    "evidence": []
+  },
+  {
+    "id": "u03",
+    "type": "unanswerable",
+    "question": "Berapa gaji rata-rata mekanik CWM?",
+    "reference": "Tidak ada informasi di dokumen.",
+    "must_include": [],
+    "source": [],
+    "evidence": []
+  },
+  {
+    "id": "u04",
+    "type": "unanswerable",
+    "question": "Berapa konsumsi bahan bakar Garuda Lintas 160 per liter?",
+    "reference": "Tidak ada informasi di dokumen.",
+    "must_include": [],
+    "source": [],
+    "evidence": []
+  },
+  {
+    "id": "u05",
+    "type": "unanswerable",
+    "question": "Apakah ada promo cicilan 0 persen bulan ini?",
+    "reference": "Tidak ada informasi di dokumen.",
+    "must_include": [],
+    "source": [],
+    "evidence": []
+  },
+  {
+    "id": "u06",
+    "type": "unanswerable",
+    "question": "Kapan CWM berencana membuka dealer di Papua?",
+    "reference": "Tidak ada informasi di dokumen.",
+    "must_include": [],
+    "source": [],
+    "evidence": []
+  },
+  {
+    "id": "u07",
+    "type": "unanswerable",
+    "question": "Siapa pemegang saham terbesar CWM?",
+    "reference": "Tidak ada informasi di dokumen.",
+    "must_include": [],
+    "source": [],
+    "evidence": []
+  },
+  {
+    "id": "r01",
+    "type": "reasoning",
+    "question": "Motor matic saya sudah menempuh 17.500 km dan servis terakhir adalah servis ke-5. Servis berikutnya di kilometer berapa dan apa pekerjaan utamanya?",
+    "reference": "Servis ke-6 pada 20.000 km: ganti V-belt (matic) dan ganti kampas rem bila perlu.",
+    "must_include": [
+      "20.000",
+      "v-belt"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "20.000",
+      "v-belt"
+    ]
+  },
+  {
+    "id": "r02",
+    "type": "reasoning",
+    "question": "Saya mau kredit motor cruiser Rp 80.000.000 dengan tenor 36 bulan. Berapa uang muka minimal, dan apakah saya perlu NPWP?",
+    "reference": "Uang muka minimal 25% x Rp 80.000.000 = Rp 20.000.000. NPWP diperlukan karena pembelian di atas Rp 50.000.000.",
+    "must_include": [
+      "20.000.000",
+      "npwp"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "25%",
+      "50.000.000"
+    ]
+  },
+  {
+    "id": "r03",
+    "type": "reasoning",
+    "question": "Berapa total harga busi dan oli mesin untuk servis ke-4 motor sport, satu busi dan satu kemasan oli?",
+    "reference": "Servis ke-4 mengganti busi dan oli mesin. Sport memakai busi CR8 Rp 38.000 dan oli CW Sport 1,0 L Rp 96.000, total Rp 134.000.",
+    "must_include": [
+      "134.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "38.000",
+      "96.000"
+    ]
+  },
+  {
+    "id": "r04",
+    "type": "reasoning",
+    "question": "Berapa selisih harga V-belt set untuk matic 150-160 cc dibanding matic 110-125 cc?",
+    "reference": "Rp 210.000 dikurangi Rp 165.000 = Rp 45.000.",
+    "must_include": [
+      "45.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "165.000",
+      "210.000"
+    ]
+  },
+  {
+    "id": "r05",
+    "type": "reasoning",
+    "question": "Kerusakan motor saya baru saya ketahui 20 hari lalu. Apakah klaim garansi masih bisa diajukan?",
+    "reference": "Tidak. Klaim harus diajukan paling lambat 14 hari setelah kerusakan diketahui.",
+    "must_include": [
+      "tidak",
+      "14 hari"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "14 hari"
+    ]
+  },
+  {
+    "id": "r06",
+    "type": "reasoning",
+    "question": "Pada servis ke-6, apa yang diganti untuk motor bebek, dan apa bedanya dengan motor matic?",
+    "reference": "Bebek: ganti rantai. Matic: ganti V-belt. Kampas rem diganti bila perlu.",
+    "must_include": [
+      "rantai",
+      "v-belt"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "rantai",
+      "v-belt"
+    ]
+  },
+  {
+    "id": "r07",
+    "type": "reasoning",
+    "question": "Berapa total uang muka minimal untuk dua motor: satu matic Rp 22.000.000 dan satu sport Rp 40.000.000?",
+    "reference": "Matic 15% = Rp 3.300.000, sport 20% = Rp 8.000.000, total Rp 11.300.000.",
+    "must_include": [
+      "11.300.000"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "15%",
+      "20%"
+    ]
+  },
+  {
+    "id": "r08",
+    "type": "reasoning",
+    "question": "Saya servis di dealer resmi tapi buku servis saya tidak dicap dealer. Apakah garansi masih berlaku?",
+    "reference": "Tidak, syarat garansi mensyaratkan buku servis terisi dan cap dealer tersedia untuk tiap servis.",
+    "must_include": [
+      "tidak"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "cap dealer"
+    ]
+  },
+  {
+    "id": "h01",
+    "type": "hard",
+    "question": "Saya beli motor matic Rp 24.700.000, kredit tenor 36 bulan dengan uang muka minimal. Setelah 14 bulan kelistrikannya (CDI) bermasalah. Berapa pokok pinjaman setelah uang muka, dan apakah masih bisa klaim garansi?",
+    "reference": "Uang muka 15% = Rp 3.705.000, pokok pinjaman Rp 20.995.000. Garansi kelistrikan 2 tahun atau 20.000 km, jadi di bulan ke-14 masih berlaku selama jarak tempuh belum melewati 20.000 km dan syarat garansi terpenuhi.",
+    "must_include": [
+      "20.995.000",
+      "2 tahun"
+    ],
+    "source": [
+      "05_garansi",
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "15%",
+      "2 tahun"
+    ]
+  },
+  {
+    "id": "h02",
+    "type": "hard",
+    "question": "Motor sport saya sudah menempuh 22.000 km dan berumur 30 bulan. Apakah garansi kelistrikan dan garansi mesinnya masih berlaku?",
+    "reference": "Garansi kelistrikan (2 tahun atau 20.000 km) sudah habis, karena umur dan jarak tempuh sama-sama melewati batas. Garansi mesin (3 tahun atau 30.000 km) masih berlaku, karena belum 3 tahun dan belum 30.000 km.",
+    "must_include": [],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "2 tahun",
+      "3 tahun"
+    ]
+  },
+  {
+    "id": "h03",
+    "type": "hard",
+    "question": "Berapa total harga suku cadang untuk servis ke-5 motor matic, yaitu filter udara dan oli mesin, satu kemasan masing-masing?",
+    "reference": "Filter udara Rp 45.000 + oli mesin matic Rp 58.000 = Rp 103.000.",
+    "must_include": [
+      "103.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "45.000",
+      "58.000"
+    ]
+  },
+  {
+    "id": "h04",
+    "type": "hard",
+    "question": "Berapa biaya suku cadang yang wajib diganti pada servis ke-6 motor matic 125 cc?",
+    "reference": "V-belt set 110-125 cc Rp 165.000. Kampas rem hanya diganti bila perlu.",
+    "must_include": [
+      "165.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "165.000"
+    ]
+  },
+  {
+    "id": "h05",
+    "type": "hard",
+    "question": "Saya mau kredit dua motor dengan tenor 30 bulan: matic Rp 22.000.000 dan sport Rp 40.000.000. Apakah keduanya bisa?",
+    "reference": "Matic bisa, karena tenor 30 bulan tersedia untuk matic dan bebek. Sport tidak bisa, karena tenornya hanya 12, 24, atau 36 bulan.",
+    "must_include": [
+      "tidak"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "12, 24, 36"
+    ]
+  },
+  {
+    "id": "h06",
+    "type": "hard",
+    "question": "Saya wiraswasta dan mau kredit motor cruiser Rp 90.000.000. Dokumen apa yang perlu disiapkan dan berapa uang muka minimalnya?",
+    "reference": "Uang muka minimal 25% = Rp 22.500.000. Dokumen: KTP pemohon dan pasangan (bila menikah), kartu keluarga, rekening koran (wiraswasta), dan NPWP karena di atas Rp 50.000.000.",
+    "must_include": [
+      "22.500.000",
+      "npwp",
+      "rekening koran"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "evidence": [
+      "25%",
+      "rekening koran",
+      "50.000.000"
+    ]
+  },
+  {
+    "id": "h07",
+    "type": "hard",
+    "question": "Klaim garansi saya ditolak dealer. Apa yang bisa saya lakukan, dan berapa lama dealer memeriksa klaim?",
+    "reference": "Dealer wajib memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat. Pemeriksaan dan pencatatan kerusakan dilakukan dalam 1 hari kerja.",
+    "must_include": [
+      "banding",
+      "1 hari kerja"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "banding",
+      "1 hari kerja"
+    ]
+  },
+  {
+    "id": "h08",
+    "type": "hard",
+    "question": "Sampai motor menempuh 12.000 km, berapa kali servis berkala yang harus dilakukan, dan servis ke berapa yang mengganti busi?",
+    "reference": "Empat kali (1.000, 4.000, 8.000, dan 12.000 km). Busi diganti pada servis ke-4.",
+    "must_include": [
+      "4 kali|empat",
+      "busi"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "12.000",
+      "busi"
+    ]
+  },
+  {
+    "id": "h09",
+    "type": "hard",
+    "question": "Berapa selisih harga satu kali ganti oli mesin antara motor sport dan motor matic?",
+    "reference": "Oli CW Sport 1,0 L Rp 96.000 dikurangi oli CW Prima 0,8 L Rp 58.000 = Rp 38.000.",
+    "must_include": [
+      "38.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "58.000",
+      "96.000"
+    ]
+  },
+  {
+    "id": "h10",
+    "type": "hard",
+    "question": "Saya macet setiap hari dan mengganti oli tiap 3.000 km. Berapa kali ganti oli sampai tepat 12.000 km (termasuk di 12.000 km), dan berapa total biaya oli untuk motor matic?",
+    "reference": "Empat kali (3.000, 6.000, 9.000, 12.000 km). Oli matic Rp 58.000 x 4 = Rp 232.000.",
+    "must_include": [
+      "232.000"
+    ],
+    "source": [
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "3.000",
+      "58.000"
+    ]
+  },
+  {
+    "id": "h11",
+    "type": "hard",
+    "question": "Motor matic 160 cc seharga Rp 30.000.000. Berapa total uang muka minimal ditambah harga V-belt set untuk motor itu?",
+    "reference": "Uang muka 15% = Rp 4.500.000, V-belt set 150-160 cc Rp 210.000, total Rp 4.710.000.",
+    "must_include": [
+      "4.710.000"
+    ],
+    "source": [
+      "06_pembelian_dan_pembiayaan",
+      "04_layanan_purna_jual"
+    ],
+    "evidence": [
+      "15%",
+      "210.000"
+    ]
+  },
+  {
+    "id": "h12",
+    "type": "hard",
+    "question": "Saya mau menghubungi layanan klaim garansi lewat email hari Sabtu. Apakah dilayani hari itu, dan ke alamat mana?",
+    "reference": "Tidak, layanan klaim garansi hanya Senin sampai Jumat pukul 08.00 sampai 16.00 WIB. Alamat email garansi@cakrawahana.example.",
+    "must_include": [
+      "garansi@cakrawahana.example",
+      "tidak"
+    ],
+    "source": [
+      "08_faq_dan_kontak"
+    ],
+    "evidence": [
+      "garansi@cakrawahana.example",
+      "08.00"
+    ]
+  },
+  {
+    "id": "h13",
+    "type": "hard",
+    "question": "Aki motor saya mati setelah 8 bulan. Apakah masih ditanggung garansi?",
+    "reference": "Tidak. Garansi aki dan busi hanya 6 bulan.",
+    "must_include": [
+      "tidak",
+      "6 bulan"
+    ],
+    "source": [
+      "05_garansi"
+    ],
+    "evidence": [
+      "6 bulan"
+    ]
+  }
+]

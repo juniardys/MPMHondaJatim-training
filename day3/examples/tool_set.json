@@ -1,0 +1,145 @@
+[
+  {
+    "id": "a01",
+    "question": "Motor bebek apa saja yang harganya di bawah Rp 20 juta?",
+    "expected_tool": "search_motors",
+    "expected_args": {
+      "category": "Bebek",
+      "max_price": 20000000
+    }
+  },
+  {
+    "id": "a02",
+    "question": "Motor sport 250 cc ke atas, apa saja pilihannya?",
+    "expected_tool": "search_motors",
+    "expected_args": {
+      "category": "Sport",
+      "min_engine_cc": 250
+    }
+  },
+  {
+    "id": "a03",
+    "question": "Motor matic yang harganya maksimal Rp 22 juta apa saja?",
+    "expected_tool": "search_motors",
+    "expected_args": {
+      "category": "Matic",
+      "max_price": 22000000
+    }
+  },
+  {
+    "id": "a04",
+    "question": "Cari motor trail dengan mesin minimal 250 cc.",
+    "expected_tool": "search_motors",
+    "expected_args": {
+      "category": "Trail",
+      "min_engine_cc": 250
+    }
+  },
+  {
+    "id": "a05",
+    "question": "Ada dealer CWM di kota Malang? Tolong daftarkan.",
+    "expected_tool": "search_dealers",
+    "expected_args": {
+      "city": "Malang"
+    }
+  },
+  {
+    "id": "a06",
+    "question": "Ada dealer CWM di Samarinda?",
+    "expected_tool": "search_dealers",
+    "expected_args": {
+      "city": "Samarinda"
+    }
+  },
+  {
+    "id": "a07",
+    "question": "Dealer CWM di provinsi Bali ada di mana saja?",
+    "expected_tool": "search_dealers",
+    "expected_args": {
+      "province": "Bali"
+    }
+  },
+  {
+    "id": "a08",
+    "question": "Apa saja dokumen yang diperlukan untuk kredit?",
+    "expected_tool": "search_documents",
+    "expected_args": {}
+  },
+  {
+    "id": "a09",
+    "question": "Berapa lama garansi rangka motor?",
+    "expected_tool": "search_documents",
+    "expected_args": {}
+  },
+  {
+    "id": "a10",
+    "question": "Halo, selamat pagi!",
+    "expected_tool": "none",
+    "expected_args": {}
+  },
+  {
+    "id": "a11",
+    "question": "Terima kasih, sudah jelas.",
+    "expected_tool": "none",
+    "expected_args": {}
+  },
+  {
+    "id": "a12",
+    "question": "Motor cruiser dengan harga maksimal Rp 100 juta dan mesin minimal 400 cc, ada?",
+    "expected_tool": "search_motors",
+    "expected_args": {
+      "category": "Cruiser",
+      "max_price": 100000000,
+      "min_engine_cc": 400
+    }
+  },
+  {
+    "id": "a13",
+    "question": "Cari motor matic 150 cc ke atas yang harganya tidak lebih dari Rp 28 juta.",
+    "expected_tool": "search_motors",
+    "expected_args": {
+      "category": "Matic",
+      "min_engine_cc": 150,
+      "max_price": 28000000
+    }
+  },
+  {
+    "id": "a14",
+    "question": "Saya butuh motor untuk jalan rusak, harga maksimal Rp 50 juta.",
+    "expected_tool": "search_motors",
+    "expected_args": {
+      "category": "Trail",
+      "max_price": 50000000
+    }
+  },
+  {
+    "id": "a15",
+    "question": "Dealer CWM di Sleman ada?",
+    "expected_tool": "search_dealers",
+    "expected_args": {
+      "city": "Sleman"
+    }
+  },
+  {
+    "id": "a16",
+    "question": "Ada dealer CWM di provinsi Jawa Barat?",
+    "expected_tool": "search_dealers",
+    "expected_args": {
+      "province": "Jawa Barat"
+    }
+  },
+  {
+    "id": "a17",
+    "question": "Tunjukkan semua motor matic.",
+    "expected_tool": "search_motors",
+    "expected_args": {
+      "category": "Matic"
+    }
+  },
+  {
+    "id": "a18",
+    "question": "Apakah garansi tetap berlaku kalau servis di bengkel umum?",
+    "expected_tool": "search_documents",
+    "expected_args": {}
+  }
+]

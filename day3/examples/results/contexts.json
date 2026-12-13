@@ -1,0 +1,750 @@
+[
+  {
+    "id": "f01",
+    "retrieved_sources": [
+      "01_profil_perusahaan",
+      "01_profil_perusahaan",
+      "01_profil_perusahaan",
+      "dealers"
+    ],
+    "hit": true,
+    "context": "[1] (01_profil_perusahaan.pdf) |Item|Keterangan|\n|---|---|\n|Nama resmi|PT Cakra Wahana Motor|\n|Tahun berdiri|2004|\n|Kantor pusat|Jl. Raya Darmo No. 88, Surabaya, Jawa Timur|\n|Jumlah karyawan|1.850 orang|\n|Jumlah dealer|110 dealer di 12 provinsi|\n|Merek yang didistribusikan|Garuda, Surya, Banyu, Kencana|\n|Jumlah varian produk|120 varian|\n\n[2] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[3] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|\n\n[4] (dealers) PT Sinar Wahana Motor adalah dealer resmi di Jakarta Timur, DKI Jakarta. Alamat: Jl. Basuki Rahmat No. 98, Jakarta Timur."
+  },
+  {
+    "id": "f02",
+    "retrieved_sources": [
+      "07_jaringan_dealer",
+      "01_profil_perusahaan",
+      "01_profil_perusahaan",
+      "03_katalog_produk"
+    ],
+    "hit": true,
+    "context": "[1] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[2] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[3] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|\n\n[4] (03_katalog_produk.pdf) CWM memasarkan 120 varian motor dalam 5 kategori. Daftar lengkap tiap varian (merek, jenis, harga, dan volume mesin) tersimpan di basis data produk dan tidak dicetak ulang di dokumen ini."
+  },
+  {
+    "id": "f03",
+    "retrieved_sources": [
+      "01_profil_perusahaan",
+      "02_visi_misi_struktur_organisasi",
+      "07_jaringan_dealer",
+      "01_profil_perusahaan"
+    ],
+    "hit": true,
+    "context": "[1] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[2] (02_visi_misi_struktur_organisasi.pdf) |Jabatan|Nama|Tanggung jawab|\n|---|---|---|\n|Direktur Utama|Hendra Wijaksana|Arah strategi dan hubungan dengan prinsipal merek|\n|Direktur Penjualan|Ratna Kusumawati|Target penjualan dan jaringan dealer|\n|Direktur Purna Jual|Bambang Prasetyo|Servis, suku cadang, dan garansi|\n|Direktur Keuangan|Maya Anggraini|Keuangan, pembiayaan, dan audit|\n|Kepala IT|Dimas Aryanto|Sistem dealer, aplikasi pelanggan, dan data|\n\n[3] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[4] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|"
+  },
+  {
+    "id": "f04",
+    "retrieved_sources": [
+      "05_garansi",
+      "02_visi_misi_struktur_organisasi",
+      "08_faq_dan_kontak",
+      "04_layanan_purna_jual"
+    ],
+    "hit": true,
+    "context": "[1] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|\n\n[2] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[3] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[4] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km."
+  },
+  {
+    "id": "f05",
+    "retrieved_sources": [
+      "05_garansi",
+      "04_layanan_purna_jual",
+      "02_visi_misi_struktur_organisasi",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|\n\n[2] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis."
+  },
+  {
+    "id": "f06",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "03_katalog_produk",
+      "04_layanan_purna_jual",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[2] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[3] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[4] (motors) Surya Mahesa 400 Deluxe adalah motor sport merek Surya dengan mesin 400 cc. Harga Rp 67.300.000."
+  },
+  {
+    "id": "f07",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "06_pembelian_dan_pembiayaan",
+      "03_katalog_produk",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[2] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru.\n\n[3] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[4] (motors) Kencana Kharisma 400 Deluxe adalah motor cruiser merek Kencana dengan mesin 400 cc. Harga Rp 100.000.000."
+  },
+  {
+    "id": "f08",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "06_pembelian_dan_pembiayaan",
+      "05_garansi",
+      "05_garansi"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) - KTP pemohon dan pasangan (bila menikah).  \n- Kartu keluarga.  \n- Slip gaji tiga bulan terakhir atau rekening koran untuk wiraswasta.  \n- NPWP untuk pembelian di atas Rp 50.000.000.\n\n[2] (06_pembelian_dan_pembiayaan.pdf) Harga belum termasuk biaya pengurusan STNK dan BPKB yang besarnya berbeda tiap provinsi. Biaya administrasi kredit ditetapkan oleh perusahaan pembiayaan.\n\n[3] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[4] (05_garansi.pdf) - Bawa kendaraan dan buku servis ke dealer resmi terdekat.  \n- Petugas memeriksa kendaraan dan mencatat kerusakan dalam waktu 1 hari kerja.  \n- Bila klaim disetujui, perbaikan selesai paling lama 7 hari kerja setelah suku cadang tersedia.  \n- Bila klaim ditolak, dealer memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat."
+  },
+  {
+    "id": "f09",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi",
+      "01_profil_perusahaan"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) |Layanan|Kontak|Jam layanan|\n|---|---|---|\n|Pusat layanan pelanggan|0800-1-555-010 (bebas pulsa)|Senin - Sabtu, 07.00 - 20.00 WIB|\n|Klaim garansi|garansi@cakrawahana.example|Senin - Jumat, 08.00 - 16.00 WIB|\n|Informasi dealer dan pembelian|info@cakrawahana.example|Senin - Sabtu, 08.00 - 17.00 WIB|\n|Kantor pusat|Jl. Raya Darmo No. 88, Surabaya|Senin - Jumat, 08.00 - 16.00 WIB|\n\n[2] (08_faq_dan_kontak.pdf) Servis ringan sekitar 60 menit dan servis berkala sekitar 120 menit. Pemesanan lewat aplikasi mempersingkat antrean.\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (01_profil_perusahaan.pdf) |Item|Keterangan|\n|---|---|\n|Nama resmi|PT Cakra Wahana Motor|\n|Tahun berdiri|2004|\n|Kantor pusat|Jl. Raya Darmo No. 88, Surabaya, Jawa Timur|\n|Jumlah karyawan|1.850 orang|\n|Jumlah dealer|110 dealer di 12 provinsi|\n|Merek yang didistribusikan|Garuda, Surya, Banyu, Kencana|\n|Jumlah varian produk|120 varian|"
+  },
+  {
+    "id": "f10",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "04_layanan_purna_jual",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[2] (08_faq_dan_kontak.pdf) Gunakan oli CW Prima 10W-30 (kode part OLI-CW-1030-08) dengan volume 0,8 liter untuk penggantian berkala.\n\n[3] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[4] (motors) Garuda Nawasena 150 Special Edition adalah motor matic merek Garuda dengan mesin 150 cc. Harga Rp 25.100.000."
+  },
+  {
+    "id": "f11",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "03_katalog_produk",
+      "motors",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[2] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[3] (motors) Garuda Wirasena 400 ABS adalah motor cruiser merek Garuda dengan mesin 400 cc. Harga Rp 113.100.000.\n\n[4] (motors) Garuda Wirasena 400 adalah motor cruiser merek Garuda dengan mesin 400 cc. Harga Rp 98.600.000."
+  },
+  {
+    "id": "f12",
+    "retrieved_sources": [
+      "05_garansi",
+      "05_garansi",
+      "02_visi_misi_struktur_organisasi",
+      "05_garansi"
+    ],
+    "hit": true,
+    "context": "[1] (05_garansi.pdf) - Bawa kendaraan dan buku servis ke dealer resmi terdekat.  \n- Petugas memeriksa kendaraan dan mencatat kerusakan dalam waktu 1 hari kerja.  \n- Bila klaim disetujui, perbaikan selesai paling lama 7 hari kerja setelah suku cadang tersedia.  \n- Bila klaim ditolak, dealer memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat.\n\n[2] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|"
+  },
+  {
+    "id": "f13",
+    "retrieved_sources": [
+      "07_jaringan_dealer",
+      "01_profil_perusahaan",
+      "01_profil_perusahaan",
+      "03_katalog_produk"
+    ],
+    "hit": true,
+    "context": "[1] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[2] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[3] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|\n\n[4] (03_katalog_produk.pdf) CWM memasarkan 120 varian motor dalam 5 kategori. Daftar lengkap tiap varian (merek, jenis, harga, dan volume mesin) tersimpan di basis data produk dan tidak dicetak ulang di dokumen ini."
+  },
+  {
+    "id": "f14",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "08_faq_dan_kontak",
+      "04_layanan_purna_jual",
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) Hubungi dealer tempat pembelian. Dealer dapat menerbitkan buku pengganti dengan riwayat servis dari sistem, dengan biaya administrasi Rp 25.000.\n\n[2] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[3] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[4] (06_pembelian_dan_pembiayaan.pdf) Harga belum termasuk biaya pengurusan STNK dan BPKB yang besarnya berbeda tiap provinsi. Biaya administrasi kredit ditetapkan oleh perusahaan pembiayaan."
+  },
+  {
+    "id": "f15",
+    "retrieved_sources": [
+      "01_profil_perusahaan",
+      "03_katalog_produk",
+      "07_jaringan_dealer",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[2] (03_katalog_produk.pdf) CWM memasarkan 120 varian motor dalam 5 kategori. Daftar lengkap tiap varian (merek, jenis, harga, dan volume mesin) tersimpan di basis data produk dan tidak dicetak ulang di dokumen ini.\n\n[3] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[4] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis."
+  },
+  {
+    "id": "f16",
+    "retrieved_sources": [
+      "01_profil_perusahaan",
+      "07_jaringan_dealer",
+      "01_profil_perusahaan",
+      "03_katalog_produk"
+    ],
+    "hit": false,
+    "context": "[1] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[2] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[3] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|\n\n[4] (03_katalog_produk.pdf) CWM memasarkan 120 varian motor dalam 5 kategori. Daftar lengkap tiap varian (merek, jenis, harga, dan volume mesin) tersimpan di basis data produk dan tidak dicetak ulang di dokumen ini."
+  },
+  {
+    "id": "f17",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[2] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[3] (08_faq_dan_kontak.pdf) Servis ringan sekitar 60 menit dan servis berkala sekitar 120 menit. Pemesanan lewat aplikasi mempersingkat antrean.\n\n[4] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|"
+  },
+  {
+    "id": "f18",
+    "retrieved_sources": [
+      "motors",
+      "motors",
+      "motors",
+      "motors"
+    ],
+    "hit": false,
+    "context": "[1] (motors) Garuda Jelajah 150 Special Edition adalah motor trail merek Garuda dengan mesin 150 cc. Harga Rp 46.100.000.\n\n[2] (motors) Surya Elang 150 adalah motor trail merek Surya dengan mesin 150 cc. Harga Rp 48.100.000.\n\n[3] (motors) Kencana Elang 150 Special Edition adalah motor trail merek Kencana dengan mesin 150 cc. Harga Rp 49.900.000.\n\n[4] (motors) Banyu Jelajah 150 Deluxe adalah motor trail merek Banyu dengan mesin 150 cc. Harga Rp 49.800.000."
+  },
+  {
+    "id": "f19",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[2] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[3] (08_faq_dan_kontak.pdf) Setiap 20.000 km atau bila terdengar bunyi kasar dan tarikan terasa berat.\n\n[4] (02_visi_misi_struktur_organisasi.pdf) - Menyediakan sepeda motor yang aman, terjangkau, dan sesuai kebutuhan harian pelanggan.  \n- Memberikan layanan purna jual yang cepat dan transparan di seluruh jaringan dealer.  \n- Mengembangkan mekanik dan tenaga penjualan lewat pelatihan berkelanjutan.  \n- Menjaga hubungan jangka panjang dengan dealer, pemasok, dan komunitas."
+  },
+  {
+    "id": "c01",
+    "retrieved_sources": [
+      "03_katalog_produk",
+      "06_pembelian_dan_pembiayaan",
+      "motors",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[2] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[3] (motors) Surya Mentari 150 Special Edition adalah motor matic merek Surya dengan mesin 150 cc. Harga Rp 24.700.000.\n\n[4] (motors) Kencana Pesona 125 Deluxe adalah motor matic merek Kencana dengan mesin 125 cc. Harga Rp 23.700.000."
+  },
+  {
+    "id": "c02",
+    "retrieved_sources": [
+      "03_katalog_produk",
+      "06_pembelian_dan_pembiayaan",
+      "motors",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[2] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[3] (motors) Surya Bhaskara 150 Deluxe adalah motor sport merek Surya dengan mesin 150 cc. Harga Rp 39.500.000.\n\n[4] (motors) Surya Mahesa 400 Deluxe adalah motor sport merek Surya dengan mesin 400 cc. Harga Rp 67.300.000."
+  },
+  {
+    "id": "c03",
+    "retrieved_sources": [
+      "motors",
+      "motors",
+      "motors",
+      "motors"
+    ],
+    "hit": false,
+    "context": "[1] (motors) Surya Gagah 400 adalah motor cruiser merek Surya dengan mesin 400 cc. Harga Rp 100.100.000.\n\n[2] (motors) Kencana Kharisma 400 Deluxe adalah motor cruiser merek Kencana dengan mesin 400 cc. Harga Rp 100.000.000.\n\n[3] (motors) Garuda Wirasena 400 adalah motor cruiser merek Garuda dengan mesin 400 cc. Harga Rp 98.600.000.\n\n[4] (motors) Surya Gagah 400 Deluxe adalah motor cruiser merek Surya dengan mesin 400 cc. Harga Rp 93.600.000."
+  },
+  {
+    "id": "c04",
+    "retrieved_sources": [
+      "motors",
+      "motors",
+      "06_pembelian_dan_pembiayaan",
+      "03_katalog_produk"
+    ],
+    "hit": true,
+    "context": "[1] (motors) Surya Bayu 110 Special Edition adalah motor bebek merek Surya dengan mesin 110 cc. Harga Rp 21.900.000.\n\n[2] (motors) Surya Handal 110 Deluxe adalah motor bebek merek Surya dengan mesin 110 cc. Harga Rp 22.300.000.\n\n[3] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[4] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|"
+  },
+  {
+    "id": "c05",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "motors",
+      "motors",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[2] (motors) Garuda Nawasena 150 Special Edition adalah motor matic merek Garuda dengan mesin 150 cc. Harga Rp 25.100.000.\n\n[3] (motors) Garuda Lintas 160 adalah motor matic merek Garuda dengan mesin 160 cc. Harga Rp 24.700.000.\n\n[4] (motors) Garuda Arunika 110 Special Edition adalah motor matic merek Garuda dengan mesin 110 cc. Harga Rp 21.200.000."
+  },
+  {
+    "id": "c06",
+    "retrieved_sources": [
+      "motors",
+      "motors",
+      "motors",
+      "motors"
+    ],
+    "hit": false,
+    "context": "[1] (motors) Banyu Lintas 150 adalah motor matic merek Banyu dengan mesin 150 cc. Harga Rp 27.200.000.\n\n[2] (motors) Kencana Lintas 150 ABS adalah motor matic merek Kencana dengan mesin 150 cc. Harga Rp 24.800.000.\n\n[3] (motors) Garuda Lintas 150 CBS adalah motor matic merek Garuda dengan mesin 150 cc. Harga Rp 27.900.000.\n\n[4] (motors) Garuda Nawasena 150 Special Edition adalah motor matic merek Garuda dengan mesin 150 cc. Harga Rp 25.100.000."
+  },
+  {
+    "id": "c07",
+    "retrieved_sources": [
+      "05_garansi",
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi",
+      "04_layanan_purna_jual"
+    ],
+    "hit": true,
+    "context": "[1] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|\n\n[2] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km."
+  },
+  {
+    "id": "c08",
+    "retrieved_sources": [
+      "07_jaringan_dealer",
+      "01_profil_perusahaan",
+      "01_profil_perusahaan",
+      "dealers"
+    ],
+    "hit": true,
+    "context": "[1] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[2] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|\n\n[3] (01_profil_perusahaan.pdf) |Item|Keterangan|\n|---|---|\n|Nama resmi|PT Cakra Wahana Motor|\n|Tahun berdiri|2004|\n|Kantor pusat|Jl. Raya Darmo No. 88, Surabaya, Jawa Timur|\n|Jumlah karyawan|1.850 orang|\n|Jumlah dealer|110 dealer di 12 provinsi|\n|Merek yang didistribusikan|Garuda, Surya, Banyu, Kencana|\n|Jumlah varian produk|120 varian|\n\n[4] (dealers) PT Maju Agung Motor adalah dealer resmi di Blitar, Jawa Timur. Alamat: Jl. Mayjen Sungkono No. 63, Blitar."
+  },
+  {
+    "id": "c09",
+    "retrieved_sources": [
+      "01_profil_perusahaan",
+      "01_profil_perusahaan",
+      "07_jaringan_dealer",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|\n\n[2] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[3] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[4] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis."
+  },
+  {
+    "id": "m01",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi",
+      "05_garansi",
+      "04_layanan_purna_jual"
+    ],
+    "hit": false,
+    "context": "[1] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[2] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[3] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|\n\n[4] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km."
+  },
+  {
+    "id": "m02",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "06_pembelian_dan_pembiayaan",
+      "07_jaringan_dealer",
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) Bisa. Harga mengikuti daftar wilayah dealer tersebut, dan pengurusan STNK dilakukan sesuai domisili pembeli.\n\n[2] (06_pembelian_dan_pembiayaan.pdf) Harga belum termasuk biaya pengurusan STNK dan BPKB yang besarnya berbeda tiap provinsi. Biaya administrasi kredit ditetapkan oleh perusahaan pembiayaan.\n\n[3] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[4] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru."
+  },
+  {
+    "id": "m03",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "03_katalog_produk",
+      "06_pembelian_dan_pembiayaan",
+      "04_layanan_purna_jual"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[2] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[3] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru.\n\n[4] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|"
+  },
+  {
+    "id": "m04",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "07_jaringan_dealer",
+      "05_garansi",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[2] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[3] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[4] (08_faq_dan_kontak.pdf) Bisa. Harga mengikuti daftar wilayah dealer tersebut, dan pengurusan STNK dilakukan sesuai domisili pembeli."
+  },
+  {
+    "id": "t01",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi",
+      "05_garansi",
+      "04_layanan_purna_jual"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[2] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[3] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[4] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km."
+  },
+  {
+    "id": "t02",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "05_garansi",
+      "05_garansi",
+      "02_visi_misi_struktur_organisasi"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[2] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[3] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|\n\n[4] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|"
+  },
+  {
+    "id": "t03",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "08_faq_dan_kontak",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[2] (08_faq_dan_kontak.pdf) Gunakan oli CW Prima 10W-30 (kode part OLI-CW-1030-08) dengan volume 0,8 liter untuk penggantian berkala.\n\n[3] (08_faq_dan_kontak.pdf) Setiap 20.000 km atau bila terdengar bunyi kasar dan tarikan terasa berat.\n\n[4] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti."
+  },
+  {
+    "id": "t04",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[2] (08_faq_dan_kontak.pdf) Servis ringan sekitar 60 menit dan servis berkala sekitar 120 menit. Pemesanan lewat aplikasi mempersingkat antrean.\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti."
+  },
+  {
+    "id": "t05",
+    "retrieved_sources": [
+      "02_visi_misi_struktur_organisasi",
+      "05_garansi",
+      "08_faq_dan_kontak",
+      "05_garansi"
+    ],
+    "hit": true,
+    "context": "[1] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[2] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[3] (08_faq_dan_kontak.pdf) |Layanan|Kontak|Jam layanan|\n|---|---|---|\n|Pusat layanan pelanggan|0800-1-555-010 (bebas pulsa)|Senin - Sabtu, 07.00 - 20.00 WIB|\n|Klaim garansi|garansi@cakrawahana.example|Senin - Jumat, 08.00 - 16.00 WIB|\n|Informasi dealer dan pembelian|info@cakrawahana.example|Senin - Sabtu, 08.00 - 17.00 WIB|\n|Kantor pusat|Jl. Raya Darmo No. 88, Surabaya|Senin - Jumat, 08.00 - 16.00 WIB|\n\n[4] (05_garansi.pdf) - Bawa kendaraan dan buku servis ke dealer resmi terdekat.  \n- Petugas memeriksa kendaraan dan mencatat kerusakan dalam waktu 1 hari kerja.  \n- Bila klaim disetujui, perbaikan selesai paling lama 7 hari kerja setelah suku cadang tersedia.  \n- Bila klaim ditolak, dealer memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat."
+  },
+  {
+    "id": "t06",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "06_pembelian_dan_pembiayaan",
+      "06_pembelian_dan_pembiayaan",
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) - KTP pemohon dan pasangan (bila menikah).  \n- Kartu keluarga.  \n- Slip gaji tiga bulan terakhir atau rekening koran untuk wiraswasta.  \n- NPWP untuk pembelian di atas Rp 50.000.000.\n\n[2] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru.\n\n[3] (06_pembelian_dan_pembiayaan.pdf) Harga belum termasuk biaya pengurusan STNK dan BPKB yang besarnya berbeda tiap provinsi. Biaya administrasi kredit ditetapkan oleh perusahaan pembiayaan.\n\n[4] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|"
+  },
+  {
+    "id": "t07",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "06_pembelian_dan_pembiayaan",
+      "motors",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[2] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru.\n\n[3] (motors) Banyu Jelajah 150 Deluxe adalah motor trail merek Banyu dengan mesin 150 cc. Harga Rp 49.800.000.\n\n[4] (motors) Surya Elang 150 adalah motor trail merek Surya dengan mesin 150 cc. Harga Rp 48.100.000."
+  },
+  {
+    "id": "t08",
+    "retrieved_sources": [
+      "05_garansi",
+      "02_visi_misi_struktur_organisasi",
+      "05_garansi",
+      "05_garansi"
+    ],
+    "hit": true,
+    "context": "[1] (05_garansi.pdf) - Bawa kendaraan dan buku servis ke dealer resmi terdekat.  \n- Petugas memeriksa kendaraan dan mencatat kerusakan dalam waktu 1 hari kerja.  \n- Bila klaim disetujui, perbaikan selesai paling lama 7 hari kerja setelah suku cadang tersedia.  \n- Bila klaim ditolak, dealer memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat.\n\n[2] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[3] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[4] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|"
+  },
+  {
+    "id": "u01",
+    "retrieved_sources": [
+      "01_profil_perusahaan",
+      "03_katalog_produk",
+      "06_pembelian_dan_pembiayaan",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[2] (03_katalog_produk.pdf) CWM memasarkan 120 varian motor dalam 5 kategori. Daftar lengkap tiap varian (merek, jenis, harga, dan volume mesin) tersimpan di basis data produk dan tidak dicetak ulang di dokumen ini.\n\n[3] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru.\n\n[4] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis."
+  },
+  {
+    "id": "u02",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "03_katalog_produk",
+      "06_pembelian_dan_pembiayaan",
+      "04_layanan_purna_jual"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[2] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[3] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru.\n\n[4] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|"
+  },
+  {
+    "id": "u03",
+    "retrieved_sources": [
+      "07_jaringan_dealer",
+      "01_profil_perusahaan",
+      "04_layanan_purna_jual",
+      "03_katalog_produk"
+    ],
+    "hit": true,
+    "context": "[1] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[2] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[3] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[4] (03_katalog_produk.pdf) CWM memasarkan 120 varian motor dalam 5 kategori. Daftar lengkap tiap varian (merek, jenis, harga, dan volume mesin) tersimpan di basis data produk dan tidak dicetak ulang di dokumen ini."
+  },
+  {
+    "id": "u04",
+    "retrieved_sources": [
+      "motors",
+      "motors",
+      "motors",
+      "04_layanan_purna_jual"
+    ],
+    "hit": true,
+    "context": "[1] (motors) Garuda Lintas 160 adalah motor matic merek Garuda dengan mesin 160 cc. Harga Rp 24.700.000.\n\n[2] (motors) Surya Lintas 160 ABS adalah motor matic merek Surya dengan mesin 160 cc. Harga Rp 30.600.000.\n\n[3] (motors) Garuda Lintas 110 ABS adalah motor matic merek Garuda dengan mesin 110 cc. Harga Rp 21.900.000.\n\n[4] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|"
+  },
+  {
+    "id": "u05",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "06_pembelian_dan_pembiayaan",
+      "02_visi_misi_struktur_organisasi",
+      "04_layanan_purna_jual"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[2] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|"
+  },
+  {
+    "id": "u06",
+    "retrieved_sources": [
+      "01_profil_perusahaan",
+      "01_profil_perusahaan",
+      "07_jaringan_dealer",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[2] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|\n\n[3] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[4] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis."
+  },
+  {
+    "id": "u07",
+    "retrieved_sources": [
+      "01_profil_perusahaan",
+      "07_jaringan_dealer",
+      "03_katalog_produk",
+      "01_profil_perusahaan"
+    ],
+    "hit": true,
+    "context": "[1] (01_profil_perusahaan.pdf) PT Cakra Wahana Motor (CWM) adalah perusahaan distribusi dan penjualan sepeda motor yang berkantor pusat di Surabaya, Jawa Timur. CWM berdiri pada 14 Maret 2004 dan saat ini mengelola 110 dealer resmi di 12 provinsi dan 38 kota. Perusahaan memasarkan 120 varian motor dari empat merek: Garuda, Surya, Banyu, Kencana.\n\n[2] (07_jaringan_dealer.pdf) CWM memiliki 110 dealer resmi yang tersebar di 12 provinsi. Jawa Timur adalah wilayah dengan dealer terbanyak, yaitu 52 dealer di 12 kota. Daftar lengkap nama dealer, alamat, kota, dan provinsi tersimpan di basis data dealer.  \n|Provinsi|Jumlah dealer|\n|---|---|\n|Jawa Timur|52|\n|DKI Jakarta|12|\n|Jawa Barat|9|\n|Sulawesi Selatan|9|\n|Jawa Tengah|7|\n|Sumatera Utara|6|\n|Bali|5|\n|DI Yogyakarta|3|\n|Banten|2|\n|Nusa Tenggara Barat|2|\n|Sumatera Selatan|2|\n|Kalimantan Timur|1|  \nSetiap dealer menyediakan tiga layanan (3S): penjualan (sales), servis (service), dan suku cadang (spare part). Klaim garansi rangka dan mesin dilayani di semua dealer.\n\n[3] (03_katalog_produk.pdf) CWM memasarkan 120 varian motor dalam 5 kategori. Daftar lengkap tiap varian (merek, jenis, harga, dan volume mesin) tersimpan di basis data produk dan tidak dicetak ulang di dokumen ini.\n\n[4] (01_profil_perusahaan.pdf) |Tahun|Peristiwa|\n|---|---|\n|2004|CWM berdiri dengan satu dealer di Surabaya dan menjual merek Garuda.|\n|2008|Membuka 10 dealer di Jawa Timur dan menambah merek Surya.|\n|2012|Ekspansi ke Jawa Tengah, Jawa Barat, dan Bali. Layanan servis berkala keliling dimulai.|\n|2016|Merek Banyu bergabung. Pusat pelatihan mekanik pertama dibuka di Malang.|\n|2019|Merek Kencana bergabung. Jumlah dealer melewati 70 outlet.|\n|2022|Layanan pemesanan servis lewat aplikasi seluler diluncurkan.|\n|2024|Mencapai 110 dealer di 12 provinsi.|"
+  },
+  {
+    "id": "r01",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi",
+      "02_visi_misi_struktur_organisasi"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[2] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (02_visi_misi_struktur_organisasi.pdf) - Menyediakan sepeda motor yang aman, terjangkau, dan sesuai kebutuhan harian pelanggan.  \n- Memberikan layanan purna jual yang cepat dan transparan di seluruh jaringan dealer.  \n- Mengembangkan mekanik dan tenaga penjualan lewat pelatihan berkelanjutan.  \n- Menjaga hubungan jangka panjang dengan dealer, pemasok, dan komunitas."
+  },
+  {
+    "id": "r02",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "06_pembelian_dan_pembiayaan",
+      "04_layanan_purna_jual",
+      "06_pembelian_dan_pembiayaan"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[2] (06_pembelian_dan_pembiayaan.pdf) - KTP pemohon dan pasangan (bila menikah).  \n- Kartu keluarga.  \n- Slip gaji tiga bulan terakhir atau rekening koran untuk wiraswasta.  \n- NPWP untuk pembelian di atas Rp 50.000.000.\n\n[3] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[4] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru."
+  },
+  {
+    "id": "r03",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "03_katalog_produk",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[2] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[3] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[4] (motors) Banyu Bhaskara 155 ABS adalah motor sport merek Banyu dengan mesin 155 cc. Harga Rp 38.600.000."
+  },
+  {
+    "id": "r04",
+    "retrieved_sources": [
+      "03_katalog_produk",
+      "04_layanan_purna_jual",
+      "motors",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[2] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[3] (motors) Kencana Rimba 160 CBS adalah motor matic merek Kencana dengan mesin 160 cc. Harga Rp 30.300.000.\n\n[4] (motors) Surya Lintas 160 ABS adalah motor matic merek Surya dengan mesin 160 cc. Harga Rp 30.600.000."
+  },
+  {
+    "id": "r05",
+    "retrieved_sources": [
+      "05_garansi",
+      "08_faq_dan_kontak",
+      "05_garansi",
+      "02_visi_misi_struktur_organisasi"
+    ],
+    "hit": true,
+    "context": "[1] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[2] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[3] (05_garansi.pdf) - Bawa kendaraan dan buku servis ke dealer resmi terdekat.  \n- Petugas memeriksa kendaraan dan mencatat kerusakan dalam waktu 1 hari kerja.  \n- Bila klaim disetujui, perbaikan selesai paling lama 7 hari kerja setelah suku cadang tersedia.  \n- Bila klaim ditolak, dealer memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat.\n\n[4] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|"
+  },
+  {
+    "id": "r06",
+    "retrieved_sources": [
+      "03_katalog_produk",
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi"
+    ],
+    "hit": true,
+    "context": "[1] (03_katalog_produk.pdf) - Matic: mudah dikendarai, cocok untuk perjalanan harian di dalam kota.  \n- Bebek: irit bahan bakar dan perawatannya sederhana, cocok untuk usaha dan jarak menengah.  \n- Sport: performa lebih tinggi untuk pengendara yang menyukai akselerasi.  \n- Trail: suspensi tinggi untuk jalan rusak dan medan campuran.  \n- Cruiser: posisi duduk santai dan mesin bertenaga untuk perjalanan jauh.\n\n[2] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[3] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[4] (02_visi_misi_struktur_organisasi.pdf) - Menyediakan sepeda motor yang aman, terjangkau, dan sesuai kebutuhan harian pelanggan.  \n- Memberikan layanan purna jual yang cepat dan transparan di seluruh jaringan dealer.  \n- Mengembangkan mekanik dan tenaga penjualan lewat pelatihan berkelanjutan.  \n- Menjaga hubungan jangka panjang dengan dealer, pemasok, dan komunitas."
+  },
+  {
+    "id": "r07",
+    "retrieved_sources": [
+      "03_katalog_produk",
+      "06_pembelian_dan_pembiayaan",
+      "motors",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[2] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[3] (motors) Banyu Kirana 125 Special Edition adalah motor matic merek Banyu dengan mesin 125 cc. Harga Rp 22.000.000.\n\n[4] (motors) Surya Kirana 110 Special Edition adalah motor matic merek Surya dengan mesin 110 cc. Harga Rp 24.800.000."
+  },
+  {
+    "id": "r08",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "05_garansi",
+      "05_garansi",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[2] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[3] (05_garansi.pdf) - Bawa kendaraan dan buku servis ke dealer resmi terdekat.  \n- Petugas memeriksa kendaraan dan mencatat kerusakan dalam waktu 1 hari kerja.  \n- Bila klaim disetujui, perbaikan selesai paling lama 7 hari kerja setelah suku cadang tersedia.  \n- Bila klaim ditolak, dealer memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat.\n\n[4] (08_faq_dan_kontak.pdf) Hubungi dealer tempat pembelian. Dealer dapat menerbitkan buku pengganti dengan riwayat servis dari sistem, dengan biaya administrasi Rp 25.000."
+  },
+  {
+    "id": "h01",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "05_garansi",
+      "02_visi_misi_struktur_organisasi",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[2] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis."
+  },
+  {
+    "id": "h02",
+    "retrieved_sources": [
+      "05_garansi",
+      "08_faq_dan_kontak",
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|\n\n[2] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[3] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[4] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti."
+  },
+  {
+    "id": "h03",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "04_layanan_purna_jual",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[2] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[3] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[4] (motors) Garuda Nawasena 150 Special Edition adalah motor matic merek Garuda dengan mesin 150 cc. Harga Rp 25.100.000."
+  },
+  {
+    "id": "h04",
+    "retrieved_sources": [
+      "motors",
+      "motors",
+      "04_layanan_purna_jual",
+      "motors"
+    ],
+    "hit": false,
+    "context": "[1] (motors) Kencana Kirana 125 ABS adalah motor matic merek Kencana dengan mesin 125 cc. Harga Rp 26.300.000.\n\n[2] (motors) Surya Mentari 125 adalah motor matic merek Surya dengan mesin 125 cc. Harga Rp 26.800.000.\n\n[3] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[4] (motors) Kencana Pesona 125 adalah motor matic merek Kencana dengan mesin 125 cc. Harga Rp 25.600.000."
+  },
+  {
+    "id": "h05",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "03_katalog_produk",
+      "06_pembelian_dan_pembiayaan",
+      "motors"
+    ],
+    "hit": true,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) |Kategori|Uang muka minimal|Tenor tersedia|\n|---|---|---|\n|Matic dan Bebek|15% dari harga|12, 18, 24, 30, 36 bulan|\n|Sport dan Trail|20% dari harga|12, 24, 36 bulan|\n|Cruiser|25% dari harga|12, 24, 36 bulan|\n\n[2] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[3] (06_pembelian_dan_pembiayaan.pdf) - Tunai: pembayaran penuh di dealer, motor dapat dibawa setelah administrasi selesai.  \n- Kredit: melalui perusahaan pembiayaan mitra CWM.  \n- Tukar tambah: motor lama dihargai sesuai kondisi dan dikurangkan dari harga motor baru.\n\n[4] (motors) Surya Cendana 150 Special Edition adalah motor matic merek Surya dengan mesin 150 cc. Harga Rp 29.600.000."
+  },
+  {
+    "id": "h06",
+    "retrieved_sources": [
+      "06_pembelian_dan_pembiayaan",
+      "motors",
+      "motors",
+      "motors"
+    ],
+    "hit": false,
+    "context": "[1] (06_pembelian_dan_pembiayaan.pdf) - KTP pemohon dan pasangan (bila menikah).  \n- Kartu keluarga.  \n- Slip gaji tiga bulan terakhir atau rekening koran untuk wiraswasta.  \n- NPWP untuk pembelian di atas Rp 50.000.000.\n\n[2] (motors) Banyu Wirasena 400 adalah motor cruiser merek Banyu dengan mesin 400 cc. Harga Rp 91.900.000.\n\n[3] (motors) Kencana Kharisma 400 Deluxe adalah motor cruiser merek Kencana dengan mesin 400 cc. Harga Rp 100.000.000.\n\n[4] (motors) Surya Gagah 400 Deluxe adalah motor cruiser merek Surya dengan mesin 400 cc. Harga Rp 93.600.000."
+  },
+  {
+    "id": "h07",
+    "retrieved_sources": [
+      "05_garansi",
+      "05_garansi",
+      "08_faq_dan_kontak",
+      "02_visi_misi_struktur_organisasi"
+    ],
+    "hit": true,
+    "context": "[1] (05_garansi.pdf) - Bawa kendaraan dan buku servis ke dealer resmi terdekat.  \n- Petugas memeriksa kendaraan dan mencatat kerusakan dalam waktu 1 hari kerja.  \n- Bila klaim disetujui, perbaikan selesai paling lama 7 hari kerja setelah suku cadang tersedia.  \n- Bila klaim ditolak, dealer memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat.\n\n[2] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui.\n\n[3] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[4] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|"
+  },
+  {
+    "id": "h08",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "08_faq_dan_kontak",
+      "05_garansi"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[2] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[3] (08_faq_dan_kontak.pdf) Setiap 20.000 km atau bila terdengar bunyi kasar dan tarikan terasa berat.\n\n[4] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|"
+  },
+  {
+    "id": "h09",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "03_katalog_produk",
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[2] (03_katalog_produk.pdf) |Kategori|Jumlah varian|Kisaran harga|Volume mesin|\n|---|---|---|---|\n|Bebek|28|Rp 19.000.000 - Rp 23.200.000|110 - 125 cc|\n|Matic|40|Rp 20.900.000 - Rp 30.600.000|110 - 160 cc|\n|Sport|28|Rp 36.600.000 - Rp 79.400.000|150 - 400 cc|\n|Trail|12|Rp 42.700.000 - Rp 60.300.000|150 - 250 cc|\n|Cruiser|12|Rp 72.800.000 - Rp 113.100.000|250 - 400 cc|\n\n[3] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[4] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti."
+  },
+  {
+    "id": "h10",
+    "retrieved_sources": [
+      "04_layanan_purna_jual",
+      "04_layanan_purna_jual",
+      "08_faq_dan_kontak",
+      "08_faq_dan_kontak"
+    ],
+    "hit": true,
+    "context": "[1] (04_layanan_purna_jual.pdf) Servis berkala dilakukan berdasarkan jarak tempuh atau waktu, mana yang tercapai lebih dulu. Pelanggan membawa buku servis setiap kunjungan.  \n|Servis ke|Jarak tempuh|Atau waktu|Pekerjaan utama|\n|---|---|---|---|\n|1|1.000 km|1 bulan|Ganti oli mesin, periksa baut dan kelistrikan, gratis jasa|\n|2|4.000 km|4 bulan|Ganti oli mesin, bersihkan filter udara, periksa rem|\n|3|8.000 km|8 bulan|Ganti oli mesin dan oli gardan (matic), periksa kampas rem, setel rantai/V-belt|\n|4|12.000 km|12 bulan|Ganti busi, ganti oli mesin, periksa suspensi dan kampas rem|\n|5|16.000 km|16 bulan|Ganti filter udara, ganti oli mesin, setel klep|\n|6|20.000 km|20 bulan|Ganti V-belt (matic) atau rantai (bebek dan sport), ganti kampas rem bila perlu|  \nPemakaian berat seperti macet setiap hari atau sering membawa beban dianjurkan mempercepat penggantian oli menjadi tiap 3.000 km.\n\n[2] (04_layanan_purna_jual.pdf) |Kode part|Nama part|Dipakai untuk|Harga|\n|---|---|---|---|\n|OLI-CW-1030-08|Oli mesin CW Prima 10W-30, 0,8 L|Matic dan Bebek|Rp 58.000|\n|OLI-CW-1040-10|Oli mesin CW Sport 10W-40, 1,0 L|Sport, Trail, Cruiser|Rp 96.000|\n|OLI-GD-80-12|Oli gardan CW 80W, 120 ml|Matic|Rp 21.000|\n|BSI-CW-CR7|Busi standar CR7|Matic dan Bebek|Rp 32.000|\n|BSI-CW-CR8|Busi standar CR8|Sport dan Trail|Rp 38.000|\n|KMP-RM-D01|Kampas rem depan (cakram)|Semua kategori|Rp 74.000|\n|KMP-RM-B02|Kampas rem belakang (tromol)|Matic dan Bebek|Rp 52.000|\n|FLT-UD-A11|Filter udara standar|Matic dan Bebek|Rp 45.000|\n|VBL-MT-125|V-belt set 110-125 cc|Matic|Rp 165.000|\n|VBL-MT-160|V-belt set 150-160 cc|Matic|Rp 210.000|\n\n[3] (08_faq_dan_kontak.pdf) Servis pertama pada 1.000 km gratis jasa. Pelanggan hanya membayar oli dan suku cadang yang diganti.\n\n[4] (08_faq_dan_kontak.pdf) Setiap 20.000 km atau bila terdengar bunyi kasar dan tarikan terasa berat."
+  },
+  {
+    "id": "h11",
+    "retrieved_sources": [
+      "motors",
+      "motors",
+      "motors",
+      "motors"
+    ],
+    "hit": false,
+    "context": "[1] (motors) Surya Lintas 160 ABS adalah motor matic merek Surya dengan mesin 160 cc. Harga Rp 30.600.000.\n\n[2] (motors) Surya Kirana 160 Special Edition adalah motor matic merek Surya dengan mesin 160 cc. Harga Rp 29.300.000.\n\n[3] (motors) Garuda Lintas 160 adalah motor matic merek Garuda dengan mesin 160 cc. Harga Rp 24.700.000.\n\n[4] (motors) Banyu Pesona 160 Deluxe adalah motor matic merek Banyu dengan mesin 160 cc. Harga Rp 30.200.000."
+  },
+  {
+    "id": "h12",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "05_garansi",
+      "08_faq_dan_kontak",
+      "05_garansi"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) |Layanan|Kontak|Jam layanan|\n|---|---|---|\n|Pusat layanan pelanggan|0800-1-555-010 (bebas pulsa)|Senin - Sabtu, 07.00 - 20.00 WIB|\n|Klaim garansi|garansi@cakrawahana.example|Senin - Jumat, 08.00 - 16.00 WIB|\n|Informasi dealer dan pembelian|info@cakrawahana.example|Senin - Sabtu, 08.00 - 17.00 WIB|\n|Kantor pusat|Jl. Raya Darmo No. 88, Surabaya|Senin - Jumat, 08.00 - 16.00 WIB|\n\n[2] (05_garansi.pdf) - Bawa kendaraan dan buku servis ke dealer resmi terdekat.  \n- Petugas memeriksa kendaraan dan mencatat kerusakan dalam waktu 1 hari kerja.  \n- Bila klaim disetujui, perbaikan selesai paling lama 7 hari kerja setelah suku cadang tersedia.  \n- Bila klaim ditolak, dealer memberi alasan tertulis dan pelanggan dapat banding ke kantor pusat.\n\n[3] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[4] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui."
+  },
+  {
+    "id": "h13",
+    "retrieved_sources": [
+      "08_faq_dan_kontak",
+      "05_garansi",
+      "02_visi_misi_struktur_organisasi",
+      "05_garansi"
+    ],
+    "hit": true,
+    "context": "[1] (08_faq_dan_kontak.pdf) Tidak. Garansi hanya berlaku bila servis berkala dilakukan di dealer resmi CWM dan tercatat di buku servis.\n\n[2] (05_garansi.pdf) |Komponen|Masa garansi|\n|---|---|\n|Mesin dan transmisi|3 tahun atau 30.000 km|\n|Rangka dan swingarm|5 tahun atau 50.000 km|\n|Kelistrikan (CDI, kiprok, dinamo starter)|2 tahun atau 20.000 km|\n|Aki dan busi|6 bulan|\n|Cat dan stiker|1 tahun|\n\n[3] (02_visi_misi_struktur_organisasi.pdf) |Nilai|Penjelasan|\n|---|---|\n|Jujur|Harga, biaya servis, dan syarat garansi dijelaskan di awal tanpa biaya tersembunyi.|\n|Cepat|Target waktu servis ringan maksimal 60 menit dan servis berkala maksimal 120 menit.|\n|Peduli|Keluhan pelanggan ditanggapi paling lambat 1 x 24 jam kerja.|\n|Tumbuh bersama|Dealer dan mekanik mendapat pelatihan minimal dua kali setahun.|\n\n[4] (05_garansi.pdf) - Kendaraan dirawat sesuai jadwal servis berkala di dealer resmi CWM.  \n- Buku servis terisi dan cap dealer tersedia untuk tiap servis.  \n- Kerusakan bukan akibat kecelakaan, banjir, modifikasi mesin, atau pemakaian balap.  \n- Memakai suku cadang dan oli yang direkomendasikan CWM.  \n- Klaim diajukan paling lambat 14 hari setelah kerusakan diketahui."
+  }
+]
