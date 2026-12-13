@@ -1,51 +1,133 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Training MPM Honda Jatim</title>
-<style>
-  :root { --fg:#111; --mut:#666; --line:#d4d4d4; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:#fff; color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  main { max-width:980px; margin:0 auto; padding:32px 20px 80px; }
-  h1 { margin:0; }
-  h2 { font-size:20px; margin:0; padding-top:20px; border-top:1.5px solid var(--fg); }
-  .sub { color:var(--mut); margin:4px 0 0; }
-  .day { margin-top:40px; }
-  .g { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); margin-top:16px; }
-  .c { display:flex; flex-direction:column; gap:4px; padding:14px; border:1px solid var(--line); border-radius:12px; color:inherit; text-decoration:none; }
-  .c:hover { border-color:var(--fg); }
-  .c span { color:var(--mut); font-size:14px; }
-  .c img { width:100%; border-radius:8px; border:1px solid var(--line); margin-top:6px; }
-  .soon { color:var(--mut); font-size:14px; margin:8px 0 0; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training MPM Honda Jatim</title>
+  <style>
+    :root {
+      --fg: #111;
+      --mut: #666;
+      --line: #d4d4d4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--fg);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--fg);
+    }
+
+    .sub {
+      color: var(--mut);
+      margin: 4px 0 0;
+    }
+
+    .day {
+      margin-top: 40px;
+    }
+
+    .g {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      margin-top: 16px;
+    }
+
+    .c {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .c:hover {
+      border-color: var(--fg);
+    }
+
+    .c span {
+      color: var(--mut);
+      font-size: 14px;
+    }
+
+    .c img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      margin-top: 6px;
+    }
+
+    .soon {
+      color: var(--mut);
+      font-size: 14px;
+      margin: 8px 0 0;
+    }
+  </style>
 </head>
+
 <body>
-<main>
-  <h1>Training MPM Honda Jatim</h1>
-  <p class="sub">Advanced AI Engineering, 14-16 Des 2026. Klik kartu untuk membuka materi.</p>
+  <main>
+    <h1>Training MPM Honda Jatim</h1>
+    <p class="sub">Advanced AI Engineering, 14-16 Des 2026. Klik kartu untuk membuka materi.</p>
 
-  <div class="day">
-    <h2>Day 1: RAG</h2>
-    <div class="g">
-      <a class="c" href="rag/RAG_Flow.html"><b>Alur RAG</b><span>Fase indexing dan query, langkah demi langkah</span><img src="rag/img/rag-flow.svg" alt="Diagram alur RAG: indexing lalu query"></a>
-      <a class="c" href="rag/parsing.html"><b>Load &amp; Parse</b><span>PDF dan SQLite jadi teks bersih</span><img src="rag/img/parsing-pdf.svg" alt="Alur parse PDF jadi teks bersih"></a>
-      <a class="c" href="rag/chunking.html"><b>Chunking</b><span>Fixed, struktur, parent-child</span><img src="rag/img/chunking-struktur.svg" alt="Dokumen dipotong per heading menjadi chunk"></a>
-      <a class="c" href="rag/enrichment.html"><b>Enrichment</b><span>Konteks, metadata, pertanyaan hipotetis, entitas</span><img src="rag/img/enrichment-contextual.svg" alt="Chunk diberi konteks oleh LLM lalu diindeks"></a>
-      <a class="c" href="rag/embed.html"><b>Embed &amp; Simpan</b><span>Dense, BM25, graf Neo4j, jenis index</span><img src="rag/img/embed-bm25.svg" alt="Chunk dipecah jadi kata lalu masuk indeks kata ke chunk"></a>
+    <div class="day">
+      <h2>Day 1: RAG</h2>
+      <div class="g">
+        <a class="c" href="rag/RAG_Flow.html"><b>Alur RAG</b><span>Fase indexing dan query, langkah demi
+            langkah</span><img src="rag/img/rag-flow.svg" alt="Diagram alur RAG: indexing lalu query"></a>
+        <a class="c" href="rag/parsing.html"><b>Load &amp; Parse</b><span>PDF dan SQLite jadi teks bersih</span><img
+            src="rag/img/parsing-pdf.svg" alt="Alur parse PDF jadi teks bersih"></a>
+        <a class="c" href="rag/chunking.html"><b>Chunking</b><span>Fixed, struktur, parent-child</span><img
+            src="rag/img/chunking-struktur.svg" alt="Dokumen dipotong per heading menjadi chunk"></a>
+        <a class="c" href="rag/enrichment.html"><b>Enrichment</b><span>Konteks, metadata, pertanyaan hipotetis,
+            entitas</span><img src="rag/img/enrichment-contextual.svg"
+            alt="Chunk diberi konteks oleh LLM lalu diindeks"></a>
+        <a class="c" href="rag/embed.html"><b>Embed &amp; Simpan</b><span>Dense, BM25, graf Neo4j, jenis
+            index</span><img src="rag/img/embed-bm25.svg"
+            alt="Chunk dipecah jadi kata lalu masuk indeks kata ke chunk"></a>
+      </div>
     </div>
-  </div>
 
-  <div class="day">
-    <h2>Day 2: Agentic (LangChain &amp; LangGraph)</h2>
-    <p class="soon">Materi menyusul.</p>
-  </div>
+    <div class="day">
+      <h2>Day 2: Agentic (LangChain &amp; LangGraph)</h2>
+      <div class="g">
+        <a class="c" href="agentic/langchain-langgraph.html"><b>LangChain dan LangGraph</b><span>Apa bedanya, dan kapan
+            pakai yang mana</span><img src="agentic/img/langchain-langgraph.svg"
+            alt="LangChain create_agent membungkus runtime LangGraph"></a>
+      </div>
+    </div>
 
-  <div class="day">
-    <h2>Day 3: Model LLM</h2>
-    <p class="soon">Materi menyusul.</p>
-  </div>
-</main>
+    <div class="day">
+      <h2>Day 3: Model LLM</h2>
+      <p class="soon">Materi menyusul.</p>
+    </div>
+  </main>
 </body>
+
 </html>

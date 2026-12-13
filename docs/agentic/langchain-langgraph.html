@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangChain dan LangGraph</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; color:#111; background:#fff; }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  a { color:#111; }
+  a.back { color:#666; font-size:14px; text-decoration:none; }
+  h1 { font-size:28px; margin:8px 0; }
+  h2 { font-size:20px; margin:48px 0 8px; padding-top:20px; border-top:1.5px solid #111; }
+  p { margin:8px 0; }
+  .lead { color:#666; max-width:62ch; }
+  .mut { color:#666; font-size:14px; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:4px 0; }
+  img { display:block; width:100%; height:auto; margin:16px 0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border:1.5px solid #111; vertical-align:top; }
+  th { background:#f4f4f4; }
+  code { background:#f4f4f4; padding:1px 5px; font-size:14px; }
+  .box { border:1.5px solid #111; padding:12px 16px; margin:16px 0; background:#f4f4f4; }
+  @media (max-width:640px) { table { display:block; overflow-x:auto; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← Kembali</a>
+  <h1>LangChain dan LangGraph</h1>
+  <p class="lead">Keduanya bukan pesaing. LangGraph adalah runtime di bawah, LangChain <code>create_agent</code> adalah agent siap pakai yang berjalan di atasnya. Pertanyaan yang tepat bukan "mana yang lebih baik", tapi "seberapa rumit alur agent saya".</p>
+
+  <div class="box">
+    <b>Status catatan.</b> Isi halaman ini dari docs resmi LangChain (lihat Sumber). Bagian yang belum dicoba dengan kode ditandai di bagian "Belum diverifikasi". Jangan dijanjikan ke peserta sebelum dicoba.
+  </div>
+
+  <h2>Hubungan keduanya</h2>
+  <img src="img/langchain-langgraph.svg" alt="LangChain create_agent membungkus runtime LangGraph. LangGraph berisi state, node dan edge, serta checkpoint. Graph buatan sendiri memakai LangGraph langsung tanpa LangChain">
+  <ul>
+    <li><code>create_agent</code> di LangChain berjalan di atas runtime LangGraph. Memakainya berarti sudah memakai LangGraph, tanpa menggambar graph sendiri.</li>
+    <li>LangGraph bisa dipakai berdiri sendiri, tanpa LangChain.</li>
+    <li>Mulai dari <code>create_agent</code>, turun ke LangGraph bila butuh kontrol lebih. Agent hasil <code>create_agent</code> juga bisa ditanam sebagai node di graph LangGraph.</li>
+  </ul>
+
+  <h2>Perbedaan</h2>
+  <table>
+    <tr><th></th><th>LangChain (<code>create_agent</code>)</th><th>LangGraph</th></tr>
+    <tr><td>Level</td><td>Framework tingkat tinggi</td><td>Runtime tingkat rendah</td></tr>
+    <tr><td>Isi</td><td>Abstraksi model, tool, dan loop agent. Ada middleware untuk menyesuaikan</td><td>Graph berisi state, node, dan edge yang disusun sendiri</td></tr>
+    <tr><td>Alur</td><td>Loop standar: LLM, tool, LLM, tool, jawab</td><td>Bebas: cabang, siklus, paralel, persetujuan manusia</td></tr>
+    <tr><td>Fokus</td><td>Cepat jadi</td><td>Durable execution, streaming, human-in-the-loop</td></tr>
+    <tr><td>Biaya belajar</td><td>Rendah</td><td>Lebih tinggi, harus memodelkan alur sebagai graph</td></tr>
+  </table>
+  <p class="mut">Cara lama <code>create_react_agent</code> di LangGraph sudah deprecated, diganti <code>langchain.agents.create_agent</code> yang menambah middleware. Kode lama di tim peserta mungkin masih memakai yang lama.</p>
+
+  <h2>Tiga pilihan untuk dibahas</h2>
+  <table>
+    <tr><th>Pilihan</th><th>Cocok bila</th><th>Harga yang dibayar</th></tr>
+    <tr><td>LangChain <code>create_agent</code></td><td>Agent dengan beberapa tool dan loop standar. Contoh: satu tool retrieval</td><td>Alur mengikuti loop bawaan. Penyesuaian lewat middleware</td></tr>
+    <tr><td>LangGraph langsung</td><td>Alur bercabang, ada langkah persetujuan, atau harus bisa dilanjutkan setelah gagal</td><td>Lebih banyak kode, harus memodelkan state dan edge sendiri</td></tr>
+    <tr><td>Tanpa framework</td><td>Alur sederhana, atau ingin paham mekanismenya. Loop tool-calling dengan OpenAI client</td><td>Semua dibuat sendiri: batas langkah, penanganan error, penyimpanan state</td></tr>
+  </table>
+
+  <h2>Hubungan dengan RAG hari 1</h2>
+  <p>Di Agentic RAG, retrieval dibungkus jadi tool, dan LLM yang memutuskan kapan dan berapa kali memanggilnya. Fungsi retrieval yang sama (<code>retrieve</code> lalu <code>rerank</code> di <code>day1/examples/rag_generation/02_generation.ipynb</code>) bisa jadi tool di ketiga pilihan di atas. Karena itu perbandingan hari 2 bisa memakai satu tool dan satu set pertanyaan.</p>
+
+  <h2>Belum diverifikasi</h2>
+  <ul>
+    <li><b>Batas middleware.</b> Seberapa jauh <code>create_agent</code> bisa disesuaikan sebelum harus pindah ke LangGraph. Ini yang paling mungkin ditanyakan peserta. Coba dengan kode dulu.</li>
+    <li><b>Versi paket.</b> <code>langchain</code> dan <code>langgraph</code> belum ada di dependensi repo ini. Pastikan versinya sebelum menulis notebook hari 2.</li>
+    <li><b>Deep Agents.</b> Blog LangChain menyebutnya sebagai lapisan lain di atas LangChain. Belum dibaca isinya.</li>
+    <li><b>Model kecil.</b> Tool-calling dengan <code>qwen3.5:4b</code> di CPU belum diuji.</li>
+  </ul>
+
+  <h2>Sumber</h2>
+  <ul>
+    <li><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a></li>
+    <li><a href="https://docs.langchain.com/oss/python/langchain/runtime">LangChain runtime</a></li>
+    <li><a href="https://docs.langchain.com/oss/python/releases/langgraph-v1">What's new in LangGraph v1</a></li>
+    <li><a href="https://docs.langchain.com/oss/python/migrate/langgraph-v1">LangGraph v1 migration guide</a></li>
+    <li><a href="https://blog.langchain.com/langchain-langgraph-1dot0/">LangChain and LangGraph reach v1.0</a></li>
+    <li><a href="https://www.langchain.com/blog/deep-agents-vs-langchain-vs-langgraph">Deep Agents vs LangChain vs LangGraph</a></li>
+  </ul>
+  <p class="mut">Dicek terakhir 13 Des 2026, dari ringkasan hasil pencarian, belum dari kode.</p>
+</main>
+</body>
+</html>
